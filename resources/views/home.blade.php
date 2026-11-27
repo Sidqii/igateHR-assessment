@@ -432,125 +432,153 @@
     </script>
 
     <!-- Keterlambatan Column Chart -->
-    <script>
-        var options = {
-            series: [{
-                    name: 'Ontime',
-                    data: @json($chartKehadiran['ontime'])
-                },
-                {
-                    name: 'Telat <= 15',
-                    data: @json($chartKehadiran['telatB15'])
-                },
-                {
-                    name: 'Telat > 15',
-                    data: @json($chartKehadiran['telatA15'])
-                },
-            ],
-            chart: {
-                type: 'bar',
-                height: 340
+
+<script>
+    var options = {
+        series: [
+            {
+                name: 'Ontime',
+                data: @json($chartKehadiran['ontime'])
             },
-            plotOptions: {
-                bar: {
-                    horizontal: false,
-                    columnWidth: '50%',
-                    borderRadius: 3,
-                    borderRadiusApplication: 'end'
-                },
+            {
+                name: 'Telat <= 15',
+                data: @json($chartKehadiran['telatB15'])
             },
-            dataLabels: {
-                enabled: true
-            },
-            stroke: {
-                show: true,
-                width: 2,
-                colors: ['transparent']
-            },
-            xaxis: {
-                categories: @json($chartKehadiran['bulan']),
-            },
-            yaxis: {
-                title: {
-                    text: 'Hari'
-                }
-            },
-            fill: {
-                opacity: 1,
-                colors: ['#3498db', '#e67e22', '#e74c3c']
-            },
-            tooltip: {
-                y: {
-                    formatter: function(val) {
-                        return val + " hari"
-                    }
+            {
+                name: 'Telat > 15',
+                data: @json($chartKehadiran['telatA15'])
+            }
+        ],
+        chart: {
+            type: 'line',
+            height: 340,
+            toolbar: {
+                show: true
+            }
+        },
+        colors: ['#3498db', '#e67e22', '#e74c3c'],
+        stroke: {
+            curve: 'smooth',
+            width: 3
+        },
+        markers: {
+            size: 4,
+            strokeWidth: 0,
+            hover: {
+                size: 7
+            }
+        },
+        dataLabels: {
+            enabled: false
+        },
+        xaxis: {
+            categories: @json($chartKehadiran['bulan'])
+        },
+        yaxis: {
+            min: 0,
+            forceNiceScale: true,
+            title: {
+                text: 'Hari'
+            }
+        },
+        grid: {
+            borderColor: '#e5e7eb',
+            strokeDashArray: 4
+        },
+        legend: {
+            position: 'bottom'
+        },
+        tooltip: {
+            shared: true,
+            y: {
+                formatter: function(val) {
+                    return val + ' hari';
                 }
             }
-        };
+        }
+    };
 
-        var chart = new ApexCharts(document.querySelector("#telatChart"), options);
-        chart.render();
-    </script>
+    var chart = new ApexCharts(
+        document.querySelector("#telatChart"),
+        options
+    );
+
+    chart.render();
+</script>
 
     <!-- Cuti Column Chart -->
-    <script>
-        var options = {
-            series: [{
-                    name: 'Cuti',
-                    data: @json($chartTimeoff['cuti'])
-                },
-                {
-                    name: 'Sakit',
-                    data: @json($chartTimeoff['sakit'])
-                },
-                {
-                    name: 'Unpaid Leave',
-                    data: @json($chartTimeoff['unpaid'])
-                },
-            ],
-            chart: {
-                type: 'bar',
-                height: 340
+
+<script>
+    var options = {
+        series: [
+            {
+                name: 'Cuti',
+                data: @json($chartTimeoff['cuti'])
             },
-            plotOptions: {
-                bar: {
-                    horizontal: false,
-                    columnWidth: '50%',
-                    borderRadius: 3,
-                    borderRadiusApplication: 'end'
-                },
+            {
+                name: 'Sakit',
+                data: @json($chartTimeoff['sakit'])
             },
-            dataLabels: {
-                enabled: true
-            },
-            stroke: {
-                show: true,
-                width: 2,
-                colors: ['transparent']
-            },
-            xaxis: {
-                categories: @json($chartTimeoff['bulan']),
-            },
-            yaxis: {
-                title: {
-                    text: 'Hari'
-                }
-            },
-            fill: {
-                opacity: 1,
-                colors: ['#2ecc71', '#3498db', '#e74c3c']
-            },
-            tooltip: {
-                y: {
-                    formatter: function(val) {
-                        return val + " hari"
-                    }
+            {
+                name: 'Unpaid Leave',
+                data: @json($chartTimeoff['unpaid'])
+            }
+        ],
+        chart: {
+            type: 'line',
+            height: 340,
+            toolbar: {
+                show: true
+            }
+        },
+        colors: ['#2ecc71', '#3498db', '#e74c3c'],
+        stroke: {
+            curve: 'smooth',
+            width: 3
+        },
+        markers: {
+            size: 4,
+            strokeWidth: 0,
+            hover: {
+                size: 7
+            }
+        },
+        dataLabels: {
+            enabled: false
+        },
+        xaxis: {
+            categories: @json($chartTimeoff['bulan'])
+        },
+        yaxis: {
+            min: 0,
+            forceNiceScale: true,
+            title: {
+                text: 'Hari'
+            }
+        },
+        grid: {
+            borderColor: '#e5e7eb',
+            strokeDashArray: 4
+        },
+        legend: {
+            position: 'bottom'
+        },
+        tooltip: {
+            shared: true,
+            y: {
+                formatter: function(val) {
+                    return val + ' hari';
                 }
             }
-        };
+        }
+    };
 
-        var chart = new ApexCharts(document.querySelector("#cutiChart"), options);
-        chart.render();
-    </script>
+    var chart = new ApexCharts(
+        document.querySelector("#cutiChart"),
+        options
+    );
+
+    chart.render();
+</script>
     <!-- End Apex Chart -->
 @endsection
