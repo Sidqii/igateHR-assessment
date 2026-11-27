@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Employee extends Model
+{
+    protected $fillable = [
+        'user_id',
+        'personal_first_name',
+        'personal_last_name',
+        'personal_email',
+        'personal_identity_type',
+        'personal_identity_number',
+        'personal_nik',
+        'personal_passport',
+        'personal_expired_date_identity_id',
+        'personal_postal_code',
+        'personal_address',
+        'personal_current_address',
+        'personal_birth_place',
+        'personal_birth_date',
+        'personal_phone',
+        'personal_mobile_phone',
+        'personal_gender',
+        'personal_marital_status',
+        'personal_blood_type',
+        'personal_religion',
+        'personal_avatar',
+        'employment_employee_id',
+        'employment_company_id',
+        'employment_organization_id',
+        'employment_organization_name',
+        'employment_job_position_id',
+        'employment_job_position',
+        'employment_job_level_id',
+        'employment_job_level',
+        'employment_status_id',
+        'employment_employment_status',
+        'employment_end_date',
+        'employment_branch_id',
+        'employment_branch',
+        'employment_join_date',
+        'employment_length_of_service',
+        'employment_grade',
+        'employment_class',
+        'employment_approval_line',
+        'employment_approval_line_employee_id',
+        'employment_status',
+        'employment_resign_date',
+        'employment_nationality_code',
+        'employment_sign_date',
+        'access_role_id',
+        'access_role_name',
+        'access_role_role_id',
+        'access_role_role_name',
+        'access_role_type',
+    ];
+}

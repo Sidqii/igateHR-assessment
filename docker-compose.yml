@@ -1,0 +1,118 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: igatehr_app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${APP_PORT:-8085}:80"
+    environment:
+      APP_NAME: "${APP_NAME:-IGATEHR}"
+      APP_ENV: "${APP_ENV:-production}"
+      APP_DEBUG: "${APP_DEBUG:-false}"
+      APP_KEY: "${APP_KEY}"
+      APP_URL: "${APP_URL:-https://igatehr.yourdomain.com}"
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: "${DB_DATABASE:-igatehr}"
+      DB_USERNAME: "${DB_USERNAME:-root}"
+      DB_PASSWORD: "${DB_PASSWORD:-${DB_ROOT_PASSWORD:-root}}"
+      SESSION_DRIVER: redis
+      CACHE_STORE: redis
+      QUEUE_CONNECTION: redis
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      RUN_MIGRATIONS: "${RUN_MIGRATIONS:-false}"
+      CONTAINER_ROLE: app
+    volumes:
+      - storage_data:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - igatehr_network
+
+  queue:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: igatehr_queue
+    restart: unless-stopped
+    environment:
+      APP_NAME: "${APP_NAME:-IGATEHR}"
+      APP_ENV: "${APP_ENV:-production}"
+      APP_KEY: "${APP_KEY}"
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: "${DB_DATABASE:-igatehr}"
+      DB_USERNAME: "${DB_USERNAME:-root}"
+      DB_PASSWORD: "${DB_PASSWORD:-${DB_ROOT_PASSWORD:-root}}"
+      SESSION_DRIVER: redis
+      CACHE_STORE: redis
+      QUEUE_CONNECTION: redis
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      CONTAINER_ROLE: queue
+    volumes:
+      - storage_data:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - igatehr_network
+
+  db:
+    image: mysql:8.0
+    container_name: igatehr_db
+    restart: unless-stopped
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    # Port database sengaja tidak dipublish ke public VPS agar aman.
+    # Jika perlu akses via GUI (DBeaver/Navicat), uncomment baris berikut (hanya bind ke 127.0.0.1):
+    # ports:
+    #   - "127.0.0.1:${FORWARD_DB_PORT:-33061}:3306"
+    environment:
+      MYSQL_DATABASE: "${DB_DATABASE:-igatehr}"
+      MYSQL_ROOT_PASSWORD: "${DB_PASSWORD:-${DB_ROOT_PASSWORD:-root}}"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$${MYSQL_ROOT_PASSWORD} mysqladmin ping -h 127.0.0.1 -u root || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
+    networks:
+      - igatehr_network
+
+  redis:
+    image: redis:alpine
+    container_name: igatehr_redis
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - igatehr_network
+
+networks:
+  igatehr_network:
+    driver: bridge
+
+volumes:
+  db_data:
+    driver: local
+  redis_data:
+    driver: local
+  storage_data:
+    driver: local
