@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#252a28">
+    <meta name="theme-color" content="#1e2936">
     <title>@yield('title', 'I-GATE HR') · Danpac</title>
     <link rel="icon" href="{{ asset('img/favicon.png') }}" type="image/png">
     <script>
@@ -28,27 +28,29 @@
     <div class="site-shell">
         <header class="app-header">
             <div class="header-inner">
-                <a class="brand" href="{{ route('home') }}" aria-label="I-GATE HR, halaman utama">
-                    <span class="brand-mark" aria-hidden="true">IG</span>
+                <div class="sidebar-brand-control">
+                    <a class="brand" href="{{ route('home') }}" aria-label="I-GATE HR, halaman utama">
+                        <span class="brand-mark" aria-hidden="true">IG</span>
 
-                    <span class="brand-copy">
-                        <strong>I-GATE HR</strong>
-                        <small>People operations</small>
-                    </span>
-                </a>
+                        <span class="brand-copy">
+                            <strong>I-GATE HR</strong>
+                            <small>People operations</small>
+                        </span>
+                    </a>
 
-                <button
-                    class="sidebar-toggle"
-                    type="button"
-                    aria-label="Ciutkan sidebar"
-                    aria-expanded="true"
-                    title="Ciutkan sidebar"
-                    data-sidebar-toggle
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="m14 6-6 6 6 6M9 12h8" />
-                    </svg>
-                </button>
+                    <button
+                        class="sidebar-toggle"
+                        type="button"
+                        aria-label="Ciutkan sidebar"
+                        aria-expanded="true"
+                        title="Ciutkan sidebar"
+                        data-sidebar-toggle
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m14 6-6 6 6 6M9 12h8" />
+                        </svg>
+                    </button>
+                </div>
 
                 <x-navigation />
 

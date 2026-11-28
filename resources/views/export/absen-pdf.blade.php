@@ -12,7 +12,7 @@
         }
 
         body {
-            color: #252a28;
+            color: #263748;
             font: 10px/1.4 DejaVu Sans, sans-serif;
         }
 
@@ -20,7 +20,7 @@
             display: table;
             width: 100%;
             padding-bottom: 12px;
-            border-bottom: 2px solid #d8583e;
+            border-bottom: 2px solid #416f9f;
         }
 
         .header-logo,
@@ -48,7 +48,7 @@
 
         .meta {
             margin: 12px 0 15px;
-            color: #555f59;
+            color: #68798a;
             line-height: 1.7;
         }
 
@@ -60,14 +60,14 @@
 
         .metrics td {
             padding: 8px;
-            border: 1px solid #e2dfd5;
-            background: #f6f4ee;
+            border: 1px solid #dce4ec;
+            background: #f1f4f7;
         }
 
         .metrics strong {
             display: block;
             margin-top: 3px;
-            color: #252a28;
+            color: #263748;
             font-size: 14px;
         }
 
@@ -105,18 +105,18 @@
         table.attendance th,
         table.attendance td {
             padding: 5px;
-            border: 1px solid #dedbd1;
+            border: 1px solid #dce4ec;
             text-align: left;
         }
 
         table.attendance th {
-            background: #efede5;
+            background: #e9eef3;
             font-size: 7px;
             text-transform: uppercase;
         }
 
         table.attendance tr:nth-child(even) td {
-            background: #faf9f5;
+            background: #f5f7f9;
         }
     </style>
 </head>

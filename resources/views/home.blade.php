@@ -23,7 +23,7 @@
         <section class="leave-balance" aria-label="Saldo cuti tersedia">
             <span>Saldo cuti saat ini</span>
 
-            <strong>{{ $cutiSisa ?? 0 }} <small>hari</small></strong>
+            <strong>{{ $cutiSisa ?? 0 }} <small style="letter-spacing: 1px;">hari</small></strong>
 
             <small>{{ $cutiTerpakai ?? 0 }} hari sudah digunakan · {{ $cutiHangus ?? 0 }} hari hangus</small>
         </section>
@@ -55,11 +55,11 @@
         </div>
 
         <div class="metric metric--warning">
-            <span class="metric-label">Tidak hadir</span>
+            <span class="metric-label">Keterlambatan</span>
 
-            <strong class="metric-value">{{ $tidakHadir }}</strong>
+            <strong class="metric-value">{{ ($telat['telat_≤15_menit'] ?? 0) + ($telat['telat_>15_menit'] ?? 0) }}</strong>
 
-            <span class="metric-note">Hari kerja tanpa kehadiran</span>
+            <span class="metric-note">Total clock-in terlambat</span>
         </div>
     </section>
 

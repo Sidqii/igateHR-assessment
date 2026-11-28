@@ -407,9 +407,17 @@ function makeChartImage(title, values) {
     canvas.width = 720;
     canvas.height = 360;
     const context = canvas.getContext('2d');
-    context.fillStyle = '#fffefa';
+    const styles = getComputedStyle(document.documentElement);
+    const readColor = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
+    const palette = [
+        readColor('--accent', '#416f9f'),
+        readColor('--green', '#3c745b'),
+        readColor('--warning', '#ad6a1c'),
+    ];
+
+    context.fillStyle = readColor('--surface', '#fafbfc');
     context.fillRect(0, 0, canvas.width, canvas.height);
-    context.fillStyle = '#252a28';
+    context.fillStyle = readColor('--ink', '#263748');
     context.font = 'bold 24px sans-serif';
     context.fillText(title, 34, 48);
 
@@ -425,13 +433,13 @@ function makeChartImage(title, values) {
     labels.forEach((label, index) => {
         const height = Math.max(4, (numbers[index] / maximum) * chartHeight);
         const x = chartLeft + index * (columnWidth + columnGap);
-        context.fillStyle = ['#d8583e', '#72987b', '#d2e85b'][index % 3];
+        context.fillStyle = palette[index % palette.length];
         context.fillRect(x, chartTop + chartHeight - height, columnWidth, height);
-        context.fillStyle = '#555f59';
+        context.fillStyle = readColor('--muted', '#68798a');
         context.font = '14px sans-serif';
         context.fillText(label, x, chartTop + chartHeight + 28, columnWidth + 14);
         context.font = 'bold 16px sans-serif';
-        context.fillStyle = '#252a28';
+        context.fillStyle = readColor('--ink', '#263748');
         context.fillText(String(numbers[index]), x, chartTop + chartHeight - height - 9);
     });
 

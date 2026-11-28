@@ -1,4 +1,4 @@
-<h2 style="font-family: Arial, sans-serif; color: #252a28;">REKAP ABSEN</h2>
+<h2 style="font-family: Arial, sans-serif; color: #263748;">REKAP ABSEN</h2>
 
 <p style="margin: 0; font-family: Arial, sans-serif;">
     Karyawan: {{ $idKaryawan->employment_employee_id }} · {{ $idKaryawan->personal_first_name }} {{ $idKaryawan->personal_last_name }}

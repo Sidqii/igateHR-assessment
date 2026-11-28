@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#252a28">
+    <meta name="theme-color" content="#1e2936">
     <title>@yield('title', 'Akun') · I-GATE HR</title>
     <link rel="icon" href="{{ asset('img/favicon.png') }}" type="image/png">
     <script>
@@ -23,7 +23,13 @@
     <main class="auth-shell">
         <section class="auth-story" aria-label="Tentang I-GATE HR">
             <a class="brand-logo" href="{{ route('login') }}">
-                <img src="{{ asset('img/danpac-logo-blue.png') }}" alt="Danpac Pharma">
+                <img
+                    src="{{ asset('img/danpac-logo-blue.png') }}"
+                    data-theme-logo
+                    data-logo-light="{{ asset('img/danpac-logo-blue.png') }}"
+                    data-logo-dark="{{ asset('img/danpac-logo-light.png') }}"
+                    alt="Danpac Pharma"
+                >
             </a>
 
             <div class="auth-story-copy">
@@ -49,7 +55,14 @@
 
             <div class="auth-form-wrap">
                 <a class="auth-mobile-brand" href="{{ route('login') }}">
-                    <img class="brand-logo" src="{{ asset('img/danpac-logo-blue.png') }}" alt="Danpac Pharma">
+                    <img
+                        class="brand-logo"
+                        src="{{ asset('img/danpac-logo-blue.png') }}"
+                        data-theme-logo
+                        data-logo-light="{{ asset('img/danpac-logo-blue.png') }}"
+                        data-logo-dark="{{ asset('img/danpac-logo-light.png') }}"
+                        alt="Danpac Pharma"
+                    >
                 </a>
 
                 <x-flash-messages />
