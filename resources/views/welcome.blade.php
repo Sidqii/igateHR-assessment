@@ -7,7 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>I-GATE HR · Danpac</title>
     <link rel="icon" href="{{ asset('img/favicon.png') }}" type="image/png">
-    @vite('resources/js/app.js')
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 <body class="error-page">

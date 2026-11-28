@@ -12,11 +12,15 @@
         try {
             const savedTheme = localStorage.getItem('igatehr-theme');
             document.documentElement.dataset.theme = ['light', 'dark', 'system'].includes(savedTheme) ? savedTheme : 'system';
+
+            const sidebarState = localStorage.getItem('igatehr-sidebar');
+            document.documentElement.dataset.sidebar = sidebarState === 'collapsed' ? 'collapsed' : 'expanded';
         } catch {
             document.documentElement.dataset.theme = 'system';
+            document.documentElement.dataset.sidebar = 'expanded';
         }
     </script>
-    @vite('resources/js/app.js')
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     @yield('head')
 </head>
 
@@ -33,33 +37,23 @@
                     </span>
                 </a>
 
+                <button
+                    class="sidebar-toggle"
+                    type="button"
+                    aria-label="Ciutkan sidebar"
+                    aria-expanded="true"
+                    title="Ciutkan sidebar"
+                    data-sidebar-toggle
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m14 6-6 6 6 6M9 12h8" />
+                    </svg>
+                </button>
+
                 <x-navigation />
 
                 <div class="account-area">
-                    <label class="theme-control">
-                        <span>Tema</span>
-                        <select aria-label="Pilih tema tampilan" data-theme-control>
-                            <option value="system">Sistem</option>
-                            <option value="light">Light</option>
-                            <option value="dark">Dark</option>
-                        </select>
-                    </label>
-
-                    <span class="account-initials" aria-hidden="true">
-                        {{ mb_strtoupper(mb_substr(auth()->user()->first_name ?? 'U', 0, 1)) }}
-                    </span>
-
-                    <span class="account-copy">
-                        <strong>{{ auth()->user()->first_name }} {{ auth()->user()->last_name }}</strong>
-                        <span>{{ auth()->user()->role }}</span>
-                    </span>
-
-                    <a
-                        class="signout-link"
-                        href="{{ url('/logout') }}"
-                        data-confirm="Keluar dari akun I-GATE HR?">
-                        Keluar
-                    </a>
+                    <x-profile-menu mobile />
 
                     <button
                         class="mobile-nav-toggle"
@@ -80,6 +74,10 @@
                 <x-navigation mobile />
             </div>
         </header>
+
+        <div class="desktop-profile-area">
+            <x-profile-menu />
+        </div>
 
         <main class="workspace">
             <div class="workspace-meta">
