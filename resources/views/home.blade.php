@@ -1,584 +1,150 @@
-@extends('layout')
+@extends('layouts.app')
 
-@section('konten')
-    <div class="bg-white rounded-lg mb-4 p-4">
-        <h2 class="text-2xl font-bold">Halo {{ auth()->user()->first_name }} {{ auth()->user()->last_name }}</h2>
-        <p class="text-gray-600">Hari ini {{ $hari }},
-            {{ $today }}</p>
+@section('title', 'Ringkasan')
+
+@section('content')
+    <x-page-heading eyebrow="Ringkasan kehadiran" title="Ritme kerja Anda."
+        description="Pantau kehadiran, ketepatan waktu, dan saldo cuti tahun ini." />
+
+    <div class="dashboard-lead">
+        <section class="welcome-panel">
+            <p class="eyebrow">I-GATE HR · Dashboard personal</p>
+            <h2>Halo, {{ $employee->personal_first_name ?? auth()->user()->first_name }}.</h2>
+            <p>Ringkasan aktivitas dari {{ $awalTahun }} sampai {{ $bulanIni }}.</p>
+            <span class="welcome-date">{{ $hari }}, {{ $today }}</span>
+        </section>
+        <section class="leave-balance" aria-label="Saldo cuti tersedia">
+            <span>Saldo cuti saat ini</span>
+            <strong>{{ $cutiSisa ?? 0 }} <small>hari</small></strong>
+            <small>{{ $cutiTerpakai ?? 0 }} hari sudah digunakan · {{ $cutiHangus ?? 0 }} hari hangus</small>
+        </section>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-2">
-        <div class="bg-white border-2 border-blue-300 rounded-lg dark:border-gray-600 h-85 lg:h-64 lg:w-full p-2">
-            <h4 class="font-bold text-lg text-center">Total Kehadiran</h4>
-            <div class="grid grid-cols-1 lg:grid-cols-2 h-50 mt-1">
-                <div class="lg:border-2 lg:rounded-bl-md lg:rounded-tl-md lg:border-gray-400">
-                    <div class="lg:ml-2 mt-2">
-                        <p class="text-sm font-medium">Periode : {{ $awalTahun }} - {{ $bulanIni }}</p>
-                        <p class="text-sm font-medium">Total Hari Kerja : {{ $totalHariKerja }}</p>
-                        <p class="text-sm font-medium">Total Kehadiran : {{ $totalKehadiran }}</p>
-                    </div>
+
+    <section class="metric-ribbon" aria-label="Ringkasan kehadiran">
+        <div class="metric metric--accent">
+            <span class="metric-label">Kehadiran</span>
+            <strong class="metric-value">{{ $persenKehadiran }}%</strong>
+            <span class="metric-note">{{ $totalKehadiran }} dari {{ $totalHariKerja }} hari kerja</span>
+        </div>
+        <div class="metric metric--green">
+            <span class="metric-label">Hari kerja</span>
+            <strong class="metric-value">{{ $totalHariKerja }}</strong>
+            <span class="metric-note">Tahun berjalan</span>
+        </div>
+        <div class="metric">
+            <span class="metric-label">Hadir</span>
+            <strong class="metric-value">{{ $totalKehadiran }}</strong>
+            <span class="metric-note">Catatan clock-in</span>
+        </div>
+        <div class="metric metric--warning">
+            <span class="metric-label">Tidak hadir</span>
+            <strong class="metric-value">{{ $tidakHadir }}</strong>
+            <span class="metric-note">Hari kerja tanpa kehadiran</span>
+        </div>
+    </section>
+
+    <div class="dashboard-columns">
+        <section class="panel">
+            <div class="panel-header">
+                <div><h2>Hari kerja &amp; kehadiran</h2><p>Pergerakan bulanan sepanjang {{ $awalTahun }}–{{ $bulanIni }}</p></div>
+            </div>
+            <div class="panel-body">
+                <div class="chart-legend">
+                    <span><i class="legend-dot legend-dot--muted"></i>Hari kerja</span>
+                    <span><i class="legend-dot"></i>Kehadiran</span>
                 </div>
-                <div id="hadirPieChart"
-                    class="flex justify-center items-center lg:border-2 lg:rounded-br-md lg:rounded-tr-md lg:border-gray-400">
+                @php
+                    $maxHariKerja = max(1, max($chartKehadiran['hari_kerja'] ?: [1]));
+                    $jumlahBulan = max(1, count($chartKehadiran['bulan']));
+                @endphp
+                <div class="data-bars" style="--bar-count: {{ $jumlahBulan }}">
+                    @foreach ($chartKehadiran['bulan'] as $index => $bulan)
+                        @php
+                            $hariKerja = $chartKehadiran['hari_kerja'][$index] ?? 0;
+                            $kehadiran = $chartKehadiran['kehadiran'][$index] ?? 0;
+                            $tinggiKerja = max(3, ($hariKerja / $maxHariKerja) * 100);
+                            $tinggiHadir = max(3, ($kehadiran / $maxHariKerja) * 100);
+                        @endphp
+                        <div class="data-bar-item" title="{{ $bulan }} · {{ $kehadiran }} hadir dari {{ $hariKerja }} hari kerja">
+                            <div class="data-bar-stack">
+                                <span class="data-bar data-bar--muted" style="height: {{ $tinggiKerja }}%"></span>
+                                <span class="data-bar" style="height: {{ $tinggiHadir }}%"></span>
+                            </div>
+                            <span class="data-bar-label">{{ $bulan }}</span>
+                        </div>
+                    @endforeach
                 </div>
             </div>
-        </div>
-        <div class="bg-white border-2 rounded-lg border-blue-300 dark:border-gray-600 h-85 lg:h-64 p-2">
-            <h4 class="font-bold text-lg text-center">Keterlambatan</h4>
-            <div class="grid grid-cols-1 lg:grid-cols-2 h-50 mt-1">
-                <div class="lg:border-2 lg:rounded-bl-md lg:rounded-tl-md lg:border-gray-400">
-                    <div class="lg:ml-2 mt-2">
-                        <p class="text-sm font-medium">Periode : {{ $awalTahun }} - {{ $bulanIni }}</p>
-                        <p class="text-sm font-medium">Total Ontime : {{ $telat['onTime'] }}</p>
-                        <p class="text-sm font-medium">Total Telat &le; 15 Menit : {{ $telat['telat_≤15_menit'] }}</p>
-                        <p class="text-sm font-medium">Total Telat &gt; 15 Menit : {{ $telat['telat_>15_menit'] }}</p>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header"><div><h2>Ketepatan waktu</h2><p>Ringkasan clock-in tahun berjalan</p></div></div>
+            @php
+                $totalClockIn = max(1, $telat['onTime'] + $telat['telat_≤15_menit'] + $telat['telat_>15_menit']);
+            @endphp
+            <div class="panel-body">
+                <div class="meter-list">
+                    <div class="meter-row">
+                        <span>Tepat waktu</span>
+                        <span class="meter-track"><i class="meter-fill meter-fill--green" style="width: {{ min(100, ($telat['onTime'] / $totalClockIn) * 100) }}%"></i></span>
+                        <strong class="meter-number">{{ $telat['onTime'] }}</strong>
+                    </div>
+                    <div class="meter-row">
+                        <span>Telat ≤ 15 menit</span>
+                        <span class="meter-track"><i class="meter-fill meter-fill--warning" style="width: {{ min(100, ($telat['telat_≤15_menit'] / $totalClockIn) * 100) }}%"></i></span>
+                        <strong class="meter-number">{{ $telat['telat_≤15_menit'] }}</strong>
+                    </div>
+                    <div class="meter-row">
+                        <span>Telat &gt; 15 menit</span>
+                        <span class="meter-track"><i class="meter-fill" style="width: {{ min(100, ($telat['telat_>15_menit'] / $totalClockIn) * 100) }}%"></i></span>
+                        <strong class="meter-number">{{ $telat['telat_>15_menit'] }}</strong>
                     </div>
                 </div>
-                <div id="telatPieChart"
-                    class="flex justify-center items-center lg:border-2 lg:rounded-br-md lg:rounded-tr-md lg:border-gray-400">
+                <div class="eyebrow-rule">Saldo cuti</div>
+                <div class="stat-list">
+                    <div class="stat-row"><span>Saldo awal</span><strong>{{ $saldoAwalCuti }}</strong></div>
+                    <div class="stat-row"><span>Terpakai</span><strong>{{ $cutiTerpakai }}</strong></div>
+                    <div class="stat-row"><span>Hangus</span><strong>{{ $cutiHangus }}</strong></div>
+                    <div class="stat-row"><span>Sisa</span><strong>{{ $cutiSisa ?? 0 }}</strong></div>
                 </div>
             </div>
-        </div>
-        <div class="bg-white border-2 rounded-lg border-blue-300 dark:border-gray-600 h-85 lg:h-64 p-2">
-            <h4 class="font-bold text-lg text-center">Cuti</h4>
-            <div class="grid grid-cols-1 lg:grid-cols-2 h-50 mt-1">
-                <div class="lg:border-2 lg:rounded-bl-md lg:rounded-tl-md lg:border-gray-400">
-                    <div class="lg:ml-2 mt-2">
-                        <p class="text-sm font-medium">Periode : {{ $awalTahun }} - {{ $bulanIni }}</p>
-                        <p class="text-sm font-medium">Jumlah Cuti : {{ $saldoAwalCuti }}</p>
-                        <p class="text-sm font-medium">Terpakai : {{ $cutiTerpakai }}</p>
-                        <p class="text-sm font-medium">Hangus : {{ $cutiHangus }}</p>
-                        <p class="text-sm font-medium">Sisa : {{ $cutiSisa }}</p>
-                    </div>
+        </section>
+    </div>
+
+    <div class="dashboard-columns dashboard-columns--equal">
+        <section class="panel">
+            <div class="panel-header"><div><h2>Rincian keterlambatan</h2><p>Jumlah hari berdasarkan waktu clock-in pertama.</p></div></div>
+            <div class="panel-body stat-list">
+                <div class="stat-row"><span>Tepat waktu</span><strong>{{ $telat['onTime'] }}</strong></div>
+                <div class="stat-row"><span>Terlambat sampai 15 menit</span><strong>{{ $telat['telat_≤15_menit'] }}</strong></div>
+                <div class="stat-row"><span>Terlambat lebih dari 15 menit</span><strong>{{ $telat['telat_>15_menit'] }}</strong></div>
+            </div>
+        </section>
+        <section class="panel">
+            <div class="panel-header"><div><h2>Penggunaan cuti bulanan</h2><p>Cuti, sakit, dan unpaid leave yang disetujui.</p></div></div>
+            <div class="panel-body">
+                <div class="chart-legend">
+                    <span><i class="legend-dot"></i>Cuti</span>
+                    <span><i class="legend-dot legend-dot--green"></i>Sakit</span>
+                    <span><i class="legend-dot legend-dot--muted"></i>Unpaid</span>
                 </div>
-                <div id="cutiPieChart"
-                    class="flex justify-center items-center lg:border-2 lg:rounded-br-md lg:rounded-tr-md lg:border-gray-400">
+                @php
+                    $maxTimeoff = max(1, max(array_merge($chartTimeoff['cuti'], $chartTimeoff['sakit'], $chartTimeoff['unpaid'], [1])));
+                    $jumlahTimeoff = max(1, count($chartTimeoff['bulan']));
+                @endphp
+                <div class="data-bars" style="--bar-count: {{ $jumlahTimeoff }}">
+                    @foreach ($chartTimeoff['bulan'] as $index => $bulan)
+                        <div class="data-bar-item" title="{{ $bulan }}">
+                            <div class="data-bar-stack">
+                                <span class="data-bar" style="height: {{ max(3, (($chartTimeoff['cuti'][$index] ?? 0) / $maxTimeoff) * 100) }}%"></span>
+                                <span class="data-bar data-bar--green" style="height: {{ max(3, (($chartTimeoff['sakit'][$index] ?? 0) / $maxTimeoff) * 100) }}%"></span>
+                                <span class="data-bar data-bar--muted" style="height: {{ max(3, (($chartTimeoff['unpaid'][$index] ?? 0) / $maxTimeoff) * 100) }}%"></span>
+                            </div>
+                            <span class="data-bar-label">{{ $bulan }}</span>
+                        </div>
+                    @endforeach
                 </div>
             </div>
-        </div>
+        </section>
     </div>
-    <div class="bg-white border-2 rounded-lg border-blue-300 dark:border-gray-600 h-96 mb-4 p-2">
-        <h4 class="font-bold text-lg">Kehadiran</h4>
-        <div id="hadirChart"></div>
-    </div>
-
-    <div class="bg-white border-2 rounded-lg border-blue-300 dark:border-gray-600 h-96 mb-4 p-2">
-        <h4 class="font-bold text-lg">Keterlambatan</h4>
-        <div id="telatChart"></div>
-    </div>
-
-    <div class="bg-white border-2 rounded-lg border-blue-300 dark:border-gray-600 h-96 mb-4 p-2">
-        <h4 class="font-bold text-lg">Cuti</h4>
-        <div id="cutiChart"></div>
-    </div>
-@endsection
-
-@section('charts')
-    <!-- Apex Chart -->
-
-    <!-- Kehadiran Pie Chart -->
-    <script>
-        var options = {
-            series: [
-                {{ $totalKehadiran }},
-                {{ $tidakHadir }}
-            ],
-            chart: {
-                type: 'pie',
-                width: '100%',
-                height: '100%',
-            },
-            labels: ['Kehadiran', 'Tidak Hadir'],
-            dataLabels: {
-                enabled: true,
-                formatter: function(val) {
-                    return val.toFixed(1) + "%";
-                },
-                style: {
-                    fontSize: '14px',
-                    fontWeight: 'bold',
-                    colors: ['#000']
-                },
-                dropShadow: {
-                    enabled: true,
-                    top: 1,
-                    left: 1,
-                    blur: 1,
-                    opacity: 0.6
-                }
-            },
-            plotOptions: {
-                pie: {
-                    dataLabels: {
-                        offset: -10
-                    }
-                }
-            },
-            fill: {
-                opacity: 1,
-                colors: ['#3498db', '#e74c3c']
-            },
-            legend: {
-                position: 'bottom',
-                fontSize: '14px',
-                labels: {
-                    colors: '#333'
-                }
-            },
-            responsive: [{
-                    breakpoint: 1024,
-                    options: {
-                        chart: {
-                            width: 280
-                        },
-                        legend: {
-                            position: 'bottom'
-                        }
-                    }
-                },
-                {
-                    breakpoint: 768,
-                    options: {
-                        chart: {
-                            width: 220
-                        },
-                        legend: {
-                            position: 'bottom'
-                        },
-                        dataLabels: {
-                            style: {
-                                fontSize: '12px'
-                            }
-                        }
-                    }
-                },
-                {
-                    breakpoint: 480,
-                    options: {
-                        chart: {
-                            width: 200
-                        },
-                        legend: {
-                            position: 'bottom'
-                        },
-                        dataLabels: {
-                            style: {
-                                fontSize: '11px'
-                            }
-                        }
-                    }
-                }
-            ]
-        };
-
-        var chart = new ApexCharts(document.querySelector("#hadirPieChart"), options);
-        chart.render();
-    </script>
-
-    <!-- Keterlambatan Pie Chart -->
-    <script>
-        var options = {
-            series: [
-                {{ $telat['onTime'] }},
-                {{ $telat['telat_≤15_menit'] }},
-                {{ $telat['telat_>15_menit'] }}
-            ],
-            chart: {
-                type: 'pie',
-                width: '100%',
-                height: '100%',
-            },
-            labels: ['Ontime', '<=15', '>15'],
-            dataLabels: {
-                enabled: true,
-                formatter: function(val) {
-                    return val.toFixed(1) + "%";
-                },
-                style: {
-                    fontSize: '14px',
-                    fontWeight: 'bold',
-                    colors: ['#000']
-                },
-                dropShadow: {
-                    enabled: true,
-                    top: 1,
-                    left: 1,
-                    blur: 1,
-                    opacity: 0.6
-                }
-            },
-            plotOptions: {
-                pie: {
-                    dataLabels: {
-                        offset: -10
-                    }
-                }
-            },
-            fill: {
-                opacity: 1,
-                colors: ['#3498db', '#e67e22', '#e74c3c']
-            },
-            legend: {
-                position: 'bottom',
-                fontSize: '14px',
-                labels: {
-                    colors: '#333'
-                }
-            },
-            responsive: [{
-                    breakpoint: 1024,
-                    options: {
-                        chart: {
-                            width: 280
-                        },
-                        legend: {
-                            position: 'bottom'
-                        }
-                    }
-                },
-                {
-                    breakpoint: 768,
-                    options: {
-                        chart: {
-                            width: 220
-                        },
-                        legend: {
-                            position: 'bottom'
-                        },
-                        dataLabels: {
-                            style: {
-                                fontSize: '12px'
-                            }
-                        }
-                    }
-                },
-                {
-                    breakpoint: 480,
-                    options: {
-                        chart: {
-                            width: 200
-                        },
-                        legend: {
-                            position: 'bottom'
-                        },
-                        dataLabels: {
-                            style: {
-                                fontSize: '11px'
-                            }
-                        }
-                    }
-                }
-            ]
-        };
-
-        var chart = new ApexCharts(document.querySelector("#telatPieChart"), options);
-        chart.render();
-    </script>
-
-    <!-- Cuti Pie Chart -->
-    <script>
-        var options = {
-            series: [
-                {{ $cutiSisa }},
-                {{ $cutiTerpakai }}
-            ],
-            chart: {
-                type: 'pie',
-                width: '100%',
-                height: '100%',
-            },
-            labels: ['Sisa Cuti', 'Terpakai'],
-            dataLabels: {
-                enabled: true,
-                formatter: function(val) {
-                    return val.toFixed(1) + "%";
-                },
-                style: {
-                    fontSize: '14px',
-                    fontWeight: 'bold',
-                    colors: ['#000']
-                },
-                dropShadow: {
-                    enabled: true,
-                    top: 1,
-                    left: 1,
-                    blur: 1,
-                    opacity: 0.6
-                }
-            },
-            plotOptions: {
-                pie: {
-                    dataLabels: {
-                        offset: -10
-                    }
-                }
-            },
-            fill: {
-                opacity: 1,
-                colors: ['#3498db', '#2ecc71']
-            },
-            legend: {
-                position: 'bottom',
-                fontSize: '14px',
-                labels: {
-                    colors: '#333'
-                }
-            },
-            responsive: [{
-                    breakpoint: 1024,
-                    options: {
-                        chart: {
-                            width: 280
-                        },
-                        legend: {
-                            position: 'bottom'
-                        }
-                    }
-                },
-                {
-                    breakpoint: 768,
-                    options: {
-                        chart: {
-                            width: 220
-                        },
-                        legend: {
-                            position: 'bottom'
-                        },
-                        dataLabels: {
-                            style: {
-                                fontSize: '12px'
-                            }
-                        }
-                    }
-                },
-                {
-                    breakpoint: 480,
-                    options: {
-                        chart: {
-                            width: 200
-                        },
-                        legend: {
-                            position: 'bottom'
-                        },
-                        dataLabels: {
-                            style: {
-                                fontSize: '11px'
-                            }
-                        }
-                    }
-                }
-            ]
-        };
-
-        var chart = new ApexCharts(document.querySelector("#cutiPieChart"), options);
-
-        chart.render();
-    </script>
-
-    <!-- Kehadiran Column Chart -->
-    <script>
-        var options = {
-            series: [{
-                    name: 'Hari Kerja',
-                    data: @json($chartKehadiran['hari_kerja'])
-                },
-                {
-                    name: 'Kehadiran',
-                    data: @json($chartKehadiran['kehadiran'])
-                },
-            ],
-            chart: {
-                type: 'bar',
-                height: 340
-            },
-            plotOptions: {
-                bar: {
-                    horizontal: false,
-                    columnWidth: '50%',
-                    borderRadius: 3,
-                    borderRadiusApplication: 'end'
-                },
-            },
-            dataLabels: {
-                enabled: true
-            },
-            stroke: {
-                show: true,
-                width: 2,
-                colors: ['transparent']
-            },
-            xaxis: {
-                categories: @json($chartKehadiran['bulan']),
-            },
-            yaxis: {
-                title: {
-                    text: 'Hari'
-                }
-            },
-            fill: {
-                opacity: 1,
-                colors: ['#2ecc71', '#3498db']
-            },
-            tooltip: {
-                y: {
-                    formatter: function(val) {
-                        return val + " hari"
-                    }
-                }
-            }
-        };
-
-        var chart = new ApexCharts(document.querySelector("#hadirChart"), options);
-        chart.render();
-    </script>
-
-    <!-- Keterlambatan Column Chart -->
-
-<script>
-    var options = {
-        series: [
-            {
-                name: 'Ontime',
-                data: @json($chartKehadiran['ontime'])
-            },
-            {
-                name: 'Telat <= 15',
-                data: @json($chartKehadiran['telatB15'])
-            },
-            {
-                name: 'Telat > 15',
-                data: @json($chartKehadiran['telatA15'])
-            }
-        ],
-        chart: {
-            type: 'line',
-            height: 340,
-            toolbar: {
-                show: true
-            }
-        },
-        colors: ['#3498db', '#e67e22', '#e74c3c'],
-        stroke: {
-            curve: 'smooth',
-            width: 3
-        },
-        markers: {
-            size: 4,
-            strokeWidth: 0,
-            hover: {
-                size: 7
-            }
-        },
-        dataLabels: {
-            enabled: false
-        },
-        xaxis: {
-            categories: @json($chartKehadiran['bulan'])
-        },
-        yaxis: {
-            min: 0,
-            forceNiceScale: true,
-            title: {
-                text: 'Hari'
-            }
-        },
-        grid: {
-            borderColor: '#e5e7eb',
-            strokeDashArray: 4
-        },
-        legend: {
-            position: 'bottom'
-        },
-        tooltip: {
-            shared: true,
-            y: {
-                formatter: function(val) {
-                    return val + ' hari';
-                }
-            }
-        }
-    };
-
-    var chart = new ApexCharts(
-        document.querySelector("#telatChart"),
-        options
-    );
-
-    chart.render();
-</script>
-
-    <!-- Cuti Column Chart -->
-
-<script>
-    var options = {
-        series: [
-            {
-                name: 'Cuti',
-                data: @json($chartTimeoff['cuti'])
-            },
-            {
-                name: 'Sakit',
-                data: @json($chartTimeoff['sakit'])
-            },
-            {
-                name: 'Unpaid Leave',
-                data: @json($chartTimeoff['unpaid'])
-            }
-        ],
-        chart: {
-            type: 'line',
-            height: 340,
-            toolbar: {
-                show: true
-            }
-        },
-        colors: ['#2ecc71', '#3498db', '#e74c3c'],
-        stroke: {
-            curve: 'smooth',
-            width: 3
-        },
-        markers: {
-            size: 4,
-            strokeWidth: 0,
-            hover: {
-                size: 7
-            }
-        },
-        dataLabels: {
-            enabled: false
-        },
-        xaxis: {
-            categories: @json($chartTimeoff['bulan'])
-        },
-        yaxis: {
-            min: 0,
-            forceNiceScale: true,
-            title: {
-                text: 'Hari'
-            }
-        },
-        grid: {
-            borderColor: '#e5e7eb',
-            strokeDashArray: 4
-        },
-        legend: {
-            position: 'bottom'
-        },
-        tooltip: {
-            shared: true,
-            y: {
-                formatter: function(val) {
-                    return val + ' hari';
-                }
-            }
-        }
-    };
-
-    var chart = new ApexCharts(
-        document.querySelector("#cutiChart"),
-        options
-    );
-
-    chart.render();
-</script>
-    <!-- End Apex Chart -->
 @endsection
