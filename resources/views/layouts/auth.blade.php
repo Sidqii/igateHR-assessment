@@ -17,19 +17,26 @@
             <a class="brand-logo" href="{{ route('login') }}">
                 <img src="{{ asset('img/danpac-logo-blue.png') }}" alt="Danpac Pharma">
             </a>
+
             <div class="auth-story-copy">
                 <p class="eyebrow">Danpac · People operations</p>
+
                 <h1>Kerja tim yang baik dimulai dari informasi yang jelas.</h1>
+
                 <p>I-GATE HR menyatukan informasi kehadiran dan operasional karyawan dalam satu ruang kerja.</p>
             </div>
+
             <div class="auth-story-foot">Internal workforce platform · {{ date('Y') }}</div>
         </section>
+
         <section class="auth-panel">
             <div class="auth-form-wrap">
                 <a class="auth-mobile-brand" href="{{ route('login') }}">
                     <img class="brand-logo" src="{{ asset('img/danpac-logo-blue.png') }}" alt="Danpac Pharma">
                 </a>
+
                 <x-flash-messages />
+
                 @yield('content')
             </div>
         </section>

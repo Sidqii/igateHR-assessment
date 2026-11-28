@@ -17,10 +17,26 @@
     </x-page-heading>
 
     <section class="metric-ribbon" aria-label="Ringkasan laporan">
-        <div class="metric"><span class="metric-label">Hari kerja</span><strong class="metric-value">{{ $chartData['hariKerja'] }}</strong><span class="metric-note">Dalam periode</span></div>
-        <div class="metric metric--green"><span class="metric-label">Kehadiran</span><strong class="metric-value">{{ $chartData['kehadiran'] }}</strong><span class="metric-note">Clock-in tercatat</span></div>
-        <div class="metric"><span class="metric-label">Tepat waktu</span><strong class="metric-value">{{ $chartData['ontime'] }}</strong><span class="metric-note">Maks. selisih 59 detik</span></div>
-        <div class="metric metric--accent"><span class="metric-label">Terlambat</span><strong class="metric-value">{{ $chartData['telat15'] + $chartData['telatLebih15'] }}</strong><span class="metric-note">{{ $chartData['telat15'] }} ≤15 menit · {{ $chartData['telatLebih15'] }} &gt;15 menit</span></div>
+        <div class="metric">
+            <span class="metric-label">Hari kerja</span>
+            <strong class="metric-value">{{ $chartData['hariKerja'] }}</strong>
+            <span class="metric-note">Dalam periode</span>
+        </div>
+        <div class="metric metric--green">
+            <span class="metric-label">Kehadiran</span>
+            <strong class="metric-value">{{ $chartData['kehadiran'] }}</strong>
+            <span class="metric-note">Clock-in tercatat</span>
+        </div>
+        <div class="metric">
+            <span class="metric-label">Tepat waktu</span>
+            <strong class="metric-value">{{ $chartData['ontime'] }}</strong>
+            <span class="metric-note">Maks. selisih 59 detik</span>
+        </div>
+        <div class="metric metric--accent">
+            <span class="metric-label">Terlambat</span>
+            <strong class="metric-value">{{ $chartData['telat15'] + $chartData['telatLebih15'] }}</strong>
+            <span class="metric-note">{{ $chartData['telat15'] }} ≤15 menit · {{ $chartData['telatLebih15'] }} &gt;15 menit</span>
+        </div>
     </section>
 
     <section class="panel" style="margin-top: 17px">
@@ -63,17 +79,41 @@
                 <div>
                     <div class="eyebrow-rule">Keterlambatan</div>
                     <div class="stat-list">
-                        <div class="stat-row"><span>Tepat waktu</span><strong>{{ $chartData['ontime'] }}</strong></div>
-                        <div class="stat-row"><span>Terlambat ≤ 15 menit</span><strong>{{ $chartData['telat15'] }}</strong></div>
-                        <div class="stat-row"><span>Terlambat &gt; 15 menit</span><strong>{{ $chartData['telatLebih15'] }}</strong></div>
+                        <div class="stat-row">
+                            <span>Tepat waktu</span>
+                            <strong>{{ $chartData['ontime'] }}</strong>
+                        </div>
+
+                        <div class="stat-row">
+                            <span>Terlambat ≤ 15 menit</span>
+                            <strong>{{ $chartData['telat15'] }}</strong>
+                        </div>
+
+                        <div class="stat-row">
+                            <span>Terlambat &gt; 15 menit</span>
+                            <strong>{{ $chartData['telatLebih15'] }}</strong>
+                        </div>
                     </div>
                 </div>
+
                 <div>
                     <div class="eyebrow-rule">Saldo cuti</div>
+
                     <div class="stat-list">
-                        <div class="stat-row"><span>Saldo awal</span><strong>{{ $saldoAwalCuti ?? 0 }}</strong></div>
-                        <div class="stat-row"><span>Terpakai</span><strong>{{ $cutiTerpakai ?? 0 }}</strong></div>
-                        <div class="stat-row"><span>Sisa</span><strong>{{ $cutiSisa ?? 0 }}</strong></div>
+                        <div class="stat-row">
+                            <span>Saldo awal</span>
+                            <strong>{{ $saldoAwalCuti ?? 0 }}</strong>
+                        </div>
+
+                        <div class="stat-row">
+                            <span>Terpakai</span>
+                            <strong>{{ $cutiTerpakai ?? 0 }}</strong>
+                        </div>
+
+                        <div class="stat-row">
+                            <span>Sisa</span>
+                            <strong>{{ $cutiSisa ?? 0 }}</strong>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -82,26 +122,49 @@
 
     <div class="dashboard-columns">
         <section class="panel">
-            <div class="panel-header"><div><h2>Hari kerja dan kehadiran</h2><p>Ringkasan per bulan di dalam rentang laporan.</p></div></div>
+            <div class="panel-header">
+                <div>
+                    <h2>Hari kerja dan kehadiran</h2>
+                    <p>Ringkasan per bulan di dalam rentang laporan.</p>
+                </div>
+            </div>
+
             <div class="panel-body">
-                <div class="chart-legend"><span><i class="legend-dot legend-dot--muted"></i>Hari kerja</span><span><i class="legend-dot"></i>Hadir</span></div>
+                <div class="chart-legend">
+                    <span><i class="legend-dot legend-dot--muted"></i>Hari kerja</span>
+
+                    <span><i class="legend-dot"></i>Hadir</span>
+                </div>
+
                 <div class="data-bars" style="--bar-count: {{ max(1, count($chartColumnKehadiran['bulan'])) }}">
                     @foreach ($chartColumnKehadiran['bulan'] as $index => $bulan)
                         <div class="data-bar-item" title="{{ $bulan }}">
                             <div class="data-bar-stack">
                                 <span class="data-bar data-bar--muted" style="height: {{ max(3, (($chartColumnKehadiran['hari_kerja'][$index] ?? 0) / $maxKerjaBulanan) * 100) }}%"></span>
+
                                 <span class="data-bar" style="height: {{ max(3, (($chartColumnKehadiran['kehadiran'][$index] ?? 0) / $maxKerjaBulanan) * 100) }}%"></span>
                             </div>
+
                             <span class="data-bar-label">{{ $bulan }}</span>
                         </div>
                     @endforeach
                 </div>
             </div>
         </section>
+
         <section class="panel">
-            <div class="panel-header"><div><h2>Cuti dan ketidakhadiran</h2><p>Cuti disetujui menurut kategori.</p></div></div>
+            <div class="panel-header">
+                <h2>Cuti dan ketidakhadiran</h2>
+                <p>Cuti disetujui menurut kategori.</p>
+            </div>
+
             <div class="panel-body">
-                <div class="chart-legend"><span><i class="legend-dot"></i>Cuti</span><span><i class="legend-dot legend-dot--green"></i>Sakit</span><span><i class="legend-dot legend-dot--muted"></i>Unpaid</span></div>
+                <div class="chart-legend">
+                    <span><i class="legend-dot"></i>Cuti</span>
+                    <span><i class="legend-dot legend-dot--green"></i>Sakit</span>
+                    <span><i class="legend-dot legend-dot--muted"></i>Unpaid</span>
+                </div>
+
                 <div class="data-bars" style="--bar-count: {{ max(1, count($chartColumnTimeoff['bulan'])) }}">
                     @foreach ($chartColumnTimeoff['bulan'] as $index => $bulan)
                         <div class="data-bar-item" title="{{ $bulan }}">
@@ -110,6 +173,7 @@
                                 <span class="data-bar data-bar--green" style="height: {{ max(3, (($chartColumnTimeoff['sakit'][$index] ?? 0) / $maxCutiBulanan) * 100) }}%"></span>
                                 <span class="data-bar data-bar--muted" style="height: {{ max(3, (($chartColumnTimeoff['unpaid'][$index] ?? 0) / $maxCutiBulanan) * 100) }}%"></span>
                             </div>
+
                             <span class="data-bar-label">{{ $bulan }}</span>
                         </div>
                     @endforeach
@@ -119,17 +183,31 @@
     </div>
 
     <div class="eyebrow-rule">Rincian harian</div>
+
     <section class="panel panel--plain">
         <div class="table-tools">
-            <div><h2 class="section-title">Log kehadiran</h2><p class="section-intro">{{ count($absensiLengkap) }} catatan di dalam periode.</p></div>
+            <div>
+                <h2 class="section-title">Log kehadiran</h2>
+                <p class="section-intro">{{ count($absensiLengkap) }} catatan di dalam periode.</p>
+            </div>
+
             <input class="field" type="search" placeholder="Cari tanggal, lokasi, kategori…" aria-label="Cari catatan kehadiran" data-search-target="attendance-log">
         </div>
+
         <div class="table-wrap">
             <table class="data-table" id="attendance-log">
-                <thead><tr>
-                    <th data-sort>No.</th><th data-sort>Tanggal</th><th data-sort>Jadwal masuk</th><th data-sort>Jadwal pulang</th>
-                    <th data-sort>Clock-in</th><th data-sort>Clock-out</th><th data-sort>Lokasi</th><th data-sort>Kategori</th>
-                </tr></thead>
+                <thead>
+                    <tr>
+                        <th data-sort>No.</th>
+                        <th data-sort>Tanggal</th>
+                        <th data-sort>Jadwal masuk</th>
+                        <th data-sort>Jadwal pulang</th>
+                        <th data-sort>Clock-in</th>
+                        <th data-sort>Clock-out</th>
+                        <th data-sort>Lokasi</th>
+                        <th data-sort>Kategori</th>
+                    </tr>
+                </thead>
                 <tbody>
                     @forelse ($absensiLengkap as $index => $att)
                         @php
@@ -142,6 +220,7 @@
                                 elseif ($selisih > 59) $statusClock = 'status-tag--warning';
                             }
                         @endphp
+
                         <tr>
                             <td>{{ $index + 1 }}</td>
                             <td>{{ $att['hari'] }}, {{ \Carbon\Carbon::parse($att['tanggal'])->translatedFormat('d F Y') }}</td>
@@ -165,7 +244,9 @@
                             <td>{{ trim(($att['timeoff'] ?? '') . ' ' . ($att['req_type'] ?? '')) ?: '—' }}</td>
                         </tr>
                     @empty
-                        <tr><td class="empty-cell" colspan="8">Tidak ada catatan kehadiran pada periode ini.</td></tr>
+                        <tr>
+                            <td class="empty-cell" colspan="8">Tidak ada catatan kehadiran pada periode ini.</td>
+                        </tr>
                     @endforelse
                 </tbody>
             </table>

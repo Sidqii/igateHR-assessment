@@ -3,9 +3,11 @@
         @if (session('success'))
             <div class="alert alert--success">{{ session('success') }}</div>
         @endif
+
         @if (session('failed'))
             <div class="alert alert--error">{{ session('failed') }}</div>
         @endif
+
         @if (session('status'))
             <div class="alert alert--success">
                 {{ match (session('status')) {
@@ -15,9 +17,11 @@
                 } }}
             </div>
         @endif
+
         @if ($errors->any())
             <div class="alert alert--error">
                 <strong>Periksa kembali data yang dimasukkan.</strong>
+
                 <ul>
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>

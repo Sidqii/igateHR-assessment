@@ -2,6 +2,7 @@
 
 @php
     $isAdmin = in_array(auth()->user()->role, ['admin', 'superadmin'], true);
+
     $links = [
         ['route' => 'home', 'label' => 'Ringkasan', 'active' => 'home'],
         ['route' => 'absensi.index', 'label' => 'Kehadiran', 'active' => 'absensi.index|absensi.list'],
