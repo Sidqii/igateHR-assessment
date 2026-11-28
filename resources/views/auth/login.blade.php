@@ -13,6 +13,7 @@
         class="auth-form"
         method="POST"
         action="{{ url('/login') }}"
+        data-login-form
     >
         @csrf
 
@@ -63,7 +64,10 @@
             <a class="auth-inline-link" href="{{ route('password.request') }}">Lupa kata sandi?</a>
         </div>
 
-        <button class="button button--wide" type="submit">Masuk ke I-GATE HR</button>
+        <button class="button button--wide" type="submit" data-login-submit>
+            <span class="button-spinner" aria-hidden="true"></span>
+            <span data-login-label>Masuk ke I-GATE HR</span>
+        </button>
     </form>
 
     <p class="auth-footer">Gunakan akun perusahaan yang terdaftar.</p>

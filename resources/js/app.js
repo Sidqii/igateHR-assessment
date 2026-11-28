@@ -135,11 +135,132 @@ function setupProfileMenus() {
     });
 }
 
-function setupConfirmationLinks() {
-    document.querySelectorAll('[data-confirm]').forEach((link) => {
-        link.addEventListener('click', (event) => {
-            if (!window.confirm(link.dataset.confirm)) event.preventDefault();
+function setupToasts() {
+    const durations = { success: 4000, info: 5000, warning: 8000, error: 8000 };
+
+    document.querySelectorAll('[data-toast]').forEach((toast) => {
+        const closeButton = toast.querySelector('[data-toast-dismiss]');
+        const isPersistent = toast.hasAttribute('data-toast-persistent');
+        const duration = durations[toast.dataset.toastType] || durations.info;
+        let timer;
+        let remaining = duration;
+        let startedAt = 0;
+
+        const dismiss = () => {
+            if (toast.dataset.dismissed === 'true') return;
+            toast.dataset.dismissed = 'true';
+            window.clearTimeout(timer);
+            toast.classList.add('is-dismissing');
+            window.setTimeout(() => toast.remove(), 180);
+        };
+
+        const pause = () => {
+            if (isPersistent || !startedAt) return;
+            remaining = Math.max(0, remaining - (Date.now() - startedAt));
+            startedAt = 0;
+            window.clearTimeout(timer);
+        };
+
+        const resume = () => {
+            if (isPersistent || startedAt || toast.dataset.dismissed === 'true') return;
+            startedAt = Date.now();
+            timer = window.setTimeout(dismiss, remaining);
+        };
+
+        closeButton?.addEventListener('click', dismiss);
+        toast.addEventListener('pointerenter', pause);
+        toast.addEventListener('pointerleave', resume);
+        toast.addEventListener('focusin', pause);
+        toast.addEventListener('focusout', (event) => {
+            if (!toast.contains(event.relatedTarget)) resume();
         });
+        resume();
+    });
+}
+
+function setupLoginForms() {
+    document.querySelectorAll('[data-login-form]').forEach((form) => {
+        const submitButton = form.querySelector('[data-login-submit]');
+        const label = form.querySelector('[data-login-label]');
+        if (!submitButton || !label) return;
+
+        const resetSubmittingState = () => {
+            form.dataset.submitting = 'false';
+            form.removeAttribute('aria-busy');
+            submitButton.disabled = false;
+            submitButton.classList.remove('is-loading');
+            label.textContent = 'Masuk ke I-GATE HR';
+        };
+
+        form.addEventListener('submit', (event) => {
+            if (form.dataset.submitting === 'true') {
+                event.preventDefault();
+                return;
+            }
+
+            form.dataset.submitting = 'true';
+            form.setAttribute('aria-busy', 'true');
+            submitButton.disabled = true;
+            submitButton.classList.add('is-loading');
+            label.textContent = 'Sedang masuk...';
+        });
+
+        window.addEventListener('pageshow', resetSubmittingState);
+    });
+}
+
+function setupConfirmationModal() {
+    const dialog = document.querySelector('[data-confirm-dialog]');
+    if (!dialog) return;
+
+    const title = dialog.querySelector('[data-confirm-title]');
+    const description = dialog.querySelector('[data-confirm-description]');
+    const cancelButton = dialog.querySelector('[data-confirm-cancel]');
+    const acceptButton = dialog.querySelector('[data-confirm-accept]');
+    const acceptLabel = dialog.querySelector('[data-confirm-label]');
+    let trigger;
+    let isSubmitting = false;
+
+    const closeDialog = () => {
+        if (isSubmitting || !dialog.open) return;
+        dialog.close();
+    };
+
+    const resetDialog = () => {
+        isSubmitting = false;
+        acceptButton.disabled = false;
+        cancelButton.disabled = false;
+        acceptButton.classList.remove('is-loading');
+    };
+
+    document.querySelectorAll('[data-confirm-modal]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+            event.preventDefault();
+            trigger = link;
+            title.textContent = link.dataset.confirmTitle || 'Konfirmasi tindakan';
+            description.textContent = link.dataset.confirmDescription || '';
+            acceptLabel.textContent = link.dataset.confirmLabel || 'Konfirmasi';
+            resetDialog();
+            dialog.showModal();
+            cancelButton.focus();
+        });
+    });
+
+    cancelButton.addEventListener('click', closeDialog);
+    dialog.addEventListener('cancel', (event) => {
+        if (isSubmitting) event.preventDefault();
+    });
+    dialog.addEventListener('close', () => {
+        if (!isSubmitting) trigger?.focus();
+    });
+    acceptButton.addEventListener('click', () => {
+        if (isSubmitting || !trigger) return;
+        isSubmitting = true;
+        acceptButton.disabled = true;
+        cancelButton.disabled = true;
+        acceptButton.classList.add('is-loading');
+        acceptLabel.textContent = trigger.dataset.confirmLoadingLabel || 'Memproses...';
+        window.location.assign(trigger.href);
     });
 }
 
@@ -540,7 +661,9 @@ function setupYearOptions() {
 setupMobileNavigation();
 setupSidebar();
 setupProfileMenus();
-setupConfirmationLinks();
+setupToasts();
+setupLoginForms();
+setupConfirmationModal();
 setupPeriodForms();
 setupDivisionFilters();
 setupSelectionControls();

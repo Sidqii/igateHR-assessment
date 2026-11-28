@@ -98,6 +98,8 @@
 
             <span>I-GATE HR · Internal people operations</span>
         </footer>
+
+        <x-confirm-modal />
     </div>
 
     @yield('scripts')

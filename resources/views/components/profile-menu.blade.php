@@ -47,7 +47,15 @@
 
         <div class="profile-divider" aria-hidden="true"></div>
 
-        <a class="profile-signout" href="{{ url('/logout') }}" data-confirm="Keluar dari akun I-GATE HR?">
+        <a
+            class="profile-signout"
+            href="{{ url('/logout') }}"
+            data-confirm-modal
+            data-confirm-title="Keluar dari akun?"
+            data-confirm-description="Apakah Anda yakin ingin keluar dari akun I-GATE HR?"
+            data-confirm-label="Ya, Keluar"
+            data-confirm-loading-label="Sedang keluar..."
+        >
             Keluar
         </a>
     </div>
