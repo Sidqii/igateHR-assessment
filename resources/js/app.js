@@ -1,6 +1,9 @@
 import './bootstrap.js';
 import '../css/portal.css';
 import * as XLSX from 'xlsx';
+import { startApexCharts } from './charts/lifecycle.js';
+import { createChartSnapshot } from './charts/snapshot.js';
+import { initializeTheme } from './charts/theme.js';
 
 window.XLSX = XLSX;
 
@@ -27,16 +30,32 @@ function setupMobileNavigation() {
 
     if (!toggle || !navigation) return;
 
-    toggle.addEventListener('click', () => {
-        const isOpen = navigation.classList.toggle('is-open');
+    const setNavigationOpen = (isOpen) => {
+        navigation.classList.toggle('is-open', isOpen);
         toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Tutup navigasi' : 'Buka navigasi');
+    };
+
+    toggle.addEventListener('click', () => {
+        const isOpen = toggle.getAttribute('aria-expanded') !== 'true';
+        setNavigationOpen(isOpen);
     });
 
     navigation.addEventListener('click', (event) => {
         if (event.target.closest('a')) {
-            navigation.classList.remove('is-open');
-            toggle.setAttribute('aria-expanded', 'false');
+            setNavigationOpen(false);
         }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setNavigationOpen(false);
+            toggle.focus();
+        }
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!navigation.contains(event.target) && !toggle.contains(event.target)) setNavigationOpen(false);
     });
 }
 
@@ -256,13 +275,24 @@ function setupTableSearch() {
 
 function setupTableSorting() {
     document.querySelectorAll('th[data-sort]').forEach((heading) => {
+        heading.tabIndex = 0;
+        heading.setAttribute('aria-sort', 'none');
+
         heading.addEventListener('click', () => {
             const table = heading.closest('table');
             const body = table?.tBodies[0];
             if (!body) return;
             const columnIndex = Array.from(heading.parentElement.children).indexOf(heading);
             const ascending = heading.dataset.sortDirection !== 'asc';
+
+            table.querySelectorAll('thead th[data-sort]').forEach((column) => {
+                if (column !== heading) {
+                    delete column.dataset.sortDirection;
+                    column.setAttribute('aria-sort', 'none');
+                }
+            });
             heading.dataset.sortDirection = ascending ? 'asc' : 'desc';
+            heading.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
             const rows = Array.from(body.rows);
 
             rows.sort((left, right) => {
@@ -273,6 +303,13 @@ function setupTableSorting() {
             });
 
             rows.forEach((row) => body.append(row));
+        });
+
+        heading.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                heading.click();
+            }
         });
     });
 }
@@ -327,7 +364,7 @@ function makeChartImage(title, values) {
 
 function setupReportExports() {
     document.querySelectorAll('[data-report-export]').forEach((form) => {
-        form.addEventListener('submit', (event) => {
+        form.addEventListener('submit', async (event) => {
             if (form.dataset.snapshotsReady === 'true') return;
             event.preventDefault();
 
@@ -362,10 +399,16 @@ function setupReportExports() {
                 },
             };
 
-            Object.entries(fields).forEach(([name, values]) => {
+            const snapshots = await Promise.all(Object.entries(fields).map(async ([name, values]) => {
                 const selector = '[name="' + name + '"], [name^="' + name + '["]';
+                const image = await createChartSnapshot(name.replaceAll('_', ' '), values)
+                    .catch(() => makeChartImage(name.replaceAll('_', ' '), values));
+                return { selector, image };
+            }));
+
+            snapshots.forEach(({ selector, image }) => {
                 form.querySelectorAll(selector).forEach((input) => {
-                    input.value = makeChartImage(name.replaceAll('_', ' '), values);
+                    input.value = image;
                 });
             });
 
@@ -421,3 +464,5 @@ setupTableExports();
 setupReportExports();
 setupUmutDialog();
 setupYearOptions();
+initializeTheme();
+startApexCharts();

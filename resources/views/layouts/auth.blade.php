@@ -8,6 +8,14 @@
     <meta name="theme-color" content="#252a28">
     <title>@yield('title', 'Akun') · I-GATE HR</title>
     <link rel="icon" href="{{ asset('img/favicon.png') }}" type="image/png">
+    <script>
+        try {
+            const savedTheme = localStorage.getItem('igatehr-theme');
+            document.documentElement.dataset.theme = ['light', 'dark', 'system'].includes(savedTheme) ? savedTheme : 'system';
+        } catch {
+            document.documentElement.dataset.theme = 'system';
+        }
+    </script>
     @vite('resources/js/app.js')
 </head>
 
@@ -30,6 +38,15 @@
         </section>
 
         <section class="auth-panel">
+            <label class="theme-control auth-theme-control">
+                <span>Tema</span>
+                <select aria-label="Pilih tema tampilan" data-theme-control>
+                    <option value="system">Sistem</option>
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                </select>
+            </label>
+
             <div class="auth-form-wrap">
                 <a class="auth-mobile-brand" href="{{ route('login') }}">
                     <img class="brand-logo" src="{{ asset('img/danpac-logo-blue.png') }}" alt="Danpac Pharma">

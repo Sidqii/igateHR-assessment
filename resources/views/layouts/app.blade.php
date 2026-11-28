@@ -8,6 +8,14 @@
     <meta name="theme-color" content="#252a28">
     <title>@yield('title', 'I-GATE HR') · Danpac</title>
     <link rel="icon" href="{{ asset('img/favicon.png') }}" type="image/png">
+    <script>
+        try {
+            const savedTheme = localStorage.getItem('igatehr-theme');
+            document.documentElement.dataset.theme = ['light', 'dark', 'system'].includes(savedTheme) ? savedTheme : 'system';
+        } catch {
+            document.documentElement.dataset.theme = 'system';
+        }
+    </script>
     @vite('resources/js/app.js')
     @yield('head')
 </head>
@@ -28,6 +36,15 @@
                 <x-navigation />
 
                 <div class="account-area">
+                    <label class="theme-control">
+                        <span>Tema</span>
+                        <select aria-label="Pilih tema tampilan" data-theme-control>
+                            <option value="system">Sistem</option>
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                        </select>
+                    </label>
+
                     <span class="account-initials" aria-hidden="true">
                         {{ mb_strtoupper(mb_substr(auth()->user()->first_name ?? 'U', 0, 1)) }}
                     </span>
@@ -48,6 +65,7 @@
                         class="mobile-nav-toggle"
                         type="button"
                         aria-label="Buka navigasi"
+                        aria-controls="mobile-navigation"
                         aria-expanded="false"
                         data-mobile-nav-toggle
                     >
@@ -58,7 +76,7 @@
                 </div>
             </div>
 
-            <div class="mobile-nav" data-mobile-nav>
+            <div class="mobile-nav" id="mobile-navigation" data-mobile-nav>
                 <x-navigation mobile />
             </div>
         </header>

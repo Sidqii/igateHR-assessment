@@ -5,8 +5,6 @@
 @section('content')
     @php
         $namaKaryawan = trim(($idKaryawan->personal_first_name ?? '') . ' ' . ($idKaryawan->personal_last_name ?? ''));
-        $maxKerjaBulanan = max(1, max($chartColumnKehadiran['hari_kerja'] ?: [1]));
-        $maxCutiBulanan = max(1, max(array_merge($chartColumnTimeoff['cuti'], $chartColumnTimeoff['sakit'], $chartColumnTimeoff['unpaid'], [1])));
     @endphp
 
     <x-page-heading eyebrow="Laporan personal" title="Catatan kehadiran."
@@ -130,25 +128,7 @@
             </div>
 
             <div class="panel-body">
-                <div class="chart-legend">
-                    <span><i class="legend-dot legend-dot--muted"></i>Hari kerja</span>
-
-                    <span><i class="legend-dot"></i>Hadir</span>
-                </div>
-
-                <div class="data-bars" style="--bar-count: {{ max(1, count($chartColumnKehadiran['bulan'])) }}">
-                    @foreach ($chartColumnKehadiran['bulan'] as $index => $bulan)
-                        <div class="data-bar-item" title="{{ $bulan }}">
-                            <div class="data-bar-stack">
-                                <span class="data-bar data-bar--muted" style="height: {{ max(3, (($chartColumnKehadiran['hari_kerja'][$index] ?? 0) / $maxKerjaBulanan) * 100) }}%"></span>
-
-                                <span class="data-bar" style="height: {{ max(3, (($chartColumnKehadiran['kehadiran'][$index] ?? 0) / $maxKerjaBulanan) * 100) }}%"></span>
-                            </div>
-
-                            <span class="data-bar-label">{{ $bulan }}</span>
-                        </div>
-                    @endforeach
-                </div>
+                @include('page.attendance.component.attendance-chart')
             </div>
         </section>
 
@@ -159,25 +139,7 @@
             </div>
 
             <div class="panel-body">
-                <div class="chart-legend">
-                    <span><i class="legend-dot"></i>Cuti</span>
-                    <span><i class="legend-dot legend-dot--green"></i>Sakit</span>
-                    <span><i class="legend-dot legend-dot--muted"></i>Unpaid</span>
-                </div>
-
-                <div class="data-bars" style="--bar-count: {{ max(1, count($chartColumnTimeoff['bulan'])) }}">
-                    @foreach ($chartColumnTimeoff['bulan'] as $index => $bulan)
-                        <div class="data-bar-item" title="{{ $bulan }}">
-                            <div class="data-bar-stack">
-                                <span class="data-bar" style="height: {{ max(3, (($chartColumnTimeoff['cuti'][$index] ?? 0) / $maxCutiBulanan) * 100) }}%"></span>
-                                <span class="data-bar data-bar--green" style="height: {{ max(3, (($chartColumnTimeoff['sakit'][$index] ?? 0) / $maxCutiBulanan) * 100) }}%"></span>
-                                <span class="data-bar data-bar--muted" style="height: {{ max(3, (($chartColumnTimeoff['unpaid'][$index] ?? 0) / $maxCutiBulanan) * 100) }}%"></span>
-                            </div>
-
-                            <span class="data-bar-label">{{ $bulan }}</span>
-                        </div>
-                    @endforeach
-                </div>
+                @include('page.attendance.component.timeoff-chart')
             </div>
         </section>
     </div>

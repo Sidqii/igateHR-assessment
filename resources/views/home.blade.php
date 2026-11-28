@@ -74,40 +74,7 @@
             </div>
 
             <div class="panel-body">
-                <div class="chart-legend">
-                    <span><i class="legend-dot legend-dot--muted"></i>Hari kerja</span>
-
-                    <span><i class="legend-dot"></i>Kehadiran</span>
-                </div>
-
-                @php
-                    $maxHariKerja = max(1, max($chartKehadiran['hari_kerja'] ?: [1]));
-                    $jumlahBulan = max(1, count($chartKehadiran['bulan']));
-                @endphp
-
-                <div class="data-bars" style="--bar-count: {{ $jumlahBulan }}">
-                    @foreach ($chartKehadiran['bulan'] as $index => $bulan)
-                        @php
-                            $hariKerja = $chartKehadiran['hari_kerja'][$index] ?? 0;
-                            $kehadiran = $chartKehadiran['kehadiran'][$index] ?? 0;
-                            $tinggiKerja = max(3, ($hariKerja / $maxHariKerja) * 100);
-                            $tinggiHadir = max(3, ($kehadiran / $maxHariKerja) * 100);
-                        @endphp
-
-                        <div
-                            class="data-bar-item"
-                            title="{{ $bulan }} · {{ $kehadiran }} hadir dari {{ $hariKerja }} hari kerja"
-                        >
-                            <div class="data-bar-stack">
-                                <span class="data-bar data-bar--muted" style="height: {{ $tinggiKerja }}%"></span>
-
-                                <span class="data-bar" style="height: {{ $tinggiHadir }}%"></span>
-                            </div>
-
-                            <span class="data-bar-label">{{ $bulan }}</span>
-                        </div>
-                    @endforeach
-                </div>
+                @include('page.dashboard.component.attendance-chart')
             </div>
         </section>
 
@@ -119,42 +86,10 @@
                 </div>
             </div>
 
-            @php
-                $totalClockIn = max(1, $telat['onTime'] + $telat['telat_≤15_menit'] + $telat['telat_>15_menit']);
-            @endphp
+
 
             <div class="panel-body">
-                <div class="meter-list">
-                    <div class="meter-row">
-                        <span>Tepat waktu</span>
-
-                        <span class="meter-track">
-                            <i class="meter-fill meter-fill--green" style="width: {{ min(100, ($telat['onTime'] / $totalClockIn) * 100) }}%"></i>
-                        </span>
-
-                        <strong class="meter-number">{{ $telat['onTime'] }}</strong>
-                    </div>
-
-                    <div class="meter-row">
-                        <span>Telat ≤ 15 menit</span>
-
-                        <span class="meter-track">
-                            <i class="meter-fill meter-fill--warning" style="width: {{ min(100, ($telat['telat_≤15_menit'] / $totalClockIn) * 100) }}%"></i>
-                        </span>
-
-                        <strong class="meter-number">{{ $telat['telat_≤15_menit'] }}</strong>
-                    </div>
-
-                    <div class="meter-row">
-                        <span>Telat &gt; 15 menit</span>
-
-                        <span class="meter-track">
-                            <i class="meter-fill" style="width: {{ min(100, ($telat['telat_>15_menit'] / $totalClockIn) * 100) }}%"></i>
-                        </span>
-
-                        <strong class="meter-number">{{ $telat['telat_>15_menit'] }}</strong>
-                    </div>
-                </div>
+                @include('page.dashboard.component.punctuality-chart')
 
                 <div class="eyebrow-rule">Saldo cuti</div>
 
@@ -218,32 +153,7 @@
             </div>
 
             <div class="panel-body">
-                <div class="chart-legend">
-                    <span><i class="legend-dot"></i>Cuti</span>
-                    <span><i class="legend-dot legend-dot--green"></i>Sakit</span>
-                    <span><i class="legend-dot legend-dot--muted"></i>Unpaid</span>
-                </div>
-
-                @php
-                    $maxTimeoff = max(1, max(array_merge($chartTimeoff['cuti'], $chartTimeoff['sakit'], $chartTimeoff['unpaid'], [1])));
-                    $jumlahTimeoff = max(1, count($chartTimeoff['bulan']));
-                @endphp
-
-                <div class="data-bars" style="--bar-count: {{ $jumlahTimeoff }}">
-                    @foreach ($chartTimeoff['bulan'] as $index => $bulan)
-                        <div class="data-bar-item" title="{{ $bulan }}">
-                            <div class="data-bar-stack">
-                                <span class="data-bar"
-                                    style="height: {{ max(3, (($chartTimeoff['cuti'][$index] ?? 0) / $maxTimeoff) * 100) }}%"></span>
-                                <span class="data-bar data-bar--green"
-                                    style="height: {{ max(3, (($chartTimeoff['sakit'][$index] ?? 0) / $maxTimeoff) * 100) }}%"></span>
-                                <span class="data-bar data-bar--muted"
-                                    style="height: {{ max(3, (($chartTimeoff['unpaid'][$index] ?? 0) / $maxTimeoff) * 100) }}%"></span>
-                            </div>
-                            <span class="data-bar-label">{{ $bulan }}</span>
-                        </div>
-                    @endforeach
-                </div>
+                @include('page.dashboard.component.timeoff-chart')
             </div>
         </section>
     </div>
