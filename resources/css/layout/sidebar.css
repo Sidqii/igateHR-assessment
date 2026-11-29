@@ -2,6 +2,7 @@
 @media (min-width: 901px) and (max-width: 1199px) {
     .header-inner {
         flex-wrap: wrap;
+        justify-content: space-between;
         row-gap: 6px;
         padding-block: 10px;
     }
@@ -12,6 +13,7 @@
 
     .header-inner>.account-area {
         order: 2;
+        margin-left: auto;
     }
 
     .header-inner>.primary-nav {
