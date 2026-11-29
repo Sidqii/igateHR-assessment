@@ -6,13 +6,13 @@
     $links = [
         ['route' => 'home', 'label' => 'Ringkasan', 'active' => 'home', 'icon' => 'home'],
         ['route' => 'absensi.index', 'label' => 'Kehadiran', 'active' => 'absensi.index|absensi.list', 'icon' => 'calendar'],
-        ['route' => 'absensi.evaluasi-divisi', 'label' => 'Evaluasi divisi', 'active' => 'absensi.evaluasi-divisi|absensi.hasil-div', 'icon' => 'chart'],
     ];
 
     if ($isAdmin) {
         $links[] = ['route' => 'absen.pilih-pt', 'label' => 'Rekap seluruh karyawan', 'active' => 'absen.pilih-pt|absen.rekap-karyawan', 'icon' => 'document'];
         $links[] = ['route' => 'karyawan.index', 'label' => 'Karyawan', 'active' => 'karyawan.index|karyawan.karyawan-performance', 'icon' => 'users'];
         $links[] = ['route' => 'absensi.evaluasi', 'label' => 'Evaluasi personal', 'active' => 'absensi.evaluasi', 'icon' => 'person'];
+        $links[] = ['route' => 'absensi.evaluasi-divisi', 'label' => 'Evaluasi divisi', 'active' => 'absensi.evaluasi-divisi|absensi.hasil-div', 'icon' => 'chart'];
         $links[] = ['route' => 'umut.index', 'label' => 'UMUT', 'active' => 'umut.index|umut.rekap', 'icon' => 'clipboard'];
     }
 @endphp
