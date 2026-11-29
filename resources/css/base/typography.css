@@ -1,0 +1,41 @@
+html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+    background: var(--page-background);
+}
+
+body {
+    margin: 0;
+    color: var(--primary-text);
+    background: var(--page-background);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+[hidden] {
+    display: none !important;
+}

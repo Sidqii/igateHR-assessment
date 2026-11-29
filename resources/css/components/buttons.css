@@ -1,0 +1,136 @@
+.button {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: var(--interactive-text);
+    background: var(--interactive-background);
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .15s ease, transform .15s ease;
+}
+
+.button:hover {
+    transform: translateY(-1px);
+    background: var(--interactive-hover);
+}
+
+.button:focus-visible,
+.field:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible,
+.theme-control select:focus-visible,
+.signout-link:focus-visible,
+.primary-nav a:focus-visible,
+.mobile-nav-toggle:focus-visible,
+.checkbox-control input:focus-visible,
+.check-option input:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.data-table th[data-sort]:focus-visible {
+    position: relative;
+    z-index: 3;
+    outline: 3px solid var(--focus-ring);
+    outline-offset: -3px;
+}
+
+.button--ink {
+    color: var(--interactive-text);
+    background: var(--ink);
+}
+
+.button--ink:hover {
+    background: var(--ink-soft);
+}
+
+.button--line {
+    color: var(--primary-text);
+    border-color: var(--line-strong);
+    background: transparent;
+}
+
+.button--line:hover {
+    border-color: var(--ink-soft);
+    background: var(--surface);
+}
+
+.button--green {
+    color: var(--interactive-text);
+    background: var(--green);
+}
+
+.button--green:hover {
+    filter: brightness(.9);
+}
+
+.button--danger {
+    color: var(--danger-action-text);
+    border-color: var(--danger-action-background);
+    background: var(--danger-action-background);
+}
+
+.button--danger:hover {
+    background: var(--danger-action-hover);
+}
+
+.button--danger:active {
+    background: var(--danger-action-active);
+    transform: translateY(0);
+}
+
+.button--danger:focus-visible {
+    outline: 3px solid var(--danger-action-focus);
+    outline-offset: 2px;
+}
+
+.button--danger:disabled {
+    opacity: 1;
+    color: var(--danger-action-text);
+    border-color: var(--danger-action-disabled);
+    background: var(--danger-action-disabled);
+}
+
+.button-spinner {
+    display: none;
+    width: 13px;
+    height: 13px;
+    flex: 0 0 13px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: button-spin .7s linear infinite;
+}
+
+.button.is-loading .button-spinner {
+    display: inline-block;
+}
+
+@keyframes button-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.button--small {
+    min-height: 32px;
+    padding: 6px 9px;
+    font-size: 10px;
+}
+
+.button--wide {
+    width: 100%;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}

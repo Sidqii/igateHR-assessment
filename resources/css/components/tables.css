@@ -1,0 +1,139 @@
+.table-tools {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 13px;
+    padding: 14px 17px;
+    border-bottom: 1px solid var(--line);
+}
+
+.table-tools .field {
+    max-width: 320px;
+    min-height: 37px;
+    font-size: 10px;
+}
+
+.table-tools>* {
+    min-width: 0;
+}
+
+.table-wrap {
+    width: 100%;
+    min-width: 0;
+    overflow: auto;
+    overscroll-behavior-x: contain;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--primary-text);
+    font-size: 10px;
+    text-align: left;
+}
+
+.data-table th {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--table-header-text);
+    background: var(--table-header-background);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.data-table th[data-sort] {
+    cursor: pointer;
+}
+
+.data-table th[data-sort]:hover {
+    color: var(--accent-dark);
+}
+
+.data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--table-border);
+    vertical-align: middle;
+    white-space: nowrap;
+    background: var(--table-row-background);
+}
+
+.data-table tbody tr:hover {
+    background: var(--table-row-hover);
+}
+
+.data-table tbody tr:hover td {
+    background: var(--table-row-hover);
+}
+
+.data-table tbody tr:nth-child(even) td {
+    background: var(--table-row-alternate);
+}
+
+.data-table tbody tr:nth-child(even):hover td {
+    background: var(--table-row-hover);
+}
+
+.data-table tfoot td {
+    color: var(--ink);
+    background: var(--table-header-background);
+    font-weight: 700;
+}
+
+.data-table .empty-cell {
+    padding: 28px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.status-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 7px;
+    border-radius: 4px;
+    color: var(--neutral-text);
+    background: var(--neutral-background);
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.status-tag--green {
+    color: var(--success-text);
+    background: var(--success-background);
+}
+
+.status-tag--warning {
+    color: var(--warning-text);
+    background: var(--warning-background);
+}
+
+.status-tag--red {
+    color: var(--danger-text);
+    background: var(--danger-background);
+}
+
+.table-footnote {
+    padding: 11px 16px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.profile-cell strong {
+    display: block;
+    color: var(--ink);
+    font-size: 10px;
+}
+
+.profile-cell span {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 9px;
+}
