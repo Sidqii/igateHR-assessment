@@ -23,9 +23,9 @@
     bottom: -160px;
     width: min(58vw, 620px);
     aspect-ratio: 1;
-    border: 1px solid rgba(141, 180, 221, .36);
+    border: 1px solid var(--decoration-border);
     border-radius: 50%;
-    box-shadow: 0 0 0 30px rgba(141, 180, 221, .055), 0 0 0 75px rgba(141, 180, 221, .035), 0 0 0 125px rgba(141, 180, 221, .02);
+    box-shadow: 0 0 0 30px var(--decoration-shadow-outer), 0 0 0 75px var(--decoration-shadow-inner), 0 0 0 125px var(--decoration-shadow-inner);
     content: '';
 }
 

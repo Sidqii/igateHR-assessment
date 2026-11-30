@@ -114,7 +114,7 @@ a.brand-logo img {
 
 .primary-nav a.is-active {
     color: var(--sidebar-text);
-    border-color: rgba(141, 180, 221, .3);
+    border-color: var(--sidebar-active-border);
     background: var(--sidebar-active);
 }
 

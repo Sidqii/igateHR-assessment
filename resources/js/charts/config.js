@@ -10,7 +10,7 @@ export function readChartTheme() {
         muted: styles.getPropertyValue('--muted').trim(),
         line: styles.getPropertyValue('--line').trim(),
         surface: styles.getPropertyValue('--surface').trim(),
-        accent: styles.getPropertyValue('--accent').trim(),
+        chartPrimary: styles.getPropertyValue('--chart-primary').trim(),
         green: styles.getPropertyValue('--green').trim(),
         warning: styles.getPropertyValue('--warning').trim(),
         neutral: styles.getPropertyValue('--chart-neutral').trim(),
@@ -32,7 +32,7 @@ export function createCommonChartOptions(theme, height) {
             toolbar: { show: false },
         },
         theme: { mode: theme.mode },
-        colors: [theme.neutral, theme.accent, theme.green, theme.warning, theme.signal],
+        colors: [theme.neutral, theme.chartPrimary, theme.green, theme.warning, theme.signal],
         dataLabels: { enabled: false },
         grid: {
             borderColor: theme.line,

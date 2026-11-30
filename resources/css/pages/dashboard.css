@@ -74,9 +74,9 @@
     right: -40px;
     width: 245px;
     height: 245px;
-    border: 1px solid rgba(141, 180, 221, .36);
+    border: 1px solid var(--decoration-border);
     border-radius: 50%;
-    box-shadow: 0 0 0 22px rgba(141, 180, 221, .07), 0 0 0 50px rgba(141, 180, 221, .04);
+    box-shadow: 0 0 0 22px var(--decoration-shadow-outer), 0 0 0 50px var(--decoration-shadow-inner);
     content: '';
 }
 

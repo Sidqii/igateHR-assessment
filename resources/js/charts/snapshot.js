@@ -18,7 +18,7 @@ export async function createChartSnapshot(title, values) {
         chart = new ApexCharts(mount, {
             ...common,
             chart: { ...common.chart, type: 'bar', width: 720, height: 360, background: theme.surface },
-            colors: [theme.accent],
+            colors: [theme.chartPrimary],
             series: [{ name: title, data }],
             xaxis: { categories: labels, labels: { style: { colors: theme.ink, fontSize: '12px' } } },
             yaxis: { min: 0, labels: { style: { colors: theme.ink, fontSize: '12px' } } },

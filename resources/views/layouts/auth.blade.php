@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#1e2936">
+    <meta name="theme-color" content="#000b70">
     <title>@yield('title', 'Akun') · I-GATE HR</title>
     <link rel="icon" href="{{ asset('img/favicon.png') }}" type="image/png">
     <script>
