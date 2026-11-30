@@ -191,6 +191,32 @@
         max-width: none;
     }
 
+    .table-pagination {
+        align-items: flex-start;
+        gap: 10px 12px;
+        padding: 12px;
+    }
+
+    .table-pagination__info {
+        flex: 1 0 100%;
+    }
+
+    .table-pagination__navigation {
+        width: 100%;
+        justify-content: space-between;
+        gap: 3px;
+    }
+
+    .table-pagination__button {
+        min-width: 29px;
+        padding-inline: 6px;
+        font-size: 9px;
+    }
+
+    .table-pagination__pages {
+        gap: 3px;
+    }
+
     .check-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
