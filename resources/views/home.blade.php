@@ -86,8 +86,6 @@
                 </div>
             </div>
 
-
-
             <div class="panel-body">
                 @include('page.dashboard.component.punctuality-chart')
 
