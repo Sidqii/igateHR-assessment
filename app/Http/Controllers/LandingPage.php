@@ -36,9 +36,9 @@ class LandingPage extends Controller
             // profile information
             'mobile_phone' => $user->mobile_phone,
             'employment_duration' => str_replace(
-                ['Year', 'Month', 'Day'],
-                ['Tahun', 'Bulan', 'Hari'],
-                $employee?->employment_length_of_service ?? '-'
+                ['Year', 'Month'],
+                ['Tahun', 'Bulan'],
+                preg_replace('/\s*\d+\s*Day/', '', $employee?->employment_length_of_service ?? '-') 
             ),
 
             // job information

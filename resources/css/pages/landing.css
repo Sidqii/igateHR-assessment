@@ -116,13 +116,14 @@
     flex: 0 0 36px;
     place-items: center;
     border-radius: 10px;
-    background: linear-gradient(135deg, #00cfc9, #075be8);
+
+    background: #dbeafe;
 }
 
 .employment-card__icon svg {
     width: 19px;
     height: 19px;
-    stroke: #ffffff;
+    stroke: #1e40af;
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-width: 1.7;
@@ -142,13 +143,20 @@
 }
 
 .employment-card__duration {
-    margin: 6px 0 0;
-    background: linear-gradient(90deg, #00aeb8, #075be8 78%);
-    background-clip: text;
-    color: transparent;
-    font: 800 clamp(23px, 2.5vw, 34px)/1.15 'Manrope', sans-serif;
-    letter-spacing: -.05em;
-    overflow-wrap: anywhere;
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+
+    margin: 10px 0 0;
+    padding: 8px 14px;
+
+    border-radius: 8px;
+
+    background: #dbeafe;
+    color: #1e40af;
+
+    font: 800 clamp(20px, 2.2vw, 28px)/1.2 'Manrope', sans-serif;
+    letter-spacing: -.04em;
 }
 
 @media (max-width: 640px) {
