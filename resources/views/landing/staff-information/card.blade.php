@@ -37,17 +37,5 @@
                 <dd>{{ filled($profile['email'] ?? null) ? $profile['email'] : 'Belum tersedia' }}</dd>
             </div>
         </div>
-
-        <div class="staff-information-card__item">
-            <span class="staff-information-card__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                    <path d="M21 16.5v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.5 6.2 2 2 0 0 1 5.5 4h3a2 2 0 0 1 2 1.7l.4 2.7a2 2 0 0 1-.6 1.7l-1.3 1.3a16 16 0 0 0 5.6 5.6l1.3-1.3a2 2 0 0 1 1.7-.6l2.7.4a2 2 0 0 1 1.7 2Z" />
-                </svg>
-            </span>
-            <div class="staff-information-card__content">
-                <dt>No. Telepon</dt>
-                <dd>{{ filled($profile['mobile_phone'] ?? null) ? $profile['mobile_phone'] : 'Belum tersedia' }}</dd>
-            </div>
-        </div>
     </dl>
 </section>

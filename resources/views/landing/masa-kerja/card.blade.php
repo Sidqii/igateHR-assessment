@@ -8,7 +8,7 @@
                 </svg>
             </span>
 
-            <h2 id="employment-card-title" style="font-size: 20px;">Masa Kerja</h2>
+            <h2 style="font-weight: 800; font-size: large;">Masa Kerja</h2>
         </header>
 
         <p class="employment-card__intro">

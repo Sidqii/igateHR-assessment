@@ -11,17 +11,25 @@
 }
 
 .welcome-panel {
+    outline: none;
+    box-shadow: none;
+    background-clip: padding-box;
+}
+
+.welcome-panel {
     position: relative;
     min-height: 180px;
     overflow: hidden;
     padding: 27px;
+    border: none;
     border-radius: 10px;
+
     color: var(--sidebar-text);
 
-    background-color: #00046D;
-    background-image: url('/public/img/card-bg/pita-dp-dark-mletoy.png');
-    background-position: center center;
-    background-size: 100% auto;
+    background-color: #011263;
+    background-image: url('/public/img/card-bg/pita-ori-dark-mlehoy.png');
+    background-position: right center;
+    background-size: auto 100%;
     background-repeat: no-repeat;
 }
 
@@ -43,11 +51,12 @@
 
 .welcome-panel h2.welcome-name-title {
     font-family: 'Manrope', sans-serif;
-    font-size: 48px;
+    font-size: 30px;
     font-weight: 800;
     line-height: 1.1;
     letter-spacing: -1.5px;
     max-width: 100%;
+    color: var(--brand-luminescent-blue);
 }
 
 .welcome-panel p {
@@ -89,13 +98,20 @@
     border-radius: 10px;
     color: var(--ink);
 
-    background-color: #FDFDFD;
-    background-image: url('/public/img/card-bg/pita-dp-light-love-cp.png');
-    background-position: center center;
-    background-size: 100% auto;
+    background-color: #E5EEFD;
+    background-image: url('/public/img/card-bg/pita-ori-light-love.png');
+    background-position: right center;
+    background-size: auto 100%;
     background-repeat: no-repeat;
 }
 
+.employment-card__org-name{
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.5;
+}
 
 .employment-card__content {
     position: relative;
@@ -176,7 +192,7 @@
 
 .staff-information-card__list {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     margin: 0;
     padding: 20px 0;
 }
@@ -461,10 +477,10 @@
     overflow: hidden;
     padding: 32px;
     border-radius: 10px;
-    background-color: #00046D;
+    background-color: #010F62;
     background-image: url('/public/img/card-bg/pita-dp-dark-mletoy-reverse.png');
-    background-position: center center;
-    background-size: 100% auto;
+    background-position: right center;
+    background-size: auto 100%;
     background-repeat: no-repeat;
     box-shadow: 0 4px 18px var(--decoration-shadow-outer);
     isolation: isolate;
@@ -486,7 +502,7 @@
 .quote-card__text {
     margin: 8px 0 0;
     color: var(--sidebar-text);
-    font: 600 clamp(19px, 2vw, 26px)/1.5 'Manrope', sans-serif;
+    font: italic 600 clamp(16px, 2vw, 20px)/1.5 'Manrope', sans-serif;
     overflow-wrap: anywhere;
 }
 
