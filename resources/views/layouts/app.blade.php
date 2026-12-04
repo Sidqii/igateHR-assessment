@@ -29,7 +29,7 @@
         <header class="app-header">
             <div class="header-inner">
                 <div class="sidebar-brand-control">
-                    <a class="brand" href="{{ route('home') }}" aria-label="I-GATE HR, halaman utama">
+                    <a class="brand" href="{{ route('landing') }}" aria-label="I-GATE HR, halaman utama">
                         <span class="brand-mark" aria-hidden="true">IG</span>
 
                         <span class="brand-copy">

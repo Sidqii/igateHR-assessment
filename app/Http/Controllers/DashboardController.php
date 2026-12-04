@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cutilog;
-use App\Models\Employee;
 use Carbon\Carbon;
 use App\Models\Schedule;
 use App\Models\TalentaAbsen;
@@ -330,12 +329,7 @@ class DashboardController extends Controller
 
         $chartTimeoff = $this->getTimeoffPerBulan();
 
-        $userId = Auth::user()->user_talenta_id;
-
-        $employee = Employee::where('user_id', $userId)
-            ->first();
-
-        return view('home', compact(
+        return view('dashboard.index', compact(
             'hari',
             'today',
             'awalTahun',
@@ -347,7 +341,6 @@ class DashboardController extends Controller
             'telat',
             'chartKehadiran',
             'chartTimeoff',
-            'employee',
             'saldoAwalCuti',
             'cutiTerpakai',
             'cutiHangus',

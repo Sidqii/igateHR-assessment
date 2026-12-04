@@ -58,47 +58,13 @@
     margin-bottom: 19px;
 }
 
-.welcome-panel {
-    position: relative;
-    min-height: 180px;
-    overflow: hidden;
-    padding: 27px;
-    border-radius: 10px;
-    color: var(--sidebar-text);
-    background: url('/public/img/card-bg/pita-dp-dark-mletoy.png') center center/100% auto no-repeat;
+.dashboard-lead--balance-only {
+    grid-template-columns: minmax(0, 1fr);
 }
 
-.welcome-panel>* {
-    position: relative;
-    z-index: 1;
-}
-
-.welcome-panel .eyebrow {
-    color: var(--signal);
-}
-
-.welcome-panel h2 {
-    max-width: 550px;
-    margin: 0;
-    font: 700 clamp(20px, 2.8vw, 29px)/1.2 'Manrope', sans-serif;
-    letter-spacing: -.04em;
-}
-
-.welcome-panel p {
-    max-width: 550px;
-    margin: 9px 0 0;
-    color: var(--sidebar-text-muted);
-    font-size: 11px;
-}
-
-.welcome-date {
-    display: inline-flex;
-    margin-top: 19px;
-    padding: 7px 10px;
-    border: 1px solid var(--sidebar-border);
-    border-radius: 4px;
-    color: var(--sidebar-text);
-    font-size: 10px;
+.dashboard-lead--balance-only .leave-balance {
+    width: min(100%, 430px);
+    justify-self: end;
 }
 
 .leave-balance {

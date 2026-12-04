@@ -11,6 +11,8 @@ Dashboard merangkum tiga area informasi utama:
 - Keterlambatan.
 - Saldo cuti.
 
+Landing Page merupakan halaman terpisah di `/landing` dan menjadi tujuan setelah login berhasil. Greeting ditampilkan di Landing Page; `/home` tetap menjadi Dashboard dan satu-satunya link menu terkait di Sidebar adalah Dashboard.
+
 Tidak ditemukan filter periode maupun asynchronous chart loader pada implementasi saat ini. Jangan menambahkan filter, request chart terpisah, atau interaksi yang membutuhkan dukungan backend baru.
 
 Susunan informasi yang direkomendasikan:

@@ -170,7 +170,6 @@
         grid-template-columns: 1fr;
     }
 
-    .welcome-panel,
     .leave-balance {
         min-height: 155px;
         padding: 21px;

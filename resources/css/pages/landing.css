@@ -1,0 +1,140 @@
+.landing-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 20px;
+    align-items: stretch;
+    margin-bottom: 20px;
+}
+
+.landing-hero-grid > * {
+    min-width: 0;
+}
+
+.welcome-panel {
+    position: relative;
+    min-height: 180px;
+    overflow: hidden;
+    padding: 27px;
+    border-radius: 10px;
+    color: var(--sidebar-text);
+    background: url('/public/img/card-bg/pita-dp-dark-mletoy.png') center center/100% auto no-repeat;
+}
+
+.welcome-panel>* {
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-panel .eyebrow {
+    color: var(--signal);
+}
+
+.welcome-panel h2 {
+    max-width: 550px;
+    margin: 0;
+    font: 700 clamp(20px, 2.8vw, 29px)/1.2 'Manrope', sans-serif;
+    letter-spacing: -.04em;
+}
+
+.welcome-panel p {
+    max-width: 550px;
+    margin: 9px 0 0;
+    color: var(--sidebar-text-muted);
+    font-size: 11px;
+}
+
+.welcome-date {
+    display: inline-flex;
+    margin-top: 19px;
+    padding: 7px 10px;
+    border: 1px solid var(--sidebar-border);
+    border-radius: 4px;
+    color: var(--sidebar-text);
+    font-size: 10px;
+}
+
+@media (max-width: 900px) {
+    .landing-hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .welcome-panel {
+        min-height: 155px;
+        padding: 21px;
+    }
+}
+
+.employment-card {
+    position: relative;
+    min-height: 180px;
+    overflow: hidden;
+    padding: 27px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--ink);
+    background: url('/public/img/card-bg/pita-dp-light-love-cp.png') center center/100% auto no-repeat;
+}
+
+
+.employment-card__content {
+    position: relative;
+    z-index: 1;
+    max-width: 82%;
+}
+
+.employment-card__header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.employment-card__icon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #00cfc9, #075be8);
+}
+
+.employment-card__icon svg {
+    width: 19px;
+    height: 19px;
+    stroke: #ffffff;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+}
+
+.employment-card__header h2 {
+    margin: 0;
+    font: 700 15px/1.2 'Manrope', sans-serif;
+}
+
+.employment-card__intro {
+    margin: 18px 0 0;
+    color: var(--ink-soft);
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.employment-card__duration {
+    margin: 6px 0 0;
+    background: linear-gradient(90deg, #00aeb8, #075be8 78%);
+    background-clip: text;
+    color: transparent;
+    font: 800 clamp(23px, 2.5vw, 34px)/1.15 'Manrope', sans-serif;
+    letter-spacing: -.05em;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+    .employment-card {
+        min-height: 155px;
+        padding: 21px;
+    }
+}

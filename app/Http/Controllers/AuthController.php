@@ -21,7 +21,7 @@ class AuthController extends Controller
         if (Auth::attempt($request->only('email', 'password'), $request->remember)) {
             logger(Auth::user());
             if (Auth::user()->employee_status == 'Active') {
-                return redirect('/home')->with('success', 'Login berhasil');
+                return redirect()->route('landing')->with('success', 'Login berhasil');
             } else {
                 Auth::logout();
                 return back()->with('failed', 'Akun tidak aktif');

@@ -9,17 +9,7 @@
         description="Pantau kehadiran, ketepatan waktu, dan saldo cuti tahun ini."
     />
 
-    <div class="dashboard-lead">
-        <section class="welcome-panel">
-            <p class="eyebrow">I-GATE HR · Dashboard personal</p>
-
-            <h2>Halo, {{ $employee->personal_first_name ?? auth()->user()->first_name }}.</h2>
-
-            <p>Ringkasan aktivitas dari {{ $awalTahun }} sampai {{ $bulanIni }}.</p>
-
-            <span class="welcome-date">{{ $hari }}, {{ $today }}</span>
-        </section>
-
+    <div class="dashboard-lead dashboard-lead--balance-only">
         <section class="leave-balance" aria-label="Saldo cuti tersedia">
             <span>Saldo cuti saat ini</span>
 
@@ -74,7 +64,7 @@
             </div>
 
             <div class="panel-body">
-                @include('page.dashboard.component.attendance-chart')
+                @include('dashboard.components.attendance-chart')
             </div>
         </section>
 
@@ -87,7 +77,7 @@
             </div>
 
             <div class="panel-body">
-                @include('page.dashboard.component.punctuality-chart')
+                @include('dashboard.components.punctuality-chart')
 
                 <div class="eyebrow-rule">Saldo cuti</div>
 
@@ -151,7 +141,7 @@
             </div>
 
             <div class="panel-body">
-                @include('page.dashboard.component.timeoff-chart')
+                @include('dashboard.components.timeoff-chart')
             </div>
         </section>
     </div>

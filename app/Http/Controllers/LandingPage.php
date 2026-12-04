@@ -5,15 +5,22 @@ namespace App\Http\Controllers;
 use App\Models\Employee;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Carbon;
 
 class LandingPage extends Controller
 {
+    public function index()
+    {
+        $profile = $this->getUserProfile();
+
+        return view('landing.index', compact('profile'));
+    }
+
     public function getUserProfile(): array
     {
         $user = auth()->user();
-        $joinDate = Employee::query()
-            ->where('user_id', $user->id)
-            ->value('employment_join_date');
+
+        $employee = Employee::where('user_id', $user->user_talenta_id)->first();
 
         return [
             // credentials
@@ -24,18 +31,22 @@ class LandingPage extends Controller
             'first_name' => $user->first_name,
             'last_name' => $user->last_name,
 
-            // contact information
+            // profile information
             'mobile_phone' => $user->mobile_phone,
+            'employment_duration' => str_replace(
+                ['Year', 'Month', 'Day'],
+                ['Tahun', 'Bulan', 'Hari'],
+                $employee?->employment_length_of_service ?? '-'
+            ),
 
             // job information
             'job_position' => $user->job_position,
             'organization_name' => $user->organization_name,
         ];
     }
-
     public function getQuickAccess(string $route): RedirectResponse
     {
-        $isAdmin = in_array(auth()->user()->role, ['admin', 'super-admin'], true);
+        $isAdmin = in_array(auth()->user()->role, ['admin', 'superadmin'], true);
 
         $allowedRoutes = ['absensi.index'];
 

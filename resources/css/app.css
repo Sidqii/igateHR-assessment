@@ -7,6 +7,7 @@
 @import './components/buttons.css';
 @import './components/forms.css';
 @import './pages/dashboard.css';
+@import './pages/landing.css';
 @import './components/tables.css';
 @import './pages/evaluation.css';
 @import './pages/auth.css';
