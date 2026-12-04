@@ -17,7 +17,12 @@
     padding: 27px;
     border-radius: 10px;
     color: var(--sidebar-text);
-    background: url('/public/img/card-bg/pita-dp-dark-mletoy.png') center center/100% auto no-repeat;
+
+    background-color: #00046D;
+    background-image: url('/public/img/card-bg/pita-dp-dark-mletoy.png');
+    background-position: center center;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
 }
 
 .welcome-panel>* {
@@ -34,6 +39,15 @@
     margin: 0;
     font: 700 clamp(20px, 2.8vw, 29px)/1.2 'Manrope', sans-serif;
     letter-spacing: -.04em;
+}
+
+.welcome-panel h2.welcome-name-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    max-width: 100%;
 }
 
 .welcome-panel p {
@@ -74,7 +88,12 @@
     border: 1px solid var(--line);
     border-radius: 10px;
     color: var(--ink);
-    background: url('/public/img/card-bg/pita-dp-light-love-cp.png') center center/100% auto no-repeat;
+
+    background-color: #FDFDFD;
+    background-image: url('/public/img/card-bg/pita-dp-light-love-cp.png');
+    background-position: center center;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
 }
 
 
