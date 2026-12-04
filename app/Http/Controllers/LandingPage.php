@@ -12,8 +12,10 @@ class LandingPage extends Controller
     public function index()
     {
         $profile = $this->getUserProfile();
+        $quotes = $this->quotes();
+        $quote = $quotes[array_rand($quotes)];
 
-        return view('landing.index', compact('profile'));
+        return view('landing.index', compact('profile', 'quote'));
     }
 
     public function getUserProfile(): array
@@ -48,7 +50,7 @@ class LandingPage extends Controller
     {
         $isAdmin = in_array(auth()->user()->role, ['admin', 'superadmin'], true);
 
-        $allowedRoutes = ['absensi.index'];
+        $allowedRoutes = ['home', 'absensi.index'];
 
         if ($isAdmin) {
             $allowedRoutes = array_merge($allowedRoutes, [

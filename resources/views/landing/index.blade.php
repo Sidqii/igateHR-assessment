@@ -9,4 +9,9 @@
     </div>
 
     @include('landing.staff-information.card')
+
+    <div class="landing-feature-grid">
+        @include('landing.quick-access.card')
+        @include('landing.quote.card')
+    </div>
 @endsection
