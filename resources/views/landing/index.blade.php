@@ -7,4 +7,6 @@
         @include('landing.greeting.card')
         @include('landing.masa-kerja.card')
     </div>
+
+    @include('landing.staff-information.card')
 @endsection

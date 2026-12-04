@@ -157,3 +157,107 @@
         padding: 21px;
     }
 }
+
+.staff-information-card {
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: 0 4px 18px var(--decoration-shadow-outer);
+}
+
+.staff-information-card__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding: 20px 0;
+}
+
+.staff-information-card__item {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 13px;
+    padding: 4px 20px;
+}
+
+.staff-information-card__item + .staff-information-card__item {
+    border-left: 1px solid var(--border-color);
+}
+
+.staff-information-card__icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--accent-pale);
+    color: var(--brand-pacific-blue);
+}
+
+.staff-information-card__icon svg {
+    width: 19px;
+    height: 19px;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+}
+
+.staff-information-card__content {
+    min-width: 0;
+}
+
+.staff-information-card__content dt {
+    color: var(--muted-text);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.staff-information-card__content dd {
+    margin: 4px 0 0;
+    color: var(--primary-text);
+    font: 700 13px/1.4 'Manrope', sans-serif;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+    .staff-information-card__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 8px 0;
+    }
+
+    .staff-information-card__item {
+        padding: 16px 20px;
+    }
+
+    .staff-information-card__item + .staff-information-card__item {
+        border-left: 0;
+    }
+
+    .staff-information-card__item:nth-child(even) {
+        border-left: 1px solid var(--border-color);
+    }
+
+    .staff-information-card__item:nth-child(n + 3) {
+        border-top: 1px solid var(--border-color);
+    }
+}
+
+@media (max-width: 420px) {
+    .staff-information-card__list {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 4px 0;
+    }
+
+    .staff-information-card__item,
+    .staff-information-card__item:nth-child(even) {
+        padding: 14px 18px;
+        border-left: 0;
+    }
+
+    .staff-information-card__item:nth-child(n + 2) {
+        border-top: 1px solid var(--border-color);
+    }
+}
