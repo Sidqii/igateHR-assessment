@@ -24,7 +24,7 @@
             'label' => 'Evaluasi divisi',
             'description' => 'Lihat hasil evaluasi divisi',
             'icon' => 'chart',
-            'tone' => 'cyan',
+            'tone' => 'green',
         ];
         $links[] = [
             'route' => 'umut.index',

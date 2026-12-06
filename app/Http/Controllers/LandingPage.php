@@ -44,6 +44,7 @@ class LandingPage extends Controller
             // job information
             'job_position' => $user->job_position,
             'organization_name' => $user->organization_name,
+            'employment_branch' => $employee?->employment_branch ?? null,
         ];
     }
     public function getQuickAccess(string $route): RedirectResponse
