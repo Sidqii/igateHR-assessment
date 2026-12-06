@@ -79,59 +79,28 @@
             <div class="panel-body">
                 @include('dashboard.components.punctuality-chart')
 
-                <div class="eyebrow-rule">Saldo cuti</div>
+                <div class="eyebrow-rule">Rincian keterlambatan</div>
 
                 <div class="stat-list">
                     <div class="stat-row">
-                        <span>Saldo awal</span>
-                        <strong>{{ $saldoAwalCuti }}</strong>
+                        <span>Tepat waktu</span>
+                        <strong>{{ $telat['onTime'] }}</strong>
                     </div>
 
                     <div class="stat-row">
-                        <span>Terpakai</span>
-                        <strong>{{ $cutiTerpakai }}</strong>
+                        <span>Terlambat sampai 15 menit</span>
+                        <strong>{{ $telat['telat_≤15_menit'] }}</strong>
                     </div>
 
-                    <div class="stat-row">
-                        <span>Hangus</span>
-                        <strong>{{ $cutiHangus }}</strong>
-                    </div>
-
-                    <div class="stat-row">
-                        <span>Sisa</span>
-                        <strong>{{ $cutiSisa ?? 0 }}</strong>
+                    <div class="stat-row"><span>Terlambat lebih dari 15 menit</span>
+                        <strong>{{ $telat['telat_>15_menit'] }}</strong>
                     </div>
                 </div>
             </div>
         </section>
     </div>
 
-    <div class="dashboard-columns dashboard-columns--equal">
-        <section class="panel">
-            <div class="panel-header">
-                <div>
-                    <h2>Rincian keterlambatan</h2>
-                    <p>Jumlah hari berdasarkan waktu clock-in pertama.</p>
-                </div>
-            </div>
-
-            <div class="panel-body stat-list">
-                <div class="stat-row">
-                    <span>Tepat waktu</span>
-                    <strong>{{ $telat['onTime'] }}</strong>
-                </div>
-
-                <div class="stat-row">
-                    <span>Terlambat sampai 15 menit</span>
-                    <strong>{{ $telat['telat_≤15_menit'] }}</strong>
-                </div>
-
-                <div class="stat-row"><span>Terlambat lebih dari 15 menit</span>
-                    <strong>{{ $telat['telat_>15_menit'] }}</strong>
-                </div>
-            </div>
-        </section>
-
+    <div class="dashboard-columns dashboard-columns--single">
         <section class="panel">
             <div class="panel-header">
                 <div>
