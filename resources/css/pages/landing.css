@@ -27,7 +27,7 @@
     color: var(--sidebar-text);
 
     background-color: #011263;
-    background-image: url('/public/img/card-bg/pita-ori-dark-mlehoy.png');
+    background-image: url('/public/img/card-bg/pita-dp-greeting-light.png');
     background-position: right center;
     background-size: auto 100%;
     background-repeat: no-repeat;
@@ -99,7 +99,7 @@
     color: var(--ink);
 
     background-color: #E5EEFD;
-    background-image: url('/public/img/card-bg/pita-ori-light-love.png');
+    background-image: url('/public/img/card-bg/pita-dp-service-light.png');
     background-position: right center;
     background-size: auto 100%;
     background-repeat: no-repeat;
@@ -539,7 +539,7 @@
     padding: 32px;
     border-radius: 10px;
     background-color: #010F62;
-    background-image: url('/public/img/card-bg/pita-dp-dark-mletoy-reverse.png');
+    background-image: url('/public/img/card-bg/pita-dp-quotes-light.png');
     background-position: right center;
     background-size: auto 100%;
     background-repeat: no-repeat;
