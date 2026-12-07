@@ -1,3 +1,38 @@
+:root {
+    --landing-greeting-image: url('/public/img/card-bg/pita-dp-greeting-light.png');
+    --landing-employment-image: url('/public/img/card-bg/pita-dp-service-light.png');
+    --landing-quote-image: url('/public/img/card-bg/pita-dp-quotes-light.png');
+    --landing-employment-background: #E5EEFD;
+    --landing-employment-accent-background: #dbeafe;
+    --landing-employment-accent-color: #1e40af;
+    --landing-staff-icon-color: var(--brand-pacific-blue);
+    --landing-quick-access-heading-icon-color: var(--brand-danpac-blue);
+}
+
+:root[data-theme="dark"] {
+    --landing-greeting-image: url('/public/img/card-bg/pita-dp-greeting-dark.png');
+    --landing-employment-image: url('/public/img/card-bg/pita-dp-service-dark.png');
+    --landing-quote-image: url('/public/img/card-bg/pita-dp-quotes-dark.png');
+    --landing-employment-background: var(--surface);
+    --landing-employment-accent-background: var(--accent-pale);
+    --landing-employment-accent-color: var(--accent-dark);
+    --landing-staff-icon-color: var(--accent-dark);
+    --landing-quick-access-heading-icon-color: var(--accent-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-theme="system"] {
+        --landing-greeting-image: url('/public/img/card-bg/pita-dp-greeting-dark.png');
+        --landing-employment-image: url('/public/img/card-bg/pita-dp-service-dark.png');
+        --landing-quote-image: url('/public/img/card-bg/pita-dp-quotes-dark.png');
+        --landing-employment-background: var(--surface);
+        --landing-employment-accent-background: var(--accent-pale);
+        --landing-employment-accent-color: var(--accent-dark);
+        --landing-staff-icon-color: var(--accent-dark);
+        --landing-quick-access-heading-icon-color: var(--accent-dark);
+    }
+}
+
 .landing-hero-grid {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -27,7 +62,7 @@
     color: var(--sidebar-text);
 
     background-color: #011263;
-    background-image: url('/public/img/card-bg/pita-dp-greeting-light.png');
+    background-image: var(--landing-greeting-image);
     background-position: right center;
     background-size: auto 100%;
     background-repeat: no-repeat;
@@ -98,8 +133,8 @@
     border-radius: 10px;
     color: var(--ink);
 
-    background-color: #E5EEFD;
-    background-image: url('/public/img/card-bg/pita-dp-service-light.png');
+    background-color: var(--landing-employment-background);
+    background-image: var(--landing-employment-image);
     background-position: right center;
     background-size: auto 100%;
     background-repeat: no-repeat;
@@ -133,13 +168,13 @@
     place-items: center;
     border-radius: 10px;
 
-    background: #dbeafe;
+    background: var(--landing-employment-accent-background);
 }
 
 .employment-card__icon svg {
     width: 19px;
     height: 19px;
-    stroke: #1e40af;
+    stroke: var(--landing-employment-accent-color);
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-width: 1.7;
@@ -168,8 +203,8 @@
 
     border-radius: 8px;
 
-    background: #dbeafe;
-    color: #1e40af;
+    background: var(--landing-employment-accent-background);
+    color: var(--landing-employment-accent-color);
 
     font: 800 clamp(20px, 2.2vw, 28px)/1.2 'Manrope', sans-serif;
     letter-spacing: -.04em;
@@ -217,7 +252,7 @@
     place-items: center;
     border-radius: 10px;
     background: var(--accent-pale);
-    color: var(--brand-pacific-blue);
+    color: var(--landing-staff-icon-color);
 }
 
 .staff-information-card__icon svg {
@@ -332,7 +367,7 @@
     place-items: center;
     border-radius: 10px;
     background: var(--accent-pale);
-    color: var(--brand-danpac-blue);
+    color: var(--landing-quick-access-heading-icon-color);
 }
 
 .quick-access-card__heading-icon svg {
@@ -539,7 +574,7 @@
     padding: 32px;
     border-radius: 10px;
     background-color: #010F62;
-    background-image: url('/public/img/card-bg/pita-dp-quotes-light.png');
+    background-image: var(--landing-quote-image);
     background-position: right center;
     background-size: auto 100%;
     background-repeat: no-repeat;
