@@ -76,7 +76,7 @@ function monthlyTimeoffTrendOptions(payload, common) {
     };
 }
 
-function timeoffDistributionOptions(payload, common) {
+function timeoffDistributionOptions(payload, common, showLegend = true) {
     const categories = payload.series.map((item) => item.name);
     const values = payload.series.map((item) => item.data.reduce((total, value) => {
         if (!Number.isFinite(value) || value < 0) return Number.NaN;
@@ -100,6 +100,7 @@ function timeoffDistributionOptions(payload, common) {
         series: values,
         legend: {
             ...common.legend,
+            show: showLegend,
             position: 'bottom',
             horizontalAlign: 'center',
         },
@@ -183,7 +184,7 @@ export function createPageChartOptions(element, payload, common) {
         case 'attendance-report-attendance':
             return monthlyColumnOptions(payload, common);
         case 'dashboard-timeoff':
-            return monthlyTimeoffTrendOptions(payload, common);
+            return timeoffDistributionOptions(payload, common, false);
         case 'attendance-report-timeoff':
             return timeoffDistributionOptions(payload, common);
         default:

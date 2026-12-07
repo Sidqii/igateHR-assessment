@@ -21,7 +21,7 @@
 
     <section class="metric-ribbon" aria-label="Ringkasan kehadiran">
         <div class="metric metric--accent">
-            <span class="metric-label">Kehadiran</span>
+            <span class="metric-label">Produktivitas</span>
 
             <strong class="metric-value">{{ $persenKehadiran }}%</strong>
 
@@ -104,8 +104,8 @@
         <section class="panel">
             <div class="panel-header">
                 <div>
-                    <h2>Penggunaan cuti bulanan</h2>
-                    <p>Cuti, sakit, dan unpaid leave yang disetujui.</p>
+                    <h2>Performa aktivitas</h2>
+                    <p>Riwayat cuti, sakit, dan unpaid leave</p>
                 </div>
             </div>
 

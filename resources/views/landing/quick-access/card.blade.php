@@ -3,22 +3,22 @@
 
     $links = [
         [
+            'route' => 'home',
+            'label' => 'Ringkasan',
+            'description' => 'Lihat ringkasan kehadiran dan cuti',
+            'icon' => 'home',
+            'tone' => 'cyan',
+        ],
+        [
             'route' => 'absensi.index',
             'label' => 'Kehadiran',
             'description' => 'Catat kehadiran hari ini',
             'icon' => 'calendar',
-            'tone' => 'cyan',
+            'tone' => 'purple',
         ],
     ];
 
     if ($isAdmin) {
-        $links[] = [
-            'route' => 'absen.pilih-pt',
-            'label' => 'Rekap seluruh karyawan',
-            'description' => 'Lihat rekapitulasi karyawan',
-            'icon' => 'document',
-            'tone' => 'purple',
-        ];
         $links[] = [
             'route' => 'absensi.evaluasi-divisi',
             'label' => 'Evaluasi divisi',
