@@ -2,7 +2,9 @@
     --landing-greeting-image: url('/public/img/card-bg/pita-dp-greeting-light.png');
     --landing-employment-image: url('/public/img/card-bg/pita-dp-service-light.png');
     --landing-quote-image: url('/public/img/card-bg/pita-dp-quotes-light.png');
+    --landing-greeting-background: #011263;
     --landing-employment-background: #E5EEFD;
+    --landing-quote-background: #010F62;
     --landing-employment-accent-background: #dbeafe;
     --landing-employment-accent-color: #1e40af;
     --landing-staff-icon-color: var(--brand-pacific-blue);
@@ -13,7 +15,9 @@
     --landing-greeting-image: url('/public/img/card-bg/pita-dp-greeting-dark.png');
     --landing-employment-image: url('/public/img/card-bg/pita-dp-service-dark.png');
     --landing-quote-image: url('/public/img/card-bg/pita-dp-quotes-dark.png');
-    --landing-employment-background: var(--surface);
+    --landing-greeting-background: #010316;
+    --landing-employment-background: #01114F;
+    --landing-quote-background: #00062E;
     --landing-employment-accent-background: var(--accent-pale);
     --landing-employment-accent-color: var(--accent-dark);
     --landing-staff-icon-color: var(--accent-dark);
@@ -25,7 +29,9 @@
         --landing-greeting-image: url('/public/img/card-bg/pita-dp-greeting-dark.png');
         --landing-employment-image: url('/public/img/card-bg/pita-dp-service-dark.png');
         --landing-quote-image: url('/public/img/card-bg/pita-dp-quotes-dark.png');
-        --landing-employment-background: var(--surface);
+        --landing-greeting-background: #010316;
+        --landing-employment-background: #01114F;
+        --landing-quote-background: #00062E;
         --landing-employment-accent-background: var(--accent-pale);
         --landing-employment-accent-color: var(--accent-dark);
         --landing-staff-icon-color: var(--accent-dark);
@@ -61,7 +67,7 @@
 
     color: var(--sidebar-text);
 
-    background-color: #011263;
+    background-color: var(--landing-greeting-background);
     background-image: var(--landing-greeting-image);
     background-position: right center;
     background-size: auto 100%;
@@ -573,7 +579,7 @@
     overflow: hidden;
     padding: 32px;
     border-radius: 10px;
-    background-color: #010F62;
+    background-color: var(--landing-quote-background);
     background-image: var(--landing-quote-image);
     background-position: right center;
     background-size: auto 100%;
@@ -591,7 +597,7 @@
 .quote-card__mark {
     display: block;
     height: 43px;
-    color: var(--paper);
+    color: var(--sidebar-text);
     font: 800 72px/.9 'Manrope', sans-serif;
 }
 
