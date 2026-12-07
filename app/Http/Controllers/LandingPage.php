@@ -49,18 +49,21 @@ class LandingPage extends Controller
     }
     public function getQuickAccess(string $route): RedirectResponse
     {
-        $isAdmin = in_array(auth()->user()->role, ['admin', 'superadmin'], true);
+        $user = auth()->user();
 
         $allowedRoutes = ['home', 'absensi.index'];
 
-        if ($isAdmin) {
+        if ($user->canAccessOrganizationAdminPages()) {
             $allowedRoutes = array_merge($allowedRoutes, [
                 'absen.pilih-pt',
                 'karyawan.index',
                 'absensi.evaluasi',
-                'absensi.evaluasi-divisi',
                 'umut.index'
             ]);
+        }
+
+        if ($user->canAccessDivisionEvaluation()) {
+            $allowedRoutes[] = 'absensi.evaluasi-divisi';
         }
 
         abort_unless(in_array($route, $allowedRoutes, true), 404);

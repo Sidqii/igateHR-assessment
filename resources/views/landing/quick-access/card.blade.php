@@ -1,5 +1,5 @@
 @php
-    $isAdmin = in_array(auth()->user()->role, ['admin', 'superadmin'], true);
+    $user = auth()->user();
 
     $links = [
         [
@@ -18,7 +18,7 @@
         ],
     ];
 
-    if ($isAdmin) {
+    if ($user->canAccessDivisionEvaluation()) {
         $links[] = [
             'route' => 'absensi.evaluasi-divisi',
             'label' => 'Evaluasi divisi',
@@ -26,6 +26,9 @@
             'icon' => 'chart',
             'tone' => 'green',
         ];
+    }
+
+    if ($user->canAccessOrganizationAdminPages()) {
         $links[] = [
             'route' => 'umut.index',
             'label' => 'UMUT',

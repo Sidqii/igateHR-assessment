@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\LandingPage;
+use App\Models\Employee;
 use App\Models\User;
 
 test('landing page requires an authenticated user', function () {
@@ -82,21 +83,42 @@ test('regular users can access the home page through quick access', function () 
         ->assertRedirect(route('home'));
 });
 
-test('admin roles can access admin quick access routes', function (string $role) {
-    $this->actingAs(new User(['role' => $role]))
+test('organization members can access admin quick access routes', function (string $role) {
+    $this->actingAs(new User([
+        'role' => $role,
+        'organization_name' => 'HUMAN RESOURCES',
+    ]))
         ->get(route('landing.quick-access', ['route' => 'karyawan.index']))
         ->assertRedirect(route('karyawan.index'));
 })->with(['admin', 'superadmin']);
 
-test('landing quick access links and quote follow role permissions', function (
+test('organization admin pages follow the main organization allowlist', function (
+    string $organization,
+    bool $expectedAccess
+) {
+    $user = new User(['organization_name' => $organization]);
+
+    expect($user->canAccessOrganizationAdminPages())->toBe($expectedAccess);
+})->with([
+    'information technology' => ['INFORMATION TECHNOLOGY', true],
+    'human resources' => ['HUMAN RESOURCES', true],
+    'combined department' => ['HUMAN RESOURCES & INFORMATION TECHNOLOGY', true],
+    'other department' => ['OPERATIONS', false],
+]);
+
+test('landing quick access links and quote follow legacy organization permissions', function (
     string $role,
-    array $visibleRoutes,
-    array $hiddenRoutes
+    string $organization,
+    array $visibleQuickAccessRoutes,
+    array $hiddenQuickAccessRoutes,
+    array $visibleNavigationRoutes,
+    array $hiddenNavigationRoutes
 ) {
     $user = new User([
         'first_name' => 'Nisa',
         'last_name' => 'Putri',
         'role' => $role,
+        'organization_name' => $organization,
     ]);
     $profile = [
         'first_name' => 'Nisa',
@@ -119,12 +141,20 @@ test('landing quick access links and quote follow role permissions', function (
         ->assertSeeText('Akses Cepat')
         ->assertSeeText('Lihat semua fitur');
 
-    foreach ($visibleRoutes as $routeName) {
+    foreach ($visibleQuickAccessRoutes as $routeName) {
         $response->assertSee(route('landing.quick-access', ['route' => $routeName]));
     }
 
-    foreach ($hiddenRoutes as $routeName) {
+    foreach ($hiddenQuickAccessRoutes as $routeName) {
         $response->assertDontSee(route('landing.quick-access', ['route' => $routeName]));
+    }
+
+    foreach ($visibleNavigationRoutes as $routeName) {
+        $response->assertSee(route($routeName));
+    }
+
+    foreach ($hiddenNavigationRoutes as $routeName) {
+        $response->assertDontSee(route($routeName));
     }
 
     $renderedQuotes = array_filter($quotes, function (string $quote) use ($response) {
@@ -135,17 +165,76 @@ test('landing quick access links and quote follow role permissions', function (
 })->with([
     'user' => [
         'user',
+        'OPERATIONS',
+        ['home', 'absensi.index'],
+        ['absensi.evaluasi-divisi', 'umut.index'],
         ['home', 'absensi.index'],
         ['absen.pilih-pt', 'karyawan.index', 'absensi.evaluasi', 'absensi.evaluasi-divisi', 'umut.index'],
     ],
     'admin' => [
         'admin',
+        'HUMAN RESOURCES',
+        ['home', 'absensi.index', 'absensi.evaluasi-divisi', 'umut.index'],
+        [],
         ['home', 'absensi.index', 'absen.pilih-pt', 'karyawan.index', 'absensi.evaluasi', 'absensi.evaluasi-divisi', 'umut.index'],
         [],
     ],
     'superadmin' => [
         'superadmin',
-        ['home', 'absensi.index', 'absen.pilih-pt', 'karyawan.index', 'absensi.evaluasi', 'absensi.evaluasi-divisi', 'umut.index'],
-        [],
+        'FINANCE',
+        ['home', 'absensi.index'],
+        ['absen.pilih-pt', 'karyawan.index', 'absensi.evaluasi', 'absensi.evaluasi-divisi', 'umut.index'],
+        ['home', 'absensi.index'],
+        ['absen.pilih-pt', 'karyawan.index', 'absensi.evaluasi', 'absensi.evaluasi-divisi', 'umut.index'],
+    ],
+]);
+
+test('division evaluation visibility follows legacy job conditions and exclusion', function (
+    array $employeeAttributes,
+    bool $expectedVisibility
+) {
+    $user = new User([
+        'role' => 'user',
+        'organization_name' => 'OPERATIONS',
+    ]);
+    $user->setRelation('employee', new Employee($employeeAttributes));
+
+    expect($user->canAccessDivisionEvaluation())->toBe($expectedVisibility);
+})->with([
+    'eligible job level' => [
+        ['employment_job_level_id' => 70914, 'employment_job_position_id' => 123],
+        true,
+    ],
+    'alternate eligible job level' => [
+        ['employment_job_level_id' => 70915, 'employment_job_position_id' => 123],
+        true,
+    ],
+    'eligible seniority level' => [
+        ['employment_job_level_id' => 79413, 'employment_job_level' => '1', 'employment_job_position_id' => 123],
+        true,
+    ],
+    'eligible graphic design position' => [
+        ['employment_job_position' => 'SPV GRAPHIC DESIGN', 'employment_job_position_id' => 123],
+        true,
+    ],
+    'eligible packing position' => [
+        ['employment_job_position' => 'PACKING SPV', 'employment_job_position_id' => 123],
+        true,
+    ],
+    'eligible logistics position' => [
+        ['employment_job_position' => 'SPV LOGISTIC SMI', 'employment_job_position_id' => 123],
+        true,
+    ],
+    'eligible supervisor position' => [
+        ['employment_job_position' => 'SUPERVISOR LOGISTIC', 'employment_job_position_id' => 123],
+        true,
+    ],
+    'excluded position id' => [
+        ['employment_job_level_id' => 70914, 'employment_job_position_id' => 1062322],
+        false,
+    ],
+    'not eligible' => [
+        ['employment_job_level_id' => 123, 'employment_job_position_id' => 456],
+        false,
     ],
 ]);
