@@ -9,7 +9,7 @@
         description="Pantau kehadiran, ketepatan waktu, dan saldo cuti tahun ini."
     />
 
-    <div class="dashboard-lead dashboard-lead--balance-only">
+    {{-- <div class="dashboard-lead dashboard-lead--balance-only">
         <section class="leave-balance" aria-label="Saldo cuti tersedia">
             <span>Saldo cuti saat ini</span>
 
@@ -17,7 +17,7 @@
 
             <small>{{ $cutiTerpakai ?? 0 }} hari sudah digunakan · {{ $cutiHangus ?? 0 }} hari hangus</small>
         </section>
-    </div>
+    </div> --}}
 
     <section class="metric-ribbon" aria-label="Ringkasan kehadiran">
         <div class="metric metric--accent">
