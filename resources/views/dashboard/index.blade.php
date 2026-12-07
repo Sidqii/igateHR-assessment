@@ -71,7 +71,7 @@
         <section class="panel">
             <div class="panel-header">
                 <div>
-                    <h2>Ketepatan waktu</h2>
+                    <h2>Rekap kehadiran</h2>
                     <p>Ringkasan clock-in tahun berjalan</p>
                 </div>
             </div>
@@ -79,7 +79,7 @@
             <div class="panel-body">
                 @include('dashboard.components.punctuality-chart')
 
-                <div class="eyebrow-rule">Rincian keterlambatan</div>
+                <div class="eyebrow-rule">Keterangan pada diagram</div>
 
                 <div class="stat-list">
                     <div class="stat-row">
