@@ -5,24 +5,26 @@
             'name' => 'Cuti Tahunan',
             'lowMax' => 6,
             'mediumMax' => 12,
-            'scaleMax' => 18,
+            'scaleMax' => 24,
+            'majorTickInterval' => 4,
+            'minorTickInterval' => 1,
             'guidance' => [
                 [
                     'status' => 'low',
                     'summary' => 'Penggunaan cuti masih relatif sedikit.',
-                    'range' => '',
+                    'range' => '0 sampai 6 hari',
                     'description' => 'Hak cuti yang digunakan masih relatif sedikit.',
                 ],
                 [
                     'status' => 'medium',
                     'summary' => 'Penggunaan cuti sudah sesuai rentang acuan.',
-                    'range' => '',
+                    'range' => 'Lebih dari 6 sampai 12 hari',
                     'description' => 'Penggunaan cuti sesuai rentang acuan.',
                 ],
                 [
                     'status' => 'high',
                     'summary' => 'Penggunaan cuti cukup banyak pada tahun ini.',
-                    'range' => '',
+                    'range' => 'Lebih dari 12 hari',
                     'description' => 'Perlu memperhatikan ketentuan kuota tambahan atau carry over.',
                 ],
             ],
@@ -32,24 +34,26 @@
             'name' => 'Sakit',
             'lowMax' => 3,
             'mediumMax' => 6,
-            'scaleMax' => 9,
+            'scaleMax' => 12,
+            'majorTickInterval' => 2,
+            'minorTickInterval' => 1,
             'guidance' => [
                 [
                     'status' => 'low',
                     'summary' => 'Apotek tutup soalnya kamu gada obat😎',
-                    'range' => '',
+                    'range' => '0 sampai 3 hari',
                     'description' => 'Penggunaan rendah.',
                 ],
                 [
                     'status' => 'medium',
                     'summary' => 'Luas samudra kamu sebrangi😮',
-                    'range' => '',
+                    'range' => 'Lebih dari 3 sampai 6 hari',
                     'description' => 'Penggunaan dalam rentang toleransi.',
                 ],
                 [
                     'status' => 'high',
                     'summary' => 'Lihatlah luka ini... Lubang di hatiku ini tidak bisa diisi oleh apa pun.',
-                    'range' => '',
+                    'range' => 'Lebih dari 6 hari',
                     'description' => 'Perlu perhatian lebih lanjut.',
                 ],
             ],
@@ -59,33 +63,43 @@
             'name' => 'Unpaid Leave',
             'lowMax' => 0,
             'mediumMax' => 5,
-            'scaleMax' => 10,
+            'scaleMax' => 12,
+            'majorTickInterval' => 2,
+            'minorTickInterval' => 1,
             'guidance' => [
                 [
                     'status' => 'low',
                     'summary' => 'Tidak ada cuti tidak berbayar yang digunakan.',
-                    'range' => '',
+                    'range' => '0 hari',
                     'description' => 'Tidak menggunakan unpaid leave.',
                 ],
                 [
                     'status' => 'medium',
                     'summary' => 'Penggunaan masih dalam batas toleransi.',
-                    'range' => '',
+                    'range' => 'Lebih dari 0 sampai 5 hari',
                     'description' => 'Masih dalam batas toleransi.',
                 ],
                 [
                     'status' => 'high',
                     'summary' => 'Penggunaan perlu mendapatkan perhatian lebih lanjut.',
-                    'range' => '',
+                    'range' => 'Lebih dari 5 hari',
                     'description' => 'Perlu perhatian lebih lanjut.',
                 ],
             ],
         ],
     ];
 
+    $formatDays = static function ($value) {
+        $displayValue = floor((float) $value * 100) / 100;
+        $formattedValue = number_format($displayValue, 2, ',', '.');
+
+        return rtrim(rtrim($formattedValue, '0'), ',');
+    };
+
     $timeoffData = $chartTimeoff ?? null;
 
     foreach ($timeoffCategories as &$category) {
+        $category['formatDays'] = $formatDays;
         $monthlyValues = is_array($timeoffData) && array_key_exists($category['key'], $timeoffData)
             ? $timeoffData[$category['key']]
             : null;

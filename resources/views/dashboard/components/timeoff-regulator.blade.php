@@ -1,42 +1,58 @@
 @php
-    $centerX = 110;
-    $centerY = 104;
-    $radius = 76;
-    $needleLength = 54;
+    $centerX = 140;
+    $centerY = 141;
+    $radius = 80;
+    $needleLength = 67;
     $value = $value ?? null;
     $isAvailable = is_numeric($value) && is_finite((float) $value) && $value >= 0;
     $status = null;
     $statusClass = null;
     $statusDescription = null;
-    $needleX = null;
-    $needleY = null;
+    $needleRotation = null;
+    $gradientPrefix = 'timeoff-' . $key;
+    $needlePath = sprintf(
+        'M %.2f %.2f L %.2f %.2f L %.2f %.2f L %.2f %.2f L %.2f %.2f L %.2f %.2f Z',
+        $centerX,
+        $centerY - $needleLength,
+        $centerX - 2,
+        $centerY - 13,
+        $centerX - 6,
+        $centerY + 5,
+        $centerX,
+        $centerY,
+        $centerX + 6,
+        $centerY + 5,
+        $centerX + 2,
+        $centerY - 13
+    );
 
-    $pointAt = function ($fraction) use ($centerX, $centerY, $radius) {
+    $pointAt = function ($fraction, $pointRadius) use ($centerX, $centerY) {
         $angle = M_PI * (1 - $fraction);
 
         return [
-            $centerX + $radius * cos($angle),
-            $centerY - $radius * sin($angle),
+            $centerX + $pointRadius * cos($angle),
+            $centerY - $pointRadius * sin($angle),
         ];
     };
 
-    $arcPath = function ($start, $end) use ($pointAt, $radius) {
-        $startPoint = $pointAt($start);
-        $endPoint = $pointAt($end);
+    $arcPath = function ($start, $end, $pathRadius) use ($pointAt) {
+        $startPoint = $pointAt($start, $pathRadius);
+        $endPoint = $pointAt($end, $pathRadius);
 
         return sprintf(
             'M %.2f %.2f A %.2f %.2f 0 0 1 %.2f %.2f',
             $startPoint[0],
             $startPoint[1],
-            $radius,
-            $radius,
+            $pathRadius,
+            $pathRadius,
             $endPoint[0],
             $endPoint[1]
         );
     };
 
-    $lowEnd = $lowMax === 0 ? 0.003 : $lowMax / $scaleMax;
+    $lowEnd = $lowMax / $scaleMax;
     $mediumEnd = $mediumMax / $scaleMax;
+    $zeroPoint = $pointAt(0, $radius);
 
     if ($isAvailable) {
         if ($value <= $lowMax) {
@@ -52,15 +68,13 @@
 
         foreach ($guidance as $guidanceItem) {
             if ($guidanceItem['status'] === $statusClass) {
-                $statusDescription = $guidanceItem['summary'];
+                $statusDescription = $guidanceItem['description'];
                 break;
             }
         }
 
         $needleFraction = min((float) $value / $scaleMax, 1);
-        $needleAngle = M_PI * (1 - $needleFraction);
-        $needleX = $centerX + $needleLength * cos($needleAngle);
-        $needleY = $centerY - $needleLength * sin($needleAngle);
+        $needleRotation = ($needleFraction * 180) - 90;
     }
 @endphp
 
@@ -69,83 +83,151 @@
 
     <svg
         class="timeoff-regulator__gauge"
-        viewBox="0 0 220 132"
+        viewBox="0 0 280 175"
         role="img"
-        aria-label="{{ $isAvailable ? $name . ': ' . number_format((float) $value, 2, ',', '.') . ' hari, status ' . $status : $name . ': ' . ($isInvalid ? 'data tidak valid' : 'data belum tersedia') }}"
+        aria-label="{{ $isAvailable ? $name . ': ' . $formatDays($value) . ' hari, status ' . $status : $name . ': ' . ($isInvalid ? 'data tidak valid' : 'data belum tersedia') }}"
     >
+        <defs>
+            <linearGradient id="{{ $gradientPrefix }}-low" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--green)" stop-opacity=".76" />
+                <stop offset="100%" stop-color="var(--green)" />
+            </linearGradient>
+            <linearGradient id="{{ $gradientPrefix }}-medium" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--warning)" stop-opacity=".78" />
+                <stop offset="100%" stop-color="var(--warning)" />
+            </linearGradient>
+            <linearGradient id="{{ $gradientPrefix }}-high" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--danger)" stop-opacity=".8" />
+                <stop offset="100%" stop-color="var(--danger)" />
+            </linearGradient>
+        </defs>
+
         <path
-            d="{{ $arcPath(0, 1) }}"
+            d="{{ $arcPath(0, 1, $radius) }}"
+            class="timeoff-regulator__track-shadow"
+            fill="none"
+        />
+        <path
+            d="{{ $arcPath(0, 1, $radius) }}"
             class="timeoff-regulator__track"
             fill="none"
         />
+        @if ($lowMax > 0)
+            <path
+                d="{{ $arcPath(0, $lowEnd, $radius) }}"
+                class="timeoff-regulator__segment"
+                stroke="url(#{{ $gradientPrefix }}-low)"
+                fill="none"
+            />
+        @endif
         <path
-            d="{{ $arcPath(0, $lowEnd) }}"
-            class="timeoff-regulator__segment timeoff-regulator__segment--low"
+            d="{{ $arcPath($lowEnd, $mediumEnd, $radius) }}"
+            class="timeoff-regulator__segment"
+            stroke="url(#{{ $gradientPrefix }}-medium)"
             fill="none"
         />
         <path
-            d="{{ $arcPath($lowEnd, $mediumEnd) }}"
-            class="timeoff-regulator__segment timeoff-regulator__segment--medium"
+            d="{{ $arcPath($mediumEnd, 1, $radius) }}"
+            class="timeoff-regulator__segment"
+            stroke="url(#{{ $gradientPrefix }}-high)"
+            fill="none"
+        />
+        @if ($lowMax === 0)
+            <circle
+                cx="{{ number_format($zeroPoint[0], 2, '.', '') }}"
+                cy="{{ number_format($zeroPoint[1], 2, '.', '') }}"
+                r="3.5"
+                class="timeoff-regulator__zero-marker"
+            />
+        @endif
+        <path
+            d="{{ $arcPath(0.08, 0.92, $radius - 7) }}"
+            class="timeoff-regulator__arc-highlight"
             fill="none"
         />
         <path
-            d="{{ $arcPath($mediumEnd, 1) }}"
-            class="timeoff-regulator__segment timeoff-regulator__segment--high"
+            d="{{ $arcPath(0.04, 0.96, $radius + 16) }}"
+            class="timeoff-regulator__accent-arc"
             fill="none"
         />
 
-        @if ($isAvailable)
+        @for ($tickValue = 0; $tickValue <= $scaleMax; $tickValue += $minorTickInterval)
+            @php
+                $isMajorTick = $tickValue % $majorTickInterval === 0
+                    || $tickValue === $lowMax
+                    || $tickValue === $mediumMax;
+                $tickFraction = $tickValue / $scaleMax;
+                $tickStart = $pointAt($tickFraction, $radius + ($isMajorTick ? 5 : 8));
+                $tickEnd = $pointAt($tickFraction, $radius + ($isMajorTick ? 16 : 12));
+            @endphp
             <line
-                x1="{{ $centerX }}"
-                y1="{{ $centerY }}"
-                x2="{{ number_format($needleX, 2, '.', '') }}"
-                y2="{{ number_format($needleY, 2, '.', '') }}"
-                class="timeoff-regulator__needle"
+                x1="{{ number_format($tickStart[0], 2, '.', '') }}"
+                y1="{{ number_format($tickStart[1], 2, '.', '') }}"
+                x2="{{ number_format($tickEnd[0], 2, '.', '') }}"
+                y2="{{ number_format($tickEnd[1], 2, '.', '') }}"
+                class="timeoff-regulator__tick{{ $isMajorTick ? ' timeoff-regulator__tick--major' : '' }}"
             />
-            <circle cx="{{ $centerX }}" cy="{{ $centerY }}" r="6" class="timeoff-regulator__pivot" />
-            <text x="{{ $centerX }}" y="82" class="timeoff-regulator__value">
-                {{ number_format((float) $value, 2, ',', '.') }}
-            </text>
-            <text x="{{ $centerX }}" y="96" class="timeoff-regulator__unit">hari</text>
-        @else
-            <text x="{{ $centerX }}" y="84" class="timeoff-regulator__value">—</text>
-            <text x="{{ $centerX }}" y="98" class="timeoff-regulator__unit">data tidak tersedia</text>
+        @endfor
+
+        @for ($scaleValue = 0; $scaleValue <= $scaleMax; $scaleValue += $majorTickInterval)
+            @php
+                $labelPoint = $pointAt($scaleValue / $scaleMax, $radius + 36);
+            @endphp
+            <text
+                x="{{ number_format($labelPoint[0], 2, '.', '') }}"
+                y="{{ number_format($labelPoint[1] + 4, 2, '.', '') }}"
+                class="timeoff-regulator__scale-value"
+            >{{ $formatDays($scaleValue) }}</text>
+        @endfor
+
+        @if ($isAvailable)
+            <g
+                class="timeoff-regulator__needle-group"
+                style="transform: rotate({{ number_format($needleRotation, 2, '.', '') }}deg)"
+            >
+                <path d="{{ $needlePath }}" class="timeoff-regulator__needle" />
+                <path
+                    d="M {{ $centerX }} {{ $centerY - $needleLength + 12 }} L {{ $centerX }} {{ $centerY - 22 }}"
+                    class="timeoff-regulator__needle-highlight"
+                />
+            </g>
+            <circle cx="{{ $centerX }}" cy="{{ $centerY }}" r="11" class="timeoff-regulator__pivot-shadow" />
+            <circle cx="{{ $centerX }}" cy="{{ $centerY }}" r="8" class="timeoff-regulator__pivot-ring" />
+            <circle cx="{{ $centerX }}" cy="{{ $centerY }}" r="5" class="timeoff-regulator__pivot" />
         @endif
     </svg>
 
-    <div class="timeoff-regulator__scale" aria-hidden="true">
-        <span class="timeoff-regulator__scale-label timeoff-regulator__scale-label--low">LOW</span>
-        <span class="timeoff-regulator__scale-label timeoff-regulator__scale-label--medium">MEDIUM</span>
-        <span class="timeoff-regulator__scale-label timeoff-regulator__scale-label--high">HIGH</span>
+    <div class="timeoff-regulator__value-display">
+        @if ($isAvailable)
+            <strong class="timeoff-regulator__value">{{ $formatDays($value) }}</strong>
+            <span class="timeoff-regulator__unit">hari digunakan</span>
+        @else
+            <strong class="timeoff-regulator__value">—</strong>
+            <span class="timeoff-regulator__unit">{{ $isInvalid ? 'data tidak valid' : 'data belum tersedia' }}</span>
+        @endif
     </div>
 
-    <div class="timeoff-regulator__details">
+    <div class="timeoff-regulator__status-panel{{ $isAvailable ? ' timeoff-regulator__status-panel--' . $statusClass : ' timeoff-regulator__status-panel--invalid' }}">
         @if ($isAvailable)
-            <p class="timeoff-regulator__status timeoff-regulator__status--{{ $statusClass }}">
+            <span class="timeoff-regulator__status timeoff-regulator__status--{{ $statusClass }}">
                 {{ $status }}
-            </p>
-        @elseif ($isInvalid)
-            <p class="timeoff-regulator__status timeoff-regulator__status--invalid">Data tidak valid</p>
-        @else
-            <p class="timeoff-regulator__status timeoff-regulator__status--invalid">Data belum tersedia</p>
-        @endif
-
-        @if ($isAvailable)
+            </span>
             <p class="timeoff-regulator__description">{{ $statusDescription }}</p>
+        @elseif ($isInvalid)
+            <span class="timeoff-regulator__status timeoff-regulator__status--invalid">Data tidak valid</span>
+        @else
+            <span class="timeoff-regulator__status timeoff-regulator__status--invalid">Data belum tersedia</span>
         @endif
+    </div>
 
-        <ul class="timeoff-regulator__guidance" aria-label="Panduan kategori penggunaan">
-            @foreach ($guidance as $guidanceItem)
-                <li class="timeoff-regulator__guidance-item{{ $isAvailable && $guidanceItem['status'] === $statusClass ? ' timeoff-regulator__guidance-item--current' : '' }}">
-                    <div class="timeoff-regulator__guidance-heading">
-                        <span class="timeoff-regulator__guidance-status timeoff-regulator__guidance-status--{{ $guidanceItem['status'] }}">
-                            {{ strtoupper($guidanceItem['status']) }}
-                        </span>
-                        <span class="timeoff-regulator__guidance-range">{{ $guidanceItem['range'] }}</span>
-                    </div>
-                    <p class="timeoff-regulator__guidance-description">{{ $guidanceItem['description'] }}</p>
-                </li>
-            @endforeach
-        </ul>
+    <div class="timeoff-regulator__reference" aria-label="Panduan kategori penggunaan">
+        @foreach ($guidance as $guidanceItem)
+            <div class="timeoff-regulator__reference-item{{ $isAvailable && $guidanceItem['status'] === $statusClass ? ' timeoff-regulator__reference-item--current timeoff-regulator__reference-item--' . $guidanceItem['status'] : '' }}">
+                <span class="timeoff-regulator__reference-status">
+                    {{ strtoupper($guidanceItem['status']) }}
+                </span>
+                <span class="timeoff-regulator__reference-range">{{ $guidanceItem['range'] }}</span>
+            </div>
+        @endforeach
     </div>
 </article>
