@@ -6,7 +6,26 @@
             'lowMax' => 6,
             'mediumMax' => 12,
             'scaleMax' => 18,
-            'rangeLabel' => 'LOW ≤6 · MEDIUM >6–12 · HIGH >12 hari/tahun',
+            'guidance' => [
+                [
+                    'status' => 'low',
+                    'summary' => 'Penggunaan cuti masih relatif sedikit.',
+                    'range' => '',
+                    'description' => 'Hak cuti yang digunakan masih relatif sedikit.',
+                ],
+                [
+                    'status' => 'medium',
+                    'summary' => 'Penggunaan cuti sudah sesuai rentang acuan.',
+                    'range' => '',
+                    'description' => 'Penggunaan cuti sesuai rentang acuan.',
+                ],
+                [
+                    'status' => 'high',
+                    'summary' => 'Penggunaan cuti cukup banyak pada tahun ini.',
+                    'range' => '',
+                    'description' => 'Perlu memperhatikan ketentuan kuota tambahan atau carry over.',
+                ],
+            ],
         ],
         [
             'key' => 'sakit',
@@ -14,7 +33,26 @@
             'lowMax' => 3,
             'mediumMax' => 6,
             'scaleMax' => 9,
-            'rangeLabel' => 'LOW ≤3 · MEDIUM >3–6 · HIGH >6 hari/tahun',
+            'guidance' => [
+                [
+                    'status' => 'low',
+                    'summary' => 'Apotek tutup soalnya kamu gada obat😎',
+                    'range' => '',
+                    'description' => 'Penggunaan rendah.',
+                ],
+                [
+                    'status' => 'medium',
+                    'summary' => 'Luas samudra kamu sebrangi😮',
+                    'range' => '',
+                    'description' => 'Penggunaan dalam rentang toleransi.',
+                ],
+                [
+                    'status' => 'high',
+                    'summary' => 'Lihatlah luka ini... Lubang di hatiku ini tidak bisa diisi oleh apa pun.',
+                    'range' => '',
+                    'description' => 'Perlu perhatian lebih lanjut.',
+                ],
+            ],
         ],
         [
             'key' => 'unpaid',
@@ -22,7 +60,26 @@
             'lowMax' => 0,
             'mediumMax' => 5,
             'scaleMax' => 10,
-            'rangeLabel' => 'LOW = 0 · MEDIUM >0–5 · HIGH >5 hari/tahun',
+            'guidance' => [
+                [
+                    'status' => 'low',
+                    'summary' => 'Tidak ada cuti tidak berbayar yang digunakan.',
+                    'range' => '',
+                    'description' => 'Tidak menggunakan unpaid leave.',
+                ],
+                [
+                    'status' => 'medium',
+                    'summary' => 'Penggunaan masih dalam batas toleransi.',
+                    'range' => '',
+                    'description' => 'Masih dalam batas toleransi.',
+                ],
+                [
+                    'status' => 'high',
+                    'summary' => 'Penggunaan perlu mendapatkan perhatian lebih lanjut.',
+                    'range' => '',
+                    'description' => 'Perlu perhatian lebih lanjut.',
+                ],
+            ],
         ],
     ];
 

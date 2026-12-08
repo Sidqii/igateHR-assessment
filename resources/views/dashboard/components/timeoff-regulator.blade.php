@@ -7,6 +7,7 @@
     $isAvailable = is_numeric($value) && is_finite((float) $value) && $value >= 0;
     $status = null;
     $statusClass = null;
+    $statusDescription = null;
     $needleX = null;
     $needleY = null;
 
@@ -47,6 +48,13 @@
         } else {
             $status = 'HIGH';
             $statusClass = 'high';
+        }
+
+        foreach ($guidance as $guidanceItem) {
+            if ($guidanceItem['status'] === $statusClass) {
+                $statusDescription = $guidanceItem['summary'];
+                break;
+            }
         }
 
         $needleFraction = min((float) $value / $scaleMax, 1);
@@ -122,6 +130,22 @@
             <p class="timeoff-regulator__status timeoff-regulator__status--invalid">Data belum tersedia</p>
         @endif
 
-        <p class="timeoff-regulator__range">{{ $rangeLabel }}</p>
+        @if ($isAvailable)
+            <p class="timeoff-regulator__description">{{ $statusDescription }}</p>
+        @endif
+
+        <ul class="timeoff-regulator__guidance" aria-label="Panduan kategori penggunaan">
+            @foreach ($guidance as $guidanceItem)
+                <li class="timeoff-regulator__guidance-item{{ $isAvailable && $guidanceItem['status'] === $statusClass ? ' timeoff-regulator__guidance-item--current' : '' }}">
+                    <div class="timeoff-regulator__guidance-heading">
+                        <span class="timeoff-regulator__guidance-status timeoff-regulator__guidance-status--{{ $guidanceItem['status'] }}">
+                            {{ strtoupper($guidanceItem['status']) }}
+                        </span>
+                        <span class="timeoff-regulator__guidance-range">{{ $guidanceItem['range'] }}</span>
+                    </div>
+                    <p class="timeoff-regulator__guidance-description">{{ $guidanceItem['description'] }}</p>
+                </li>
+            @endforeach
+        </ul>
     </div>
 </article>

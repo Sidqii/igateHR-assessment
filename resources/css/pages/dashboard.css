@@ -273,8 +273,8 @@
 
 .timeoff-regulator__details {
     display: grid;
-    justify-items: center;
-    gap: 5px;
+    width: 100%;
+    gap: 8px;
     margin-top: 8px;
 }
 
@@ -302,8 +302,67 @@
     letter-spacing: 0;
 }
 
-.timeoff-regulator__range {
+.timeoff-regulator__description {
     margin: 0;
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.timeoff-regulator__guidance {
+    display: grid;
+    gap: 0;
+    margin: 2px 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: justify;
+}
+
+.timeoff-regulator__guidance-item {
+    padding: 7px 8px;
+    border-top: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+.timeoff-regulator__guidance-item--current {
+    background: var(--surface);
+}
+
+.timeoff-regulator__guidance-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+}
+
+.timeoff-regulator__guidance-status {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .04em;
+}
+
+.timeoff-regulator__guidance-status--low {
+    color: var(--green);
+}
+
+.timeoff-regulator__guidance-status--medium {
+    color: var(--warning);
+}
+
+.timeoff-regulator__guidance-status--high {
+    color: var(--danger);
+}
+
+.timeoff-regulator__guidance-range {
+    color: var(--ink-soft);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.timeoff-regulator__guidance-description {
+    margin: 2px 0 0;
     color: var(--muted);
     font-size: 10px;
     line-height: 1.4;
