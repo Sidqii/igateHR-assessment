@@ -1,53 +1,68 @@
 @php
-    $timeoffValues = [
-        'Cuti' => array_sum($chartTimeoff['cuti'] ?? []),
-        'Sakit' => array_sum($chartTimeoff['sakit'] ?? []),
-        'Unpaid Leave' => array_sum($chartTimeoff['unpaid'] ?? []),
+    $timeoffCategories = [
+        [
+            'key' => 'cuti',
+            'name' => 'Cuti Tahunan',
+            'lowMax' => 6,
+            'mediumMax' => 12,
+            'scaleMax' => 18,
+            'rangeLabel' => 'LOW ≤6 · MEDIUM >6–12 · HIGH >12 hari/tahun',
+        ],
+        [
+            'key' => 'sakit',
+            'name' => 'Sakit',
+            'lowMax' => 3,
+            'mediumMax' => 6,
+            'scaleMax' => 9,
+            'rangeLabel' => 'LOW ≤3 · MEDIUM >3–6 · HIGH >6 hari/tahun',
+        ],
+        [
+            'key' => 'unpaid',
+            'name' => 'Unpaid Leave',
+            'lowMax' => 0,
+            'mediumMax' => 5,
+            'scaleMax' => 10,
+            'rangeLabel' => 'LOW = 0 · MEDIUM >0–5 · HIGH >5 hari/tahun',
+        ],
     ];
-    $timeoffTotal = array_sum($timeoffValues);
-    $timeoffSeries = [];
 
-    foreach ($timeoffValues as $category => $days) {
-        $timeoffSeries[] = ['name' => $category, 'data' => [$days]];
+    $timeoffData = $chartTimeoff ?? null;
+
+    foreach ($timeoffCategories as &$category) {
+        $monthlyValues = is_array($timeoffData) && array_key_exists($category['key'], $timeoffData)
+            ? $timeoffData[$category['key']]
+            : null;
+        $isValid = is_array($monthlyValues) && count($monthlyValues) > 0;
+        $category['isInvalid'] = false;
+
+        if ($isValid) {
+            foreach ($monthlyValues as $monthlyValue) {
+                if (!is_numeric($monthlyValue) || !is_finite((float) $monthlyValue) || $monthlyValue < 0) {
+                    $isValid = false;
+                    $category['isInvalid'] = true;
+                    break;
+                }
+            }
+        }
+
+        if ($isValid) {
+            $category['value'] = array_sum($monthlyValues);
+            $isValid = is_finite((float) $category['value']);
+
+            if (!$isValid) {
+                $category['isInvalid'] = true;
+                $category['value'] = null;
+            }
+        } else {
+            $category['value'] = null;
+        }
     }
+
+    unset($category);
 @endphp
 
-@if ($timeoffTotal > 0)
-    <div class="dashboard-timeoff-layout">
-        @include('component.apex-chart', [
-            'chartId' => 'dashboard-timeoff',
-            'type' => 'donut',
-            'categories' => ['Total'],
-            'series' => $timeoffSeries,
-            'description' => 'Distribusi total hari cuti, sakit, dan unpaid leave yang disetujui',
-        ])
-
-        <aside class="dashboard-timeoff-summary" aria-label="Rincian penggunaan cuti">
-            <h3 class="dashboard-timeoff-summary__heading">Rincian kategori</h3>
-
-            <ul class="dashboard-timeoff-legend">
-                @foreach ($timeoffValues as $category => $days)
-                    <li class="dashboard-timeoff-legend__item">
-                        <span
-                            class="dashboard-timeoff-legend__swatch dashboard-timeoff-legend__swatch--{{ $loop->index }}"
-                            aria-hidden="true"
-                        ></span>
-
-                        <span class="dashboard-timeoff-legend__category">
-                            <span>{{ $category }}</span>
-                            <strong>{{ number_format($days, 2, ',', '.') }} hari</strong>
-                        </span>
-
-                        <span class="dashboard-timeoff-legend__percentage">
-                            {{ number_format(($days / $timeoffTotal) * 100, 1, ',', '.') }}%
-                        </span>
-                    </li>
-                @endforeach
-            </ul>
-        </aside>
-    </div>
-@else
-    <p class="apex-chart-empty dashboard-timeoff-empty">
-        Tidak ada penggunaan cuti, sakit, atau unpaid leave pada periode ini.
-    </p>
-@endif
+<div class="dashboard-regulators" aria-label="Penggunaan leave tahun berjalan">
+    @foreach ($timeoffCategories as $category)
+        @include('dashboard.components.timeoff-regulator', $category)
+    @endforeach
+</div>

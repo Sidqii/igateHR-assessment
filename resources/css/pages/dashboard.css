@@ -170,95 +170,168 @@
     max-width: 100%;
 }
 
-.dashboard-timeoff-layout {
+.dashboard-regulators {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(220px, .75fr);
-    align-items: center;
-    gap: clamp(16px, 3vw, 32px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
 }
 
-.dashboard-timeoff-summary__heading {
-    margin: 0 0 7px;
+.timeoff-regulator {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface-subtle);
+    text-align: center;
+}
+
+.timeoff-regulator__title {
+    margin: 0;
+    color: var(--ink);
+    font: 700 13px/1.35 'Manrope', sans-serif;
+}
+
+.timeoff-regulator__gauge {
+    display: block;
+    width: min(100%, 250px);
+    margin-top: 7px;
+    overflow: visible;
+}
+
+.timeoff-regulator__track,
+.timeoff-regulator__segment {
+    stroke-width: 12;
+    stroke-linecap: butt;
+}
+
+.timeoff-regulator__track {
+    stroke: var(--line-strong);
+}
+
+.timeoff-regulator__segment--low {
+    stroke: var(--green);
+}
+
+.timeoff-regulator__segment--medium {
+    stroke: var(--warning);
+}
+
+.timeoff-regulator__segment--high {
+    stroke: var(--danger);
+}
+
+.timeoff-regulator__needle {
+    stroke: var(--ink);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.timeoff-regulator__pivot {
+    fill: var(--accent-dark);
+    stroke: var(--surface);
+    stroke-width: 2;
+}
+
+.timeoff-regulator__value {
+    fill: var(--ink);
+    font: 800 20px/1 'Manrope', sans-serif;
+    text-anchor: middle;
+}
+
+.timeoff-regulator__unit {
+    fill: var(--muted);
+    font: 600 9px/1 'DM Sans', sans-serif;
+    text-anchor: middle;
+}
+
+.timeoff-regulator__scale {
+    display: grid;
+    width: min(100%, 230px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: -7px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .025em;
+}
+
+.timeoff-regulator__scale-label--low {
+    color: var(--green);
+    text-align: left;
+}
+
+.timeoff-regulator__scale-label--medium {
+    color: var(--warning);
+}
+
+.timeoff-regulator__scale-label--high {
+    color: var(--danger);
+    text-align: right;
+}
+
+.timeoff-regulator__details {
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+    margin-top: 8px;
+}
+
+.timeoff-regulator__status {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .06em;
+}
+
+.timeoff-regulator__status--low {
+    color: var(--green);
+}
+
+.timeoff-regulator__status--medium {
+    color: var(--warning);
+}
+
+.timeoff-regulator__status--high {
+    color: var(--danger);
+}
+
+.timeoff-regulator__status--invalid {
+    color: var(--muted);
+    letter-spacing: 0;
+}
+
+.timeoff-regulator__range {
+    margin: 0;
     color: var(--muted);
     font-size: 10px;
-    font-weight: 600;
-    letter-spacing: .04em;
+    line-height: 1.4;
 }
 
-.dashboard-timeoff-legend {
-    display: grid;
-    gap: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.dashboard-timeoff-legend__item {
-    display: grid;
-    grid-template-columns: 10px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 11px;
-    padding: 13px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.dashboard-timeoff-legend__item:last-child {
-    border-bottom: 0;
-}
-
-.dashboard-timeoff-legend__swatch {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-}
-
-.dashboard-timeoff-legend__swatch--0 {
-    background: var(--chart-primary);
-}
-
-.dashboard-timeoff-legend__swatch--1 {
-    background: var(--green);
-}
-
-.dashboard-timeoff-legend__swatch--2 {
-    background: var(--warning);
-}
-
-.dashboard-timeoff-legend__category {
-    display: grid;
-    gap: 3px;
-    color: var(--ink-soft);
-    font-size: 11px;
-}
-
-.dashboard-timeoff-legend__category strong {
-    color: var(--ink);
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.dashboard-timeoff-legend__percentage {
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 600;
-}
-
-.dashboard-timeoff-empty {
-    min-height: 220px;
-}
-
-@media (max-width: 640px) {
-    .dashboard-timeoff-layout {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 8px;
+@media (max-width: 900px) {
+    .dashboard-regulators {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .dashboard-timeoff-layout .apex-chart {
+    .timeoff-regulator:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
         width: min(100%, 360px);
         justify-self: center;
     }
+}
 
-    .dashboard-timeoff-summary {
-        padding-inline: 8px;
+@media (max-width: 640px) {
+    .dashboard-regulators {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .timeoff-regulator:last-child:nth-child(odd) {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .timeoff-regulator {
+        padding-inline: 18px;
     }
 }

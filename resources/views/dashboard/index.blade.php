@@ -105,7 +105,7 @@
             <div class="panel-header">
                 <div>
                     <h2>Performa aktivitas</h2>
-                    <p>Riwayat cuti, sakit, dan unpaid leave</p>
+                    <p>Penggunaan cuti, sakit, dan unpaid leave tahun berjalan</p>
                 </div>
             </div>
 
