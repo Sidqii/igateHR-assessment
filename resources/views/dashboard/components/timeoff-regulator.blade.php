@@ -60,6 +60,63 @@
     $zeroPoint = $pointAt(0, $radius);
     $dialSurfacePath = $arcPath(0, 1, $dialRadius)
         . sprintf(' L %.2f %.2f Z', $centerX, $centerY);
+    $yellowStart = $lowEnd > 0 ? $lowEnd : $mediumEnd;
+    $highRange = 1 - $mediumEnd;
+    $gradientStops = [
+        ['position' => 0, 'color' => [22, 163, 106]],
+        ['position' => $yellowStart * 0.45, 'color' => [54, 184, 117]],
+        ['position' => $yellowStart * 0.82, 'color' => [165, 201, 75]],
+        ['position' => $yellowStart, 'color' => [232, 196, 64]],
+        ['position' => $mediumEnd, 'color' => [232, 196, 64]],
+        ['position' => $mediumEnd + ($highRange * 0.36), 'color' => [242, 154, 50]],
+        ['position' => $mediumEnd + ($highRange * 0.72), 'color' => [230, 91, 67]],
+        ['position' => 1, 'color' => [217, 54, 54]],
+    ];
+    $colorAt = function ($fraction) use ($gradientStops) {
+        $fraction = min(max($fraction, 0), 1);
+
+        for ($index = 0; $index < count($gradientStops) - 1; $index++) {
+            $start = $gradientStops[$index];
+            $end = $gradientStops[$index + 1];
+
+            if ($fraction <= $end['position']) {
+                $range = $end['position'] - $start['position'];
+                $progress = $range > 0
+                    ? ($fraction - $start['position']) / $range
+                    : 1;
+                $channels = [];
+
+                for ($channel = 0; $channel < 3; $channel++) {
+                    $channels[] = (int) round(
+                        $start['color'][$channel]
+                        + (($end['color'][$channel] - $start['color'][$channel]) * $progress)
+                    );
+                }
+
+                return sprintf('#%02X%02X%02X', $channels[0], $channels[1], $channels[2]);
+            }
+        }
+
+        $lastStop = end($gradientStops);
+
+        return sprintf(
+            '#%02X%02X%02X',
+            $lastStop['color'][0],
+            $lastStop['color'][1],
+            $lastStop['color'][2]
+        );
+    };
+    $gradientStepCount = 110;
+    $gradientPositions = [];
+
+    for ($step = 0; $step <= $gradientStepCount; $step++) {
+        $gradientPositions[] = $step / $gradientStepCount;
+    }
+
+    $gradientPositions[] = $lowEnd;
+    $gradientPositions[] = $mediumEnd;
+    sort($gradientPositions, SORT_NUMERIC);
+    $gradientPositions = array_values(array_unique($gradientPositions, SORT_NUMERIC));
 
     if ($isAvailable) {
         if ($value <= $lowMax) {
@@ -103,18 +160,6 @@
                     <stop offset="0%" stop-color="var(--surface)" />
                     <stop offset="100%" stop-color="var(--surface-muted)" />
                 </radialGradient>
-                <linearGradient id="{{ $gradientPrefix }}-low" x1="0%" y1="100%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="var(--gauge-low-start)" />
-                    <stop offset="100%" stop-color="var(--gauge-low-end)" />
-                </linearGradient>
-                <linearGradient id="{{ $gradientPrefix }}-medium" x1="0%" y1="100%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="var(--gauge-medium-start)" />
-                    <stop offset="100%" stop-color="var(--gauge-medium-end)" />
-                </linearGradient>
-                <linearGradient id="{{ $gradientPrefix }}-high" x1="0%" y1="100%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="var(--gauge-high-start)" />
-                    <stop offset="100%" stop-color="var(--gauge-high-end)" />
-                </linearGradient>
                 <linearGradient id="{{ $gradientPrefix }}-needle" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stop-color="var(--ink-soft)" />
                     <stop offset="48%" stop-color="var(--surface)" />
@@ -142,26 +187,19 @@
                 class="timeoff-regulator__track"
                 fill="none"
             />
-            @if ($lowMax > 0)
-            <path
-                d="{{ $arcPath(0, $lowEnd, $radius) }}"
-                class="timeoff-regulator__segment"
-                stroke="url(#{{ $gradientPrefix }}-low)"
-                fill="none"
-            />
-            @endif
-            <path
-                d="{{ $arcPath($lowEnd, $mediumEnd, $radius) }}"
-                class="timeoff-regulator__segment"
-                stroke="url(#{{ $gradientPrefix }}-medium)"
-                fill="none"
-            />
-            <path
-                d="{{ $arcPath($mediumEnd, 1, $radius) }}"
-                class="timeoff-regulator__segment"
-                stroke="url(#{{ $gradientPrefix }}-high)"
-                fill="none"
-            />
+            {{-- Discrete SVG arc slices keep the color gradient aligned to dial progress and exact thresholds. --}}
+            @foreach (array_slice($gradientPositions, 0, -1) as $segmentIndex => $segmentStart)
+                @php
+                    $segmentEnd = $gradientPositions[$segmentIndex + 1];
+                    $segmentMiddle = ($segmentStart + $segmentEnd) / 2;
+                @endphp
+                <path
+                    d="{{ $arcPath($segmentStart, $segmentEnd, $radius) }}"
+                    class="timeoff-regulator__segment"
+                    stroke="{{ $colorAt($segmentMiddle) }}"
+                    fill="none"
+                />
+            @endforeach
             @if ($lowMax === 0)
                 <circle
                     cx="{{ number_format($zeroPoint[0], 2, '.', '') }}"

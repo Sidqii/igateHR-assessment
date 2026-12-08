@@ -177,14 +177,8 @@
 }
 
 .timeoff-regulator {
-    --gauge-low-start: #047857;
-    --gauge-low-end: #059669;
-    --gauge-medium-start: #059669;
-    --gauge-medium-end: #10b981;
-    --gauge-high-start: #10b981;
-    --gauge-high-end: #34d399;
-    --gauge-accent: #059669;
-    --gauge-glow: rgba(16, 185, 129, .18);
+    --gauge-accent: #16A36A;
+    --gauge-glow: rgba(22, 163, 106, .14);
     display: flex;
     min-width: 0;
     flex-direction: column;
@@ -196,93 +190,15 @@
     text-align: center;
 }
 
-.timeoff-regulator--sakit {
-    --gauge-low-start: #1d4ed8;
-    --gauge-low-end: #2563eb;
-    --gauge-medium-start: #2563eb;
-    --gauge-medium-end: #3b82f6;
-    --gauge-high-start: #3b82f6;
-    --gauge-high-end: #06b6d4;
-    --gauge-accent: #2563eb;
-    --gauge-glow: rgba(37, 99, 235, .2);
-}
-
-.timeoff-regulator--unpaid {
-    --gauge-low-start: #b45309;
-    --gauge-low-end: #c2410c;
-    --gauge-medium-start: #c2410c;
-    --gauge-medium-end: #ea580c;
-    --gauge-high-start: #ea580c;
-    --gauge-high-end: #f59e0b;
-    --gauge-accent: #c2410c;
-    --gauge-glow: rgba(234, 88, 12, .2);
-}
-
-:root[data-theme="dark"] .timeoff-regulator--cuti {
-    --gauge-low-start: #047857;
-    --gauge-low-end: #059669;
-    --gauge-medium-start: #059669;
-    --gauge-medium-end: #10b981;
-    --gauge-high-start: #10b981;
-    --gauge-high-end: #34d399;
-    --gauge-accent: #34d399;
-    --gauge-glow: rgba(52, 211, 153, .24);
-}
-
-:root[data-theme="dark"] .timeoff-regulator--sakit {
-    --gauge-low-start: #1d4ed8;
-    --gauge-low-end: #2563eb;
-    --gauge-medium-start: #2563eb;
-    --gauge-medium-end: #3b82f6;
-    --gauge-high-start: #3b82f6;
-    --gauge-high-end: #22d3ee;
-    --gauge-accent: #60a5fa;
-    --gauge-glow: rgba(34, 211, 238, .24);
-}
-
-:root[data-theme="dark"] .timeoff-regulator--unpaid {
-    --gauge-low-start: #b45309;
-    --gauge-low-end: #d97706;
-    --gauge-medium-start: #d97706;
-    --gauge-medium-end: #f59e0b;
-    --gauge-high-start: #f59e0b;
-    --gauge-high-end: #fb923c;
-    --gauge-accent: #fbbf24;
-    --gauge-glow: rgba(251, 191, 36, .22);
+:root[data-theme="dark"] .timeoff-regulator {
+    --gauge-accent: #36B875;
+    --gauge-glow: rgba(54, 184, 117, .2);
 }
 
 @media (prefers-color-scheme: dark) {
-    :root[data-theme="system"] .timeoff-regulator--cuti {
-        --gauge-low-start: #047857;
-        --gauge-low-end: #059669;
-        --gauge-medium-start: #059669;
-        --gauge-medium-end: #10b981;
-        --gauge-high-start: #10b981;
-        --gauge-high-end: #34d399;
-        --gauge-accent: #34d399;
-        --gauge-glow: rgba(52, 211, 153, .24);
-    }
-
-    :root[data-theme="system"] .timeoff-regulator--sakit {
-        --gauge-low-start: #1d4ed8;
-        --gauge-low-end: #2563eb;
-        --gauge-medium-start: #2563eb;
-        --gauge-medium-end: #3b82f6;
-        --gauge-high-start: #3b82f6;
-        --gauge-high-end: #22d3ee;
-        --gauge-accent: #60a5fa;
-        --gauge-glow: rgba(34, 211, 238, .24);
-    }
-
-    :root[data-theme="system"] .timeoff-regulator--unpaid {
-        --gauge-low-start: #b45309;
-        --gauge-low-end: #d97706;
-        --gauge-medium-start: #d97706;
-        --gauge-medium-end: #f59e0b;
-        --gauge-high-start: #f59e0b;
-        --gauge-high-end: #fb923c;
-        --gauge-accent: #fbbf24;
-        --gauge-glow: rgba(251, 191, 36, .22);
+    :root[data-theme="system"] .timeoff-regulator {
+        --gauge-accent: #36B875;
+        --gauge-glow: rgba(54, 184, 117, .2);
     }
 }
 
@@ -346,8 +262,17 @@
 
 .timeoff-regulator__segment {
     stroke-width: 13;
-    stroke-linecap: round;
-    filter: drop-shadow(0 1px 3px var(--gauge-glow));
+    stroke-linecap: butt;
+}
+
+:root[data-theme="dark"] .timeoff-regulator__segment {
+    filter: brightness(1.1) saturate(1.08);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-theme="system"] .timeoff-regulator__segment {
+        filter: brightness(1.1) saturate(1.08);
+    }
 }
 
 .timeoff-regulator__zero-marker {
