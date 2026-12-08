@@ -308,6 +308,11 @@
     .staff-information-card__item:nth-child(n + 3) {
         border-top: 1px solid var(--border-color);
     }
+
+    .staff-information-card__item:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        border-left: 0;
+    }
 }
 
 @media (max-width: 420px) {
@@ -317,7 +322,9 @@
     }
 
     .staff-information-card__item,
-    .staff-information-card__item:nth-child(even) {
+    .staff-information-card__item:nth-child(even), 
+    .staff-information-card__item:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
         padding: 14px 18px;
         border-left: 0;
     }
