@@ -119,7 +119,9 @@
     $gradientPositions = array_values(array_unique($gradientPositions, SORT_NUMERIC));
 
     if ($isAvailable) {
-        if ($value <= $lowMax) {
+        $isLow = ($lowInclusive ?? true) ? $value <= $lowMax : $value < $lowMax;
+
+        if ($isLow) {
             $status = 'LOW';
             $statusClass = 'low';
         } elseif ($value <= $mediumMax) {

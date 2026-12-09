@@ -33,21 +33,22 @@
             'key' => 'sakit',
             'name' => 'Sakit',
             'lowMax' => 3,
+            'lowInclusive' => false,
             'mediumMax' => 6,
-            'scaleMax' => 12,
-            'majorTickInterval' => 2,
+            'scaleMax' => 6,
+            'majorTickInterval' => 1,
             'minorTickInterval' => 1,
             'guidance' => [
                 [
                     'status' => 'low',
                     'summary' => 'Apotek tutup soalnya kamu gada obat😎',
-                    'range' => '0 sampai 3 hari',
+                    'range' => '0 sampai sebelum 3 hari',
                     'description' => 'Penggunaan rendah.',
                 ],
                 [
                     'status' => 'medium',
                     'summary' => 'Luas samudra kamu sebrangi😮',
-                    'range' => 'Lebih dari 3 sampai 6 hari',
+                    'range' => '3 sampai 6 hari',
                     'description' => 'Penggunaan dalam rentang toleransi.',
                 ],
                 [
@@ -62,9 +63,9 @@
             'key' => 'unpaid',
             'name' => 'Unpaid Leave',
             'lowMax' => 0,
-            'mediumMax' => 5,
-            'scaleMax' => 12,
-            'majorTickInterval' => 2,
+            'mediumMax' => 2,
+            'scaleMax' => 5,
+            'majorTickInterval' => 1,
             'minorTickInterval' => 1,
             'guidance' => [
                 [
