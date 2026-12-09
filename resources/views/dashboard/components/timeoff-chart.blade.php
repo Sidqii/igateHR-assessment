@@ -1,35 +1,6 @@
 @php
     $timeoffCategories = [
         [
-            'key' => 'cuti',
-            'name' => 'Cuti Tahunan',
-            'lowMax' => 6,
-            'mediumMax' => 12,
-            'scaleMax' => 24,
-            'majorTickInterval' => 4,
-            'minorTickInterval' => 1,
-            'guidance' => [
-                [
-                    'status' => 'low',
-                    'summary' => 'Penggunaan cuti masih relatif sedikit.',
-                    'range' => '0 sampai 6 hari',
-                    'description' => 'Jatah cutimu masih banyak, nih! Yuk, sesekali jadwalkan waktu istirahat biar energi tetap fresh dan nggak gampang burnout.',
-                ],
-                [
-                    'status' => 'medium',
-                    'summary' => 'Penggunaan cuti sudah sesuai rentang acuan.',
-                    'range' => '7 sampai 12 hari',
-                    'description' => 'Mantap, penggunaan cutimu sudah seimbang dan terencana! Sisa kuota tahun ini bisa tetap kamu atur sesuai jadwal kerja.',
-                ],
-                [
-                    'status' => 'high',
-                    'summary' => 'Penggunaan cuti cukup banyak pada tahun ini.',
-                    'range' => 'Lebih dari 12 hari',
-                    'description' => 'Kamu sudah memanfaatkan tambahan cuti (carry over/masa kerja) dengan optimal! Tetap pastikan koordinasi dan handover tugas berjalan lancar sebelum cuti, ya.',
-                ],
-            ],
-        ],
-        [
             'key' => 'sakit',
             'name' => 'Sakit',
             'lowMax' => 3,
@@ -56,6 +27,35 @@
                     'summary' => 'Lihatlah luka ini... Lubang di hatiku ini tidak bisa diisi oleh apa pun.',
                     'range' => 'Lebih dari 6 hari',
                     'description' => 'Izin sakitmu sudah lewat batas wajar (3%). Tim HR atau Atasan mungkin akan mengajak ngobrol soal kondisi kesehatan dan beban kerjamu.',
+                ],
+            ],
+        ],
+        [
+            'key' => 'cuti',
+            'name' => 'Cuti Tahunan',
+            'lowMax' => 6,
+            'mediumMax' => 12,
+            'scaleMax' => 24,
+            'majorTickInterval' => 4,
+            'minorTickInterval' => 1,
+            'guidance' => [
+                [
+                    'status' => 'low',
+                    'summary' => 'Penggunaan cuti masih relatif sedikit.',
+                    'range' => '0 sampai 6 hari',
+                    'description' => 'Jatah cutimu masih banyak, nih! Yuk, sesekali jadwalkan waktu istirahat biar energi tetap fresh dan nggak gampang burnout.',
+                ],
+                [
+                    'status' => 'medium',
+                    'summary' => 'Penggunaan cuti sudah sesuai rentang acuan.',
+                    'range' => '7 sampai 12 hari',
+                    'description' => 'Mantap, penggunaan cutimu sudah seimbang dan terencana! Sisa kuota tahun ini bisa tetap kamu atur sesuai jadwal kerja.',
+                ],
+                [
+                    'status' => 'high',
+                    'summary' => 'Penggunaan cuti cukup banyak pada tahun ini.',
+                    'range' => 'Lebih dari 12 hari',
+                    'description' => 'Kamu sudah memanfaatkan tambahan cuti (carry over/masa kerja) dengan optimal! Tetap pastikan koordinasi dan handover tugas berjalan lancar sebelum cuti, ya.',
                 ],
             ],
         ],

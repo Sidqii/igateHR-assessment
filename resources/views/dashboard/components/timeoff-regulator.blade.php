@@ -147,7 +147,6 @@
 <article class="timeoff-regulator timeoff-regulator--{{ $key }}">
     <header class="timeoff-regulator__header">
         <h3 class="timeoff-regulator__title">{{ $name }}</h3>
-        <span class="timeoff-regulator__scale">Skala 0–{{ $formatDays($scaleMax) }} hari</span>
     </header>
 
     <div class="timeoff-regulator__dial">
