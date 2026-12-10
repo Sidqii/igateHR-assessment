@@ -247,21 +247,21 @@
 
 .timeoff-regulator__bezel {
     stroke: var(--line-strong);
-    stroke-width: 29;
+    stroke-width: 36;
 }
 
 .timeoff-regulator__track-shadow {
     stroke: var(--surface);
-    stroke-width: 24;
+    stroke-width: 31;
 }
 
 .timeoff-regulator__track {
     stroke: var(--surface-muted);
-    stroke-width: 18;
+    stroke-width: 25;
 }
 
 .timeoff-regulator__segment {
-    stroke-width: 13;
+    stroke-width: 23;
     stroke-linecap: butt;
 }
 

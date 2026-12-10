@@ -32,13 +32,13 @@
                 >
             </a>
 
-            <div class="auth-story-copy">
+            {{-- <div class="auth-story-copy">
                 <p class="eyebrow">Danpac · People operations</p>
 
                 <h1>Kerja tim yang baik dimulai dari informasi yang jelas.</h1>
 
                 <p>I-GATE HR menyatukan informasi kehadiran dan operasional karyawan dalam satu ruang kerja.</p>
-            </div>
+            </div> --}}
 
             <div class="auth-story-foot">Internal workforce platform · {{ date('Y') }}</div>
         </section>

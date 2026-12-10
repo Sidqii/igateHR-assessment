@@ -14,10 +14,15 @@
     overflow: hidden;
     padding: clamp(28px, 5vw, 72px);
     color: var(--sidebar-text);
-    background: var(--sidebar-background);
+
+    background-color: var(--sidebar-background);
+    background-image: url('/public/img/card-bg/close-to-you.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% auto;
 }
 
-.auth-story::before {
+/* .auth-story::before {
     position: absolute;
     right: -110px;
     bottom: -160px;
@@ -27,21 +32,21 @@
     border-radius: 50%;
     box-shadow: 0 0 0 30px var(--decoration-shadow-outer), 0 0 0 75px var(--decoration-shadow-inner), 0 0 0 125px var(--decoration-shadow-inner);
     content: '';
-}
+} */
 
-.auth-story>* {
+/* .auth-story>* {
     position: relative;
     z-index: 1;
-}
+} */
 
 .auth-story .brand-logo {
     width: 174px;
 }
 
-.auth-story-copy {
+/* .auth-story-copy {
     max-width: 620px;
     padding: 55px 0;
-}
+} */
 
 .auth-story-copy .eyebrow {
     color: var(--signal);
