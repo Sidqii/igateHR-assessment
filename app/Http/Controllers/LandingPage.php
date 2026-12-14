@@ -38,7 +38,7 @@ class LandingPage extends Controller
             'employment_duration' => str_replace(
                 ['Year', 'Month'],
                 ['Tahun', 'Bulan'],
-                preg_replace('/\s*\d+\s*Day/', '', $employee?->employment_length_of_service ?? '-') 
+                preg_replace('/\s*\d+\s*Day/', '', $employee?->employment_length_of_service ?? '-')
             ),
 
             // job information
@@ -74,120 +74,117 @@ class LandingPage extends Controller
     public function quotes()
     {
         return [
-            // Konsistensi dan produktivitas
-            'Konsistensi hari ini adalah hasil yang lebih baik esok.',
-            'Langkah kecil yang dilakukan setiap hari membawa perubahan besar.',
-            'Hasil terbaik lahir dari usaha yang dilakukan dengan konsisten.',
-            'Tidak harus sempurna, yang penting terus berkembang.',
-            'Produktivitas bukan tentang seberapa sibuk, tetapi seberapa berarti.',
-            'Setiap hari adalah kesempatan untuk menjadi lebih baik.',
-            'Kemajuan dimulai ketika kita memilih untuk terus bergerak.',
-            'Disiplin adalah jembatan antara tujuan dan pencapaian.',
-            'Waktu yang digunakan dengan baik akan menghasilkan sesuatu yang berarti.',
-            'Kerja yang terarah membawa hasil yang lebih bermakna.',
+            // Marcus Aurelius
+            [
+                'quote' => 'Jiwa manusia akan mengambil warna dari pikiran-pikirannya.',
+                'author' => 'Marcus Aurelius',
+                'source' => 'Meditations, V.16',
+            ],
 
-            // Semangat dan motivasi
-            'Awali hari dengan tujuan, akhiri dengan pencapaian.',
-            'Kesempatan baru selalu hadir bersama hari yang baru.',
-            'Berikan yang terbaik dari apa yang bisa dilakukan hari ini.',
-            'Semangat yang baik membuat pekerjaan terasa lebih ringan.',
-            'Jangan menunggu kesempatan, persiapkan diri untuk menyambutnya.',
-            'Setiap tantangan membawa ruang untuk bertumbuh.',
-            'Keberhasilan dimulai dari keberanian untuk mencoba.',
-            'Terus melangkah, bahkan ketika kemajuan terasa kecil.',
-            'Hari yang produktif dimulai dari niat yang positif.',
-            'Percayalah, setiap usaha memiliki nilai.',
+            // Socrates
+            [
+                'quote' => 'Hidup yang tidak pernah direnungkan, tidak layak dijalani.',
+                'author' => 'Socrates',
+                'source' => 'Plato, Apology, 38a',
+            ],
 
-            // Kerja sama dan kolaborasi
-            'Tim yang kuat dibangun dari kepercayaan dan kepedulian.',
-            'Pencapaian besar selalu memiliki cerita tentang kerja sama.',
-            'Bersama, kita dapat menyelesaikan lebih banyak hal.',
-            'Kolaborasi yang baik dimulai dari kemauan untuk saling memahami.',
-            'Keberhasilan tim adalah hasil dari kontribusi setiap individu.',
-            'Saling mendukung membuat perjalanan terasa lebih mudah.',
-            'Perbedaan menjadi kekuatan ketika disatukan dengan tujuan.',
-            'Komunikasi yang baik menciptakan kerja sama yang lebih kuat.',
-            'Tim hebat tumbuh dari individu yang saling menghargai.',
-            'Keberhasilan bersama dimulai dari kontribusi masing-masing.',
+            // Friedrich Nietzsche
+            [
+                'quote' => 'Barang siapa memiliki alasan untuk hidup, dapat menghadapi hampir segala keadaan.',
+                'author' => 'Friedrich Nietzsche',
+                'source' => 'Twilight of the Idols',
+            ],
 
-            // Pengembangan diri
-            'Belajar adalah investasi yang selalu memberikan nilai.',
-            'Setiap pengalaman membawa pelajaran yang berharga.',
-            'Jangan berhenti belajar hanya karena sudah merasa mampu.',
-            'Pertumbuhan dimulai ketika kita berani keluar dari kebiasaan.',
-            'Kemampuan berkembang melalui latihan dan kemauan.',
-            'Kesalahan bukan akhir, melainkan kesempatan untuk memahami.',
-            'Teruslah belajar, karena selalu ada ruang untuk berkembang.',
-            'Pribadi yang hebat tidak berhenti memperbaiki diri.',
-            'Setiap tantangan dapat menjadi kesempatan untuk belajar.',
-            'Kemampuan terbaik lahir dari proses yang terus dijalani.',
+            // Obito Uchiha
+            [
+                'quote' => 'Lihatlah luka ini... Lubang di hatiku ini tidak bisa diisi oleh apa pun.',
+                'author' => 'Obito Uchiha',
+                'source' => 'Naruto Shippuden — Episode 371: Hole',
+            ],
 
-            // Profesionalisme dan tanggung jawab
-            'Tanggung jawab adalah bentuk nyata dari profesionalisme.',
-            'Integritas terlihat dari hal kecil yang dilakukan dengan benar.',
-            'Kepercayaan dibangun melalui tindakan, bukan sekadar kata.',
-            'Lakukan pekerjaan dengan sepenuh hati dan penuh tanggung jawab.',
-            'Profesionalisme dimulai dari menghargai setiap proses.',
-            'Komitmen yang kuat tercermin dalam setiap tindakan.',
-            'Kualitas pekerjaan mencerminkan kepedulian terhadap hasil.',
-            'Ketelitian hari ini mencegah kesalahan di kemudian hari.',
-            'Kejujuran adalah fondasi dari kepercayaan.',
-            'Pekerjaan yang baik dimulai dari sikap yang bertanggung jawab.',
+            // Seneca
+            [
+                'quote' => 'Kita lebih sering menderita dalam imajinasi daripada kenyataan.',
+                'author' => 'Seneca',
+                'source' => 'Letters to Lucilius, Letter 13',
+            ],
 
-            // Kepemimpinan dan inisiatif
-            'Pemimpin yang baik memberi ruang bagi orang lain untuk berkembang.',
-            'Inisiatif kecil dapat membawa perubahan yang besar.',
-            'Kepemimpinan dimulai dari kemampuan memimpin diri sendiri.',
-            'Dengarkan dengan baik sebelum mengambil keputusan.',
-            'Inspirasi terbaik datang dari tindakan nyata.',
-            'Pemimpin hebat membantu tim menemukan potensi terbaiknya.',
-            'Keputusan yang baik lahir dari pemahaman yang matang.',
-            'Jadilah bagian dari solusi, bukan sekadar pengamat masalah.',
-            'Keberanian mengambil inisiatif membuka peluang baru.',
-            'Mendukung pertumbuhan orang lain adalah bentuk kepemimpinan.',
+            // Lao Tzu
+            [
+                'quote' => 'Perjalanan seribu mil dimulai dari satu langkah.',
+                'author' => 'Lao Tzu',
+                'source' => 'Tao Te Ching, Chapter 64',
+            ],
 
-            // Keseimbangan dan kesejahteraan
-            'Kinerja yang baik tumbuh dari lingkungan kerja yang sehat.',
-            'Istirahat yang cukup adalah bagian dari produktivitas.',
-            'Keseimbangan membantu kita memberikan yang terbaik.',
-            'Hargai proses, termasuk waktu untuk memulihkan energi.',
-            'Lingkungan positif mendorong setiap orang berkembang.',
-            'Kesejahteraan individu adalah bagian dari keberhasilan bersama.',
-            'Bekerja dengan baik juga berarti menjaga diri dengan baik.',
-            'Pikiran yang jernih membantu menghasilkan keputusan terbaik.',
-            'Ruang kerja yang saling menghargai menciptakan energi positif.',
-            'Kesuksesan bukan hanya tentang hasil, tetapi juga perjalanan.',
+            // Confucius
+            [
+                'quote' => 'Tidak masalah seberapa lambat kamu berjalan, selama kamu tidak berhenti.',
+                'author' => 'Confucius',
+                'source' => 'Attributed to Confucius',
+            ],
 
-            // Adaptasi dan inovasi
-            'Perubahan membuka jalan menuju kemungkinan yang baru.',
-            'Terbuka terhadap ide baru adalah awal dari inovasi.',
-            'Beradaptasi berarti siap menghadapi masa depan.',
-            'Cara baru dapat membawa hasil yang lebih baik.',
-            'Jangan takut berubah ketika perubahan membawa kebaikan.',
-            'Inovasi dimulai dari keberanian mempertanyakan kebiasaan.',
-            'Setiap masalah menyimpan peluang untuk menemukan solusi.',
-            'Teruslah mencari cara untuk membuat pekerjaan lebih baik.',
-            'Kemajuan membutuhkan pikiran terbuka dan tindakan nyata.',
-            'Perubahan yang baik dimulai dari kemauan untuk mencoba.',
+            // Fyodor Dostoevsky
+            [
+                'quote' => 'Di atas segalanya, jangan pernah berbohong kepada diri sendiri.',
+                'author' => 'Fyodor Dostoevsky',
+                'source' => 'The Brothers Karamazov',
+            ],
 
-            // Apresiasi dan pencapaian
-            'Setiap kontribusi memiliki arti bagi keberhasilan bersama.',
-            'Apresiasi sederhana dapat memberikan semangat yang besar.',
-            'Rayakan kemajuan, sekecil apa pun pencapaiannya.',
-            'Hasil yang baik layak dihargai, begitu pula prosesnya.',
-            'Setiap individu memiliki peran dalam perjalanan organisasi.',
-            'Pencapaian hari ini adalah bekal untuk langkah berikutnya.',
-            'Hargai usaha, dukung pertumbuhan, dan rayakan keberhasilan.',
-            'Kesuksesan bersama dimulai dari menghargai setiap kontribusi.',
-            'Perjalanan hebat tersusun dari banyak pencapaian kecil.',
-            'Terima kasih atas setiap usaha yang membuat kita berkembang.',
+            // Albert Camus
+            [
+                'quote' => 'Di tengah musim dingin, aku menemukan bahwa ada musim panas yang tak terkalahkan di dalam diriku.',
+                'author' => 'Albert Camus',
+                'source' => 'Return to Tipasa',
+            ],
 
-            // Penutup dan inspirasi
-            'Masa depan yang baik dibangun dari tindakan hari ini.',
-            'Bekerja dengan tujuan membuat setiap langkah lebih berarti.',
-            'Jadilah alasan mengapa lingkungan kerja menjadi lebih baik.',
-            'Kualitas dimulai dari kepedulian terhadap hal sederhana.',
-            'Setiap hari membawa kesempatan untuk menciptakan dampak positif.',
+            // Rumi
+            [
+                'quote' => 'Luka adalah tempat cahaya memasuki dirimu.',
+                'author' => 'Jalaluddin Rumi',
+                'source' => 'Attributed to Rumi',
+            ],
+
+            // Oscar Wilde
+            [
+                'quote' => 'Menjadi diri sendiri; semua orang lainnya sudah memiliki perannya masing-masing.',
+                'author' => 'Oscar Wilde',
+                'source' => 'Attributed to Oscar Wilde',
+            ],
+
+            // Viktor E. Frankl
+            [
+                'quote' => 'Ketika kita tidak lagi mampu mengubah keadaan, kita ditantang untuk mengubah diri sendiri.',
+                'author' => 'Viktor E. Frankl',
+                'source' => 'Man’s Search for Meaning',
+            ],
+
+            // J.R.R. Tolkien
+            [
+                'quote' => 'Bahkan orang terkecil pun dapat mengubah arah masa depan.',
+                'author' => 'J.R.R. Tolkien',
+                'source' => 'The Lord of the Rings',
+            ],
+
+            // Pain (Nagato)
+            [
+                'quote' => 'Mereka yang tidak memahami penderitaan, tidak akan pernah memahami kedamaian sejati.',
+                'author' => 'Nagato',
+                'source' => 'Naruto Shippuden',
+            ],
+
+            // Wahyu
+            [
+                'quote' => 'Apa yang sudah tertakar, tidak tertukar.',
+                'author' => 'Wahyu',
+                'source' => 'Danpac HO',
+            ],
+
+            // Wahyu
+            [
+                'quote' => 'Gitar ku petik, bass ku betot. Hai nona manis...',
+                'author' => 'Wahyu',
+                'source' => 'Danpac HO',
+            ],
         ];
     }
 }

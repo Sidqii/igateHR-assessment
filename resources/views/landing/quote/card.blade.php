@@ -2,8 +2,12 @@
     <div class="quote-card__content">
         <span class="quote-card__mark" aria-hidden="true">“</span>
 
-        <blockquote class="quote-card__text">{{ $quote }}</blockquote>
+        <blockquote class="quote-card__text">{{ $quote['quote'] ?? 'Belum ada judul' }}</blockquote>
 
-        <span class="quote-card__rule" aria-hidden="true"></span>
+        <div class="quote-card__author">
+            <span class="quote-card__rule" aria-hidden="true"></span>
+
+            <p>{{ $quote['author'] ?? '' }}</p>
+        </div>
     </div>
 </section>

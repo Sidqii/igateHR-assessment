@@ -616,12 +616,24 @@
 }
 
 .quote-card__rule {
-    display: block;
+    flex: 0 0 42px;
     width: 42px;
-    height: 3px;
-    margin-top: 21px;
+    height: 2px;
+    margin-top: 0;
     border-radius: 2px;
     background: var(--sidebar-text);
+}
+
+.quote-card__author {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.quote-card__author p {
+    margin: 0;
+    color: var(--sidebar-text);
+    font: 600 13px/1.5 'Manrope', sans-serif;
 }
 
 @media (max-width: 900px) {
