@@ -167,7 +167,7 @@ class LandingPage extends Controller
 
             // Pain (Nagato)
             [
-                'quote' => 'Mereka yang tidak memahami penderitaan, tidak akan pernah memahami kedamaian sejati.',
+                'quote' => 'Rasakanlah rasa sakit. Orang yang tidak mengenal rasa sakit tidak akan memahami kedamaian sejati. Shinra Tensei',
                 'author' => 'Nagato',
                 'source' => 'Naruto Shippuden',
             ],
@@ -181,7 +181,7 @@ class LandingPage extends Controller
 
             // Wahyu
             [
-                'quote' => 'Gitar ku petik, bass ku betot. Hai nona manis...',
+                'quote' => 'Gitar ku petik, bass ku betot. Hai nona cantik, i’m not a robot.',
                 'author' => 'Wahyu',
                 'source' => 'Danpac HO',
             ],
