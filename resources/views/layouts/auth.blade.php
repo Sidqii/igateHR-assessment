@@ -26,8 +26,8 @@
                 <img
                     src="{{ asset('img/danpac-logo-blue.png') }}"
                     data-theme-logo
-                    data-logo-light="{{ asset('img/danpac-logo-blue.png') }}"
-                    data-logo-dark="{{ asset('img/danpac-logo-light.png') }}"
+                    data-logo-light="{{ asset('img/RGB Danpac Logo 3D Positive.svg') }}"
+                    data-logo-dark="{{ asset('img/RGB Danpac Logo 3D Negative.svg') }}"
                     alt="Danpac Pharma"
                 >
             </a>

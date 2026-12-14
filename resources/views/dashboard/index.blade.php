@@ -21,7 +21,7 @@
 
     <section class="metric-ribbon" aria-label="Ringkasan kehadiran">
         <div class="metric metric--accent">
-            <span class="metric-label">Produktivitas</span>
+            <span class="metric-label">Produktivitas hari kerja</span>
 
             <strong class="metric-value">{{ $persenKehadiran }}%</strong>
 
@@ -45,11 +45,11 @@
         </div>
 
         <div class="metric metric--warning">
-            <span class="metric-label">Keterlambatan</span>
+            <span class="metric-label">Tidak hadir</span>
 
-            <strong class="metric-value">{{ ($telat['telat_≤15_menit'] ?? 0) + ($telat['telat_>15_menit'] ?? 0) }}</strong>
+            <strong class="metric-value">{{ $tidakHadir }}</strong>
 
-            <span class="metric-note">Total clock-in terlambat</span>
+            <span class="metric-note">Total ke-tidak hadiran</span>
         </div>
     </section>
 
