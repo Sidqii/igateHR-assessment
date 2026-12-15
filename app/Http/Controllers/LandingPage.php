@@ -175,14 +175,21 @@ class LandingPage extends Controller
             // Wahyu
             [
                 'quote' => 'Apa yang sudah tertakar, tidak tertukar.',
-                'author' => 'Wahyu',
+                'author' => 'Wahyu Prasetyo',
                 'source' => 'Danpac HO',
             ],
 
             // Wahyu
             [
                 'quote' => 'Gitar ku petik, bass ku betot. Hai nona cantik, i’m not a robot.',
-                'author' => 'Wahyu',
+                'author' => 'Wahyu Prasetyo',
+                'source' => 'Danpac HO',
+            ],
+
+            // Wahyu
+            [
+                'quote' => 'Menang merayakan. Kalah menjelaskan.',
+                'author' => 'Wahyu Prasetyo',
                 'source' => 'Danpac HO',
             ],
         ];
