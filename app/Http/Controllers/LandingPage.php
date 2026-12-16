@@ -95,13 +95,6 @@ class LandingPage extends Controller
                 'source' => 'Twilight of the Idols',
             ],
 
-            // Obito Uchiha
-            [
-                'quote' => 'Lihatlah luka ini... Lubang di hatiku ini tidak bisa diisi oleh apa pun.',
-                'author' => 'Obito Uchiha',
-                'source' => 'Naruto Shippuden — Episode 371: Hole',
-            ],
-
             // Seneca
             [
                 'quote' => 'Kita lebih sering menderita dalam imajinasi daripada kenyataan.',
@@ -163,34 +156,6 @@ class LandingPage extends Controller
                 'quote' => 'Bahkan orang terkecil pun dapat mengubah arah masa depan.',
                 'author' => 'J.R.R. Tolkien',
                 'source' => 'The Lord of the Rings',
-            ],
-
-            // Pain (Nagato)
-            [
-                'quote' => 'Rasakanlah rasa sakit. Orang yang tidak mengenal rasa sakit tidak akan memahami kedamaian sejati. Shinra Tensei',
-                'author' => 'Nagato',
-                'source' => 'Naruto Shippuden',
-            ],
-
-            // Wahyu
-            [
-                'quote' => 'Apa yang sudah tertakar, tidak tertukar.',
-                'author' => 'Wahyu Prasetyo',
-                'source' => 'Danpac HO',
-            ],
-
-            // Wahyu
-            [
-                'quote' => 'Gitar ku petik, bass ku betot. Hai nona cantik, i’m not a robot.',
-                'author' => 'Wahyu Prasetyo',
-                'source' => 'Danpac HO',
-            ],
-
-            // Wahyu
-            [
-                'quote' => 'Menang merayakan. Kalah menjelaskan.',
-                'author' => 'Wahyu Prasetyo',
-                'source' => 'Danpac HO',
             ],
         ];
     }
