@@ -1,0 +1,91 @@
+/* Keep the full horizontal menu on its own row when the header cannot fit it beside the account controls. */
+@media (min-width: 901px) and (max-width: 1199px) {
+    .header-inner {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        row-gap: 6px;
+        padding-block: 10px;
+    }
+
+    .header-inner>.brand {
+        order: 1;
+    }
+
+    .header-inner>.account-area {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .header-inner>.primary-nav {
+        order: 3;
+        flex: 0 0 100%;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+}
+
+/* Use a sidebar only when the remaining workspace can stay at least 900px wide. */
+@media (min-width: 1200px) {
+    :root {
+        --sidebar-width: 236px;
+        --sidebar-content-offset: 268px;
+        --sidebar-content-width: 300px;
+        --sidebar-motion: 260ms cubic-bezier(.2, .72, .28, 1);
+    }
+
+    .app-header {
+        position: fixed;
+        z-index: 40;
+        inset: 0 auto 0 0;
+        width: var(--sidebar-width);
+        overflow: hidden;
+        border-right: 1px solid var(--sidebar-border);
+        border-bottom: 0;
+    }
+
+    .header-inner {
+        display: grid;
+        width: 100%;
+        height: 100dvh;
+        min-height: 100vh;
+        grid-template-rows: 70px minmax(0, 1fr);
+        align-items: stretch;
+        gap: 14px;
+        margin: 0;
+        padding: 24px 16px;
+        overflow: hidden;
+    }
+
+    .header-inner>.primary-nav {
+        display: flex;
+        min-height: 0;
+        flex-direction: column;
+        align-items: stretch;
+        align-self: stretch;
+        gap: 5px;
+        width: 100%;
+        padding: 2px 0 10px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: none;
+    }
+
+    .header-inner>.primary-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .header-inner>.primary-nav a {
+        min-height: 43px;
+        justify-content: flex-start;
+        padding: 10px 12px;
+        font-size: 12px;
+        white-space: normal;
+    }
+
+    .workspace,
+    .site-footer {
+        width: min(calc(100% - var(--sidebar-content-width)), 1500px);
+        margin-right: 32px;
+        margin-left: var(--sidebar-content-offset);
+    }
+}

@@ -1,6 +1,31 @@
-import "./bootstrap";
+import './bootstrap.js';
+import { setupMobileNavigation, setupSidebar, setupProfileMenus } from './components/navigation.js';
+import { setupToasts } from './components/toast.js';
+import { setupConfirmationModal } from './components/confirm-modal.js';
+import { setupTables } from './components/tables.js';
+import { setupYearOptions } from './components/year-options.js';
+import { setupLoginForms } from './pages/auth/login.js';
+import { setupPeriodForms } from './pages/attendance/period.js';
+import { setupEmployeeComboboxes } from './pages/attendance/employee-combobox.js';
+import { setupDivisionFilters, setupSelectionControls } from './pages/attendance/division.js';
+import { setupReportExports } from './pages/evaluation/report.js';
+import { setupUmutDialog } from './pages/umut/umut.js';
+import { initializeTheme } from './charts/theme.js';
+import { startApexCharts } from './charts/lifecycle.js';
 
-import { DataTable } from "simple-datatables";
-import "simple-datatables/dist/style.css";
-
-window.DataTable = DataTable;
+setupMobileNavigation();
+setupSidebar();
+setupProfileMenus();
+setupToasts();
+setupLoginForms();
+setupConfirmationModal();
+setupPeriodForms();
+setupEmployeeComboboxes();
+setupDivisionFilters();
+setupSelectionControls();
+setupTables();
+setupReportExports();
+setupUmutDialog();
+setupYearOptions();
+initializeTheme();
+startApexCharts();

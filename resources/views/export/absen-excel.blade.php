@@ -1,46 +1,41 @@
-<h2 class="judul">REKAP ABSEN</h2>
-<div class="info">
-    <p style="margin: 0;">Karyawan : {{ $idKaryawan->employment_employee_id }} - {{ $idKaryawan->personal_first_name }}
-        {{ $idKaryawan->personal_last_name }}</p>
-    <p style="margin: 0;">Periode : {{ ucfirst($periode) }} |
-        @if ($periode === 'monthly')
-            {{ ucfirst($range) }}
-        @elseif($periode === 'quarterly')
-            {{ strtoupper($range) }}
-        @elseif($periode === 'semester')
-            {{ ucfirst(str_replace('semester', 'Semester ', $range)) }}
-        @else
-            {{ $range }}
-        @endif
-    </p>
-    <p style="margin: 0;">Branch : {{ $idKaryawan->employment_branch }}</p>
-    <br>
-</div>
+<h2 style="font-family: Arial, sans-serif; color: #25334a;">REKAP ABSEN</h2>
+
+<p style="margin: 0; font-family: Arial, sans-serif;">
+    Karyawan: {{ $idKaryawan->employment_employee_id }} · {{ $idKaryawan->personal_first_name }} {{ $idKaryawan->personal_last_name }}
+</p>
+
+<p style="margin: 4px 0; font-family: Arial, sans-serif;">
+    Periode: {{ ucfirst($periode) }} · {{ $periode === 'range_tgl' ? \Carbon\Carbon::parse($tglAwal)->format('d/m/Y') . ' – ' . \Carbon\Carbon::parse($tglAkhir)->format('d/m/Y') : ucfirst($range) }}
+</p>
+
+<p style="margin: 0 0 12px; font-family: Arial, sans-serif;">Cabang: {{ $idKaryawan->employment_branch }}</p>
 
 <table>
     <thead>
         <tr>
-            <th>NO</th>
-            <th>TANGGAL</th>
-            <th>SCHEDULE IN</th>
-            <th>SCHEDULE OUT</th>
-            <th>CLOCK IN</th>
-            <th>CLOCK OUT</th>
-            <th>LOKASI</th>
-            <th>KATEGORI</th>
+            <th>No.</th>
+            <th>Tanggal</th>
+            <th>Jadwal masuk</th>
+            <th>Jadwal pulang</th>
+            <th>Clock-in</th>
+            <th>Clock-out</th>
+            <th>Lokasi</th>
+            <th>Kategori</th>
         </tr>
     </thead>
     <tbody>
-        @foreach ($absensiLengkap as $index => $att)
+        @foreach ($absensiLengkap as $index => $attendanceRow)
             <tr>
                 <td>{{ $index + 1 }}</td>
-                <td>{{ $att['hari'] }}, {{ \Carbon\Carbon::parse($att['tanggal'])->translatedFormat('d F Y') }}</td>
-                <td>{{ $att['shift_in'] }}</td>
-                <td>{{ $att['shift_out'] }}</td>
-                <td>{{ $att['clock_in'] }}</td>
-                <td>{{ $att['clock_out'] }}</td>
-                <td>{{ $att['lokasi'] }}</td>
-                <td>{{ $att['timeoff'] }} {{ $att['req_type'] }}</td>
+                <td>
+                    {{ $attendanceRow['hari'] }}, {{ \Carbon\Carbon::parse($attendanceRow['tanggal'])->translatedFormat('d F Y') }}
+                </td>
+                <td>{{ $attendanceRow['shift_in'] }}</td>
+                <td>{{ $attendanceRow['shift_out'] }}</td>
+                <td>{{ $attendanceRow['clock_in'] }}</td>
+                <td>{{ $attendanceRow['clock_out'] }}</td>
+                <td>{{ $attendanceRow['lokasi'] }}</td>
+                <td>{{ $attendanceRow['timeoff'] }} {{ $attendanceRow['req_type'] }}</td>
             </tr>
         @endforeach
     </tbody>

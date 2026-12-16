@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\LandingPage;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DataController;
@@ -25,6 +26,9 @@ Route::middleware(['web', 'guest'])->group(function () {
 });
 
 Route::group(['middleware' => ['web', 'auth', 'check_role:superadmin,admin,user']], function () {
+    Route::get('/landing', [LandingPage::class, 'index'])->name('landing');
+    Route::get('/landing/quick-access/{route}', [LandingPage::class, 'getQuickAccess'])->name('landing.quick-access');
+
     Route::get('/home', [DashboardController::class, 'index'])->name('home');
 
     Route::get('/absensi', [DataController::class, 'getSelectAbsen'])->name('absensi.index');

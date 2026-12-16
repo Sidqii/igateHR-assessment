@@ -1,0 +1,88 @@
+/* Keep authentication layouts within the visible device area. */
+.auth-shell {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.auth-story,
+.auth-panel {
+    height: 100%;
+    min-height: 0;
+}
+
+.auth-story {
+    padding-block: clamp(20px, 4vh, 56px);
+}
+
+.auth-story-copy {
+    padding-block: clamp(20px, 4vh, 55px);
+}
+
+.auth-panel {
+    padding-block: clamp(16px, 4vh, 50px);
+    overflow: hidden;
+}
+
+.auth-form-wrap {
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+
+.auth-form-wrap::-webkit-scrollbar {
+    display: none;
+}
+
+body:has(.auth-shell) {
+    overflow: hidden;
+}
+
+.auth-shell {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+}
+
+@media (max-width: 640px) {
+    .auth-panel {
+        align-items: center;
+        padding-block: clamp(12px, 2.5vh, 22px);
+    }
+
+    .auth-mobile-brand {
+        margin-bottom: clamp(10px, 2vh, 20px);
+    }
+
+    .auth-subtitle {
+        margin-bottom: 16px;
+    }
+
+    .auth-form {
+        gap: 12px;
+    }
+
+    .auth-footer {
+        margin-top: 10px;
+    }
+}
+
+@media (max-height: 600px) {
+    .auth-story-copy {
+        padding-block: 12px;
+    }
+
+    .auth-story-copy h1 {
+        font-size: clamp(28px, 4vw, 42px);
+    }
+
+    .auth-panel {
+        padding-block: 10px;
+    }
+
+    .auth-form {
+        gap: 10px;
+    }
+}

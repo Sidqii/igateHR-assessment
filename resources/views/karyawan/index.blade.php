@@ -1,89 +1,84 @@
-@extends('layout')
+@extends('layouts.app')
 
-@section('konten')
-    <div class="min-h-fit rounded-lg bg-white mb-4 p-2">
-        <div class="relative overflow-x-auto my-4">
-            <table id="karyawan-table" class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
-                <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+@section('title', 'Direktori karyawan')
+
+@section('content')
+    <x-page-heading
+        eyebrow="Direktori"
+        title="Data karyawan."
+        description="Daftar profil dan status kerja yang tercatat pada sistem."
+    />
+
+    <section class="panel panel--plain">
+        <div class="table-tools">
+            <div>
+                <h2 class="section-title">Direktori karyawan</h2>
+
+                <p class="section-intro">{{ count($allEmployees) }} profil</p>
+            </div>
+
+            <div class="button-row">
+                <input
+                    class="field"
+                    type="search"
+                    placeholder="Cari nama, ID, jabatan…"
+                    aria-label="Cari karyawan"
+                    data-search-target="employee-directory"
+                >
+
+                <a class="button button--line button--small" href="{{ route('karyawan.karyawan-performance') }}">Lihat performa</a>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table class="data-table" id="employee-directory">
+                <thead>
                     <tr>
-                        <th scope="col" class="px-6 py-3">No</th>
-                        <th scope="col" class="px-6 py-3">User ID</th>
-                        <th scope="col" class="px-6 py-3">ID Karyawan</th>
-                        <th scope="col" class="px-6 py-3">Nama</th>
-                        <th scope="col" class="px-6 py-3">Email</th>
-                        <th scope="col" class="px-6 py-3">Jabatan</th>
-                        <th scope="col" class="px-6 py-3">Departemen</th>
-                        <th scope="col" class="px-6 py-3">Branch</th>
-                        <th scope="col" class="px-6 py-3">Status</th>
-                        <th scope="col" class="px-6 py-3">Join Date</th>
-                        <th scope="col" class="px-6 py-3">Resign Date</th>
+                        <th data-sort>No.</th>
+                        <th data-sort>ID karyawan</th>
+                        <th data-sort>Karyawan</th>
+                        <th data-sort>Jabatan</th>
+                        <th data-sort>Unit kerja</th>
+                        <th data-sort>Status</th>
+                        <th data-sort>Bergabung</th>
+                        <th data-sort>Berakhir</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach ($allEmployees as $no => $emp)
-                        <tr
-                            class="odd:bg-white odd:dark:bg-gray-900 even:bg-gray-50 even:dark:bg-gray-800 border-b dark:border-gray-700 border-gray-200">
-                            <td scope="row"
-                                class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                {{ $no + 1 }}
+                    @forelse ($allEmployees as $index => $employee)
+                        <tr>
+                            <td>{{ $index + 1 }}</td>
+                            <td>{{ $employee->employment_employee_id }}</td>
+                            <td>
+                                <div class="font-medium">
+                                    {{ $employee->personal_first_name }} {{ $employee->personal_last_name }}
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    {{ $employee->personal_email }}
+                                </div>
                             </td>
-                            <td scope="row"
-                                class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                {{ $emp->user_id }}
+                            <td>{{ $employee->employment_job_position }}</td>
+                            <td>
+                                <div class="font-medium">
+                                    {{ $employee->employment_branch }}
+                                </div>
+                                <div class="text-sm text-gray-500">
+                                    {{ $employee->employment_organization_name }}
+                                </div>
                             </td>
-                            <td scope="row"
-                                class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                {{ $emp->employment_employee_id }}
+                            <td>
+                                <span class="status-tag {{ $employee->employment_status === 'Active' ? 'status-tag--green' : '' }}">{{ $employee->employment_status }}</span>
                             </td>
-                            <td scope="row"
-                                class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                {{ $emp->personal_first_name }} {{ $emp->personal_last_name }}
-                            </td>
-                            <td scope="row"
-                                class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                {{ $emp->personal_email }}
-                            </td>
-                            <td scope="row"
-                                class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                {{ $emp->employment_job_position }}
-                            </td>
-                            <td scope="row"
-                                class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                {{ $emp->employment_organization_name }}
-                            </td>
-                            <td scope="row"
-                                class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                {{ $emp->employment_branch }}
-                            </td>
-                            <td scope="row"
-                                class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                {{ $emp->employment_status }}
-                            </td>
-                            <td scope="row"
-                                class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                {{ $emp->employment_join_date }}
-                            </td>
-                            <td scope="row"
-                                class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white">
-                                {{ $emp->employment_resign_date }}
-                            </td>
+                            <td>{{ $employee->employment_join_date }}</td>
+                            <td>{{ $employee->employment_resign_date ?? '—' }}</td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr>
+                            <td class="empty-cell" colspan="11">Belum ada data karyawan.</td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
-    </div>
-@endsection
-
-@section('scripts')
-    <script>
-        if (document.getElementById("karyawan-table") && typeof simpleDatatables.DataTable !== 'undefined') {
-            const dataTable = new simpleDatatables.DataTable("#karyawan-table", {
-                searchable: true,
-                sensitivity: "base",
-                perPageSelect: false,
-                sortable: true
-            });
-        }
-    </script>
+    </section>
 @endsection
