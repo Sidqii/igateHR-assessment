@@ -22,7 +22,9 @@
 <body>
     <main class="auth-shell">
         <section class="auth-story" aria-label="Tentang I-GATE HR">
-            <a class="brand-logo" href="{{ route('login') }}">
+            <div></div>
+
+            {{-- <a class="brand-logo" href="{{ route('login') }}">
                 <img
                     src="{{ asset('img/danpac-logo-blue.png') }}"
                     data-theme-logo
@@ -30,7 +32,7 @@
                     data-logo-dark="{{ asset('img/RGB Danpac Logo 3D Negative.svg') }}"
                     alt="Danpac Pharma"
                 >
-            </a>
+            </a> --}}
 
             {{-- <div class="auth-story-copy">
                 <p class="eyebrow">Danpac · People operations</p>
