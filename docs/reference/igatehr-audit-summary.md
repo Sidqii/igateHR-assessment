@@ -1,4 +1,6 @@
-# Ringkasan Audit
+# Ringkasan Audit IGATEHR
+
+> Dokumen ini berisi bukti provenance khusus IGATEHR. Contoh implementasi di sini tidak merupakan persyaratan portabel atau standar wajib untuk proyek lain.
 
 ## Metode
 

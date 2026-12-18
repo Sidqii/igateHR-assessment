@@ -22,7 +22,7 @@ Dokumen atau bukti IGATEHR yang berasal dari source tetap ditandai sebagai refer
 | [Pola](patterns.md) | Pola navigasi, data, form, feedback, dashboard, dan interaksi async. |
 | [UI States](ui-states.md) | Panduan untuk Loading State, Empty State, Error State, Success State, Validation State, Disabled State, dan Partial State. |
 | [Arsitektur](architecture.md) | Struktur frontend, convention, dependency, dan batas tanggung jawab. |
-| [Ringkasan Audit](audit-summary.md) | Bukti, pemisahan detail proyek, materi yang dipertahankan, perubahan, dan gap yang masih terbuka. |
+| [Ringkasan Audit IGATEHR](reference/igatehr-audit-summary.md) | Bukti IGATEHR yang dipisahkan dari basis pengetahuan portabel. |
 
 ## Cara menggunakan
 
