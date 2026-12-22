@@ -1,9 +1,11 @@
+
 @props(['mobile' => false])
 
 @php
     $user = auth()->user();
     $initial = mb_strtoupper(mb_substr($user->first_name ?? 'U', 0, 1));
     $name = trim(($user->first_name ?? '') . ' ' . ($user->last_name ?? '')) ?: 'Pengguna';
+    $avatar = $user->avatar ?? null;
 @endphp
 
 <div class="profile-menu" data-profile-menu>
@@ -15,7 +17,17 @@
         aria-controls="profile-menu-{{ $mobile ? 'mobile' : 'desktop' }}"
         data-profile-trigger
     >
-        <span class="account-initials" aria-hidden="true">{{ $initial }}</span>
+        <span class="account-avatar" aria-hidden="true">
+            @if ($avatar)
+                <img
+                    src="{{ $avatar }}"
+                    alt=""
+                    onerror="this.remove()"
+                >
+            @endif
+
+            <span class="account-initials">{{ $initial }}</span>
+        </span>
 
         <span class="profile-trigger-copy">
             <strong>{{ $name }}</strong>
@@ -29,7 +41,18 @@
 
     <div class="profile-dropdown" id="profile-menu-{{ $mobile ? 'mobile' : 'desktop' }}" hidden data-profile-dropdown>
         <div class="profile-summary">
-            <span class="account-initials" aria-hidden="true">{{ $initial }}</span>
+            <span class="account-avatar" aria-hidden="true">
+                @if ($avatar)
+                    <img
+                        src="{{ $avatar }}"
+                        alt=""
+                        onerror="this.remove()"
+                    >
+                @endif
+
+                <span class="account-initials">{{ $initial }}</span>
+            </span>
+
             <span>
                 <strong>{{ $name }}</strong>
                 <small>{{ $user->role }}</small>

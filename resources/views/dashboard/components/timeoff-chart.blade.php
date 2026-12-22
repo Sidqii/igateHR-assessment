@@ -12,13 +12,13 @@
                 [
                     'status' => 'low',
                     'summary' => 'Penggunaan cuti masih relatif sedikit.',
-                    'range' => '0 sampai 6 hari',
+                    'range' => '0 - 6 hari',
                     'description' => 'Jatah cutimu masih banyak, nih! Yuk, sesekali jadwalkan waktu istirahat biar energi tetap fresh dan nggak gampang burnout.',
                 ],
                 [
                     'status' => 'medium',
                     'summary' => 'Penggunaan cuti sudah sesuai rentang acuan.',
-                    'range' => '7 sampai 12 hari',
+                    'range' => '7 - 12 hari',
                     'description' => 'Mantap, penggunaan cutimu sudah seimbang dan terencana! Sisa kuota tahun ini bisa tetap kamu atur sesuai jadwal kerja.',
                 ],
                 [
@@ -42,13 +42,13 @@
                 [
                     'status' => 'low',
                     'summary' => 'Apotek tutup soalnya kamu gada obat😎',
-                    'range' => '0 sampai 3 hari',
+                    'range' => '0 - 3 hari',
                     'description' => 'Keren, kondisi kesehatan dan kehadiranmu prima banget! Tetap jaga pola hidup sehat dan ritme kerjamu, ya.',
                 ],
                 [
                     'status' => 'medium',
                     'summary' => 'Luas samudra kamu sebrangi😮',
-                    'range' => '4 sampai 6 hari',
+                    'range' => '4 - 6 hari',
                     'description' => 'Masih dalam batas wajar, kok. Pastikan surat dokternya sudah di-upload dan jangan lupa jaga kesehatan!',
                 ],
                 [

@@ -268,7 +268,7 @@
         <div class="timeoff-regulator__value-display">
             @if ($isAvailable)
                 <strong class="timeoff-regulator__value">{{ $formatDays($value) }}</strong>
-                <span class="timeoff-regulator__unit">hari digunakan</span>
+                <span class="timeoff-regulator__unit">hari</span>
             @else
                 <strong class="timeoff-regulator__value">—</strong>
                 <span class="timeoff-regulator__unit">{{ $isInvalid ? 'data tidak valid' : 'data belum tersedia' }}</span>
