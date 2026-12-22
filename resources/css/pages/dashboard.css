@@ -11,6 +11,16 @@
     box-shadow: var(--shadow);
 }
 
+/* Metric Ribbon - Two Columns */
+.metric-ribbon--two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
 .metric {
     position: relative;
     min-height: 126px;

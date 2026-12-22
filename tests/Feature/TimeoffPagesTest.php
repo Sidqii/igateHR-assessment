@@ -65,7 +65,8 @@ test('cuti page shows grouped history and the latest balance with active navigat
             && $records->first()['days'] === 2);
 
     expect($requestedCodes)->toBe(['CT', 'CTAB', 'CTBB', 'CTO', 'CTOAB', 'CTOBB'])
-        ->and(substr_count($response->getContent(), 'aria-current="page"'))->toBe(2);
+        ->and(substr_count($response->getContent(), 'aria-current="page"'))->toBe(2)
+        ->and(substr_count($response->getContent(), 'scope="col" data-sort'))->toBe(5);
 });
 
 test('unpaid leave page only loads unpaid leave history and marks its navigation active', function () {

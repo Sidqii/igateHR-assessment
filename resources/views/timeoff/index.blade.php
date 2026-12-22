@@ -4,7 +4,7 @@
 
 @section('content')
     <x-page-heading
-        eyebrow="Aktivitas"
+        eyebrow="Detail"
         :title="$pageTitle"
         :description="$pageDescription"
     />
@@ -17,7 +17,7 @@
                         ->translatedFormat('d M Y');
                 @endphp
 
-                <section class="metric-ribbon" aria-label="Ringkasan saldo cuti">
+                <section class="metric-ribbon--two" aria-label="Ringkasan saldo cuti">
                     <div class="metric metric--accent">
                         <span class="metric-label">Saldo tersedia</span>
                         <strong class="metric-value">
@@ -31,24 +31,6 @@
                         <span class="metric-label">Cuti terpakai</span>
                         <strong class="metric-value">
                             {{ rtrim(rtrim(number_format((float) $balance->timeoff_taken, 2, ',', '.'), '0'), ',') }}
-                            <small>hari</small>
-                        </strong>
-                        <span class="metric-note">Pada catatan saldo terakhir</span>
-                    </div>
-
-                    <div class="metric">
-                        <span class="metric-label">Cuti hangus</span>
-                        <strong class="metric-value">
-                            {{ rtrim(rtrim(number_format((float) $balance->expired, 2, ',', '.'), '0'), ',') }}
-                            <small>hari</small>
-                        </strong>
-                        <span class="metric-note">Pada catatan saldo terakhir</span>
-                    </div>
-
-                    <div class="metric">
-                        <span class="metric-label">Cuti hangus</span>
-                        <strong class="metric-value">
-                            {{ rtrim(rtrim(number_format((float) $balance->expired, 2, ',', '.'), '0'), ',') }}
                             <small>hari</small>
                         </strong>
                         <span class="metric-note">Pada catatan saldo terakhir</span>
@@ -89,11 +71,11 @@
                     <table class="data-table">
                         <thead>
                             <tr>
-                                <th scope="col">Periode</th>
-                                <th scope="col">Durasi</th>
-                                <th scope="col">Jenis</th>
-                                <th scope="col">Tipe pengajuan</th>
-                                <th scope="col">Status</th>
+                                <th scope="col" data-sort>Periode</th>
+                                <th scope="col" data-sort>Durasi</th>
+                                <th scope="col" data-sort>Jenis</th>
+                                <th scope="col" data-sort>Tipe pengajuan</th>
+                                <th scope="col" data-sort>Status</th>
                             </tr>
                         </thead>
                         <tbody>

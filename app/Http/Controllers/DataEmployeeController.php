@@ -67,7 +67,7 @@ class DataEmployeeController extends Controller
         }
 
         return $timeoffs
-            ->groupBy(fn (Timeoff $timeoff): string => $timeoff->getAttribute('timeoff_id') . ':' . $timeoff->getAttribute('policy_code'))
+            ->groupBy(fn(Timeoff $timeoff): string => $timeoff->getAttribute('policy_code'))
             ->map(function (Collection $requestRows): array {
                 $firstRow = $requestRows->first();
 
