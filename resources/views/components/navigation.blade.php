@@ -32,15 +32,15 @@
                     'icon' => 'calendar',
                 ],
                 [
-                    'route' => '#',
+                    'route' => 'cuti.index',
                     'label' => 'Cuti',
-                    'active' => '',
+                    'active' => 'cuti.index',
                     'icon' => 'calendar',
                 ],
                 [
-                    'route' => '#',
-                    'label' => 'Unpaid leave',
-                    'active' => '',
+                    'route' => 'unpaid-leave.index',
+                    'label' => 'Unpaid Leave',
+                    'active' => 'unpaid-leave.index',
                     'icon' => 'calendar',
                 ],
             ],
@@ -155,7 +155,7 @@
                 @endphp
 
                 <a
-                    href="{{ $link['route'] === '#' ? '#' : route($link['route']) }}"
+                    href="{{ route($link['route']) }}"
                     title="{{ $link['label'] }}"
                     @class(['is-active' => $isActive])
                     @if ($isActive)

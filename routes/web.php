@@ -4,6 +4,7 @@ use App\Http\Controllers\LandingPage;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DataController;
+use App\Http\Controllers\DataEmployeeController;
 use App\Http\Controllers\ApiRequestController;
 use App\Http\Controllers\DashboardController;
 use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
@@ -30,6 +31,10 @@ Route::group(['middleware' => ['web', 'auth', 'check_role:superadmin,admin,user'
     Route::get('/landing/quick-access/{route}', [LandingPage::class, 'getQuickAccess'])->name('landing.quick-access');
 
     Route::get('/home', [DashboardController::class, 'index'])->name('home');
+
+    Route::get('/cuti', [DataEmployeeController::class, 'cuti'])->name('cuti.index');
+
+    Route::get('/unpaid-leave', [DataEmployeeController::class, 'unpaidLeave'])->name('unpaid-leave.index');
 
     Route::get('/absensi', [DataController::class, 'getSelectAbsen'])->name('absensi.index');
 
