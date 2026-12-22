@@ -8,63 +8,70 @@
         :title="$pageTitle"
         :description="$pageDescription"
     />
+    
+    <section class="dashboard-columns dashboard-columns--single">
+        @if ($showBalance)
+            @if ($balance !== null)
+                @php
+                    $balanceDate = \Illuminate\Support\Carbon::parse($balance->tanggal)
+                        ->translatedFormat('d M Y');
+                @endphp
 
-    <div class="panel-stack">
-        @if ($balance !== null)
-            <section class="panel" aria-labelledby="leave-balance-heading">
-                <div class="panel-header">
-                    <div>
-                        <h2 id="leave-balance-heading">Saldo cuti terakhir</h2>
-                        <p>
-                            Data per
-                            {{ \Illuminate\Support\Carbon::parse($balance->tanggal)->translatedFormat('d M Y') }}
-                        </p>
+                <section class="metric-ribbon" aria-label="Ringkasan saldo cuti">
+                    <div class="metric metric--accent">
+                        <span class="metric-label">Saldo tersedia</span>
+                        <strong class="metric-value">
+                            {{ rtrim(rtrim(number_format((float) $balance->ending_balance, 2, ',', '.'), '0'), ',') }}
+                            <small>hari</small>
+                        </strong>
+                        <span class="metric-note">Data per {{ $balanceDate }}</span>
                     </div>
-                </div>
 
-                <div class="panel-body">
-                    <div class="metric-ribbon" aria-label="Ringkasan saldo cuti">
-                        <div class="metric metric--accent">
-                            <span class="metric-label">Saldo tersedia</span>
-                            <strong class="metric-value">
-                                {{ rtrim(rtrim(number_format((float) $balance->ending_balance, 2, ',', '.'), '0'), ',') }}
-                                <small>hari</small>
-                            </strong>
-                        </div>
+                    <div class="metric">
+                        <span class="metric-label">Cuti terpakai</span>
+                        <strong class="metric-value">
+                            {{ rtrim(rtrim(number_format((float) $balance->timeoff_taken, 2, ',', '.'), '0'), ',') }}
+                            <small>hari</small>
+                        </strong>
+                        <span class="metric-note">Pada catatan saldo terakhir</span>
+                    </div>
 
-                        <div class="metric">
-                            <span class="metric-label">Cuti terpakai</span>
-                            <strong class="metric-value">
-                                {{ rtrim(rtrim(number_format((float) $balance->timeoff_taken, 2, ',', '.'), '0'), ',') }}
-                                <small>hari</small>
-                            </strong>
-                        </div>
+                    <div class="metric">
+                        <span class="metric-label">Cuti hangus</span>
+                        <strong class="metric-value">
+                            {{ rtrim(rtrim(number_format((float) $balance->expired, 2, ',', '.'), '0'), ',') }}
+                            <small>hari</small>
+                        </strong>
+                        <span class="metric-note">Pada catatan saldo terakhir</span>
+                    </div>
 
-                        <div class="metric">
-                            <span class="metric-label">Cuti hangus</span>
-                            <strong class="metric-value">
-                                {{ rtrim(rtrim(number_format((float) $balance->expired, 2, ',', '.'), '0'), ',') }}
-                                <small>hari</small>
-                            </strong>
+                    <div class="metric">
+                        <span class="metric-label">Cuti hangus</span>
+                        <strong class="metric-value">
+                            {{ rtrim(rtrim(number_format((float) $balance->expired, 2, ',', '.'), '0'), ',') }}
+                            <small>hari</small>
+                        </strong>
+                        <span class="metric-note">Pada catatan saldo terakhir</span>
+                    </div>
+                </section>
+            @else
+                <section class="panel" aria-labelledby="leave-balance-heading">
+                    <div class="panel-header">
+                        <div>
+                            <h2 id="leave-balance-heading">Saldo cuti terakhir</h2>
                         </div>
                     </div>
-                </div>
-            </section>
-        @else
-            <section class="panel" aria-labelledby="leave-balance-heading">
-                <div class="panel-header">
-                    <div>
-                        <h2 id="leave-balance-heading">Saldo cuti terakhir</h2>
+                    <div class="empty-state">
+                        <strong>Saldo cuti belum tersedia</strong>
+                        <span>Belum ada catatan saldo cuti untuk akun Anda.</span>
                     </div>
-                </div>
-                <div class="empty-state">
-                    <strong>Saldo cuti belum tersedia</strong>
-                    <span>Belum ada catatan saldo cuti untuk akun Anda.</span>
-                </div>
-            </section>
+                </section>
+            @endif
         @endif
+    </section>
 
-        <section class="panel" aria-labelledby="timeoff-history-heading">
+    <section class="dashboard-columns dashboard-columns--single">
+        <div class="panel" aria-labelledby="timeoff-history-heading">
             <div class="panel-header">
                 <div>
                     <h2 id="timeoff-history-heading">Riwayat {{ $pageTitle }}</h2>
@@ -140,6 +147,6 @@
                     </table>
                 </div>
             @endif
-        </section>
-    </div>
+        </div>
+    </section>
 @endsection

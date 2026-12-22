@@ -31,6 +31,7 @@ class DataEmployeeController extends Controller
         return Timeoff::query()
             ->where('employee_id', $user->employee_id)
             ->where('policy_code', $policyCode)
+            ->where('status', 'Approved')
             ->orderByDesc('start_date')
             ->get();
     }
