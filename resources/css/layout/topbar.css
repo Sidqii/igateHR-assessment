@@ -107,6 +107,23 @@ a.brand-logo img {
     transition: color .15s ease, background .15s ease;
 }
 
+/* Navigation Group */
+.primary-nav__group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Navigation Group Label */
+.primary-nav__group-label {
+    padding: 12px 12px 6px;
+    color: var(--muted-text);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
 .primary-nav a:hover {
     color: var(--sidebar-text);
     background: var(--sidebar-hover);

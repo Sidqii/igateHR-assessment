@@ -7,8 +7,11 @@
         $namaKaryawan = trim(($idKaryawan->personal_first_name ?? '') . ' ' . ($idKaryawan->personal_last_name ?? ''));
     @endphp
 
-    <x-page-heading eyebrow="Laporan personal" title="Catatan kehadiran."
-        description="{{ $namaKaryawan }} · {{ $idKaryawan->employment_branch }}">
+    <x-page-heading
+        eyebrow="Laporan personal"
+        title="Catatan kehadiran."
+        description="{{ $namaKaryawan }} · {{ $idKaryawan->employment_branch }}"
+    >
         <x-slot:actions>
             <a class="button button--line" href="{{ route('absensi.index') }}">Ubah filter</a>
         </x-slot:actions>
@@ -39,7 +42,11 @@
 
     <section class="panel" style="margin-top: 17px">
         <div class="panel-header">
-            <div><h2>Ringkasan laporan</h2><p>Periode: {{ $periode === 'range_tgl' ? \Carbon\Carbon::parse($tglAwal)->translatedFormat('d F Y') . ' – ' . \Carbon\Carbon::parse($tglAkhir)->translatedFormat('d F Y') : ucfirst($range) }}</p></div>
+            <div>
+                <h2>Ringkasan laporan</h2>
+                
+                <p>Periode: {{ $periode === 'range_tgl' ? \Carbon\Carbon::parse($tglAwal)->translatedFormat('d F Y') . ' – ' . \Carbon\Carbon::parse($tglAkhir)->translatedFormat('d F Y') : ucfirst($range) }}</p>
+            </div>
             <div class="button-row">
                 <form id="pdfForm" class="button-row" data-report-export action="{{ route('export.absen-pdf') }}" method="POST" target="_blank">
                     @csrf
@@ -118,7 +125,9 @@
         </div>
     </section>
 
-    <div class="dashboard-columns">
+    <br>
+
+    <div class="dashboard-columns--single">
         <section class="panel">
             <div class="panel-header">
                 <div>
@@ -132,7 +141,7 @@
             </div>
         </section>
 
-        <section class="panel">
+        {{-- <section class="panel">
             <div class="panel-header">
                 <h2>Cuti dan ketidakhadiran</h2>
                 <p>Cuti disetujui menurut kategori.</p>
@@ -141,7 +150,7 @@
             <div class="panel-body">
                 @include('page.attendance.component.timeoff-chart')
             </div>
-        </section>
+        </section> --}}
     </div>
 
     <div class="eyebrow-rule">Rincian harian</div>
@@ -153,7 +162,13 @@
                 <p class="section-intro">{{ count($absensiLengkap) }} catatan di dalam periode.</p>
             </div>
 
-            <input class="field" type="search" placeholder="Cari tanggal, lokasi, kategori…" aria-label="Cari catatan kehadiran" data-search-target="attendance-log">
+            <input
+                class="field"
+                type="search"
+                placeholder="Cari tanggal, lokasi, kategori…"
+                aria-label="Cari catatan kehadiran"
+                data-search-target="attendance-log"
+            >
         </div>
 
         <div class="table-wrap">
@@ -190,14 +205,28 @@
                             <td>{{ $att['shift_out'] }}</td>
                             <td>
                                 @if ($att['photo_in'])
-                                    <a class="inline-link {{ $statusClock }}" href="{{ \Illuminate\Support\Str::before($att['photo_in'], '?') }}" target="_blank" rel="noreferrer">{{ $att['clock_in'] }}</a>
+                                    <a
+                                        class="inline-link {{ $statusClock }}"
+                                        href="{{ $att['photo_in'] }}"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                    >
+                                        {{ $att['clock_in'] }}
+                                    </a>
                                 @else
                                     <span class="status-tag {{ $statusClock }}">{{ $att['clock_in'] ?? '—' }}</span>
                                 @endif
                             </td>
                             <td>
                                 @if ($att['photo_out'])
-                                    <a class="inline-link" href="{{ \Illuminate\Support\Str::before($att['photo_out'], '?') }}" target="_blank" rel="noreferrer">{{ $att['clock_out'] }}</a>
+                                    <a
+                                        class="inline-link"
+                                        href="{{ $att['photo_out'] }}"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                    >
+                                        {{ $att['clock_out'] }}
+                                    </a>
                                 @else
                                     {{ $att['clock_out'] ?? '—' }}
                                 @endif

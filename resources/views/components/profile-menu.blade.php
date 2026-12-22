@@ -1,4 +1,3 @@
-
 @props(['mobile' => false])
 
 @php
@@ -34,12 +33,21 @@
             <span>{{ $user->role }}</span>
         </span>
 
-        <svg class="profile-chevron" viewBox="0 0 16 16" aria-hidden="true">
+        <svg
+            class="profile-chevron"
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+        >
             <path d="m4 6 4 4 4-4" />
         </svg>
     </button>
 
-    <div class="profile-dropdown" id="profile-menu-{{ $mobile ? 'mobile' : 'desktop' }}" hidden data-profile-dropdown>
+    <div
+        class="profile-dropdown"
+        id="profile-menu-{{ $mobile ? 'mobile' : 'desktop' }}"
+        hidden
+        data-profile-dropdown
+    >
         <div class="profile-summary">
             <span class="account-avatar" aria-hidden="true">
                 @if ($avatar)

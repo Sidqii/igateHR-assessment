@@ -8,6 +8,8 @@
             'scaleMax' => 24,
             'majorTickInterval' => 4,
             'minorTickInterval' => 1,
+            'detailLabel' => 'Detail Cuti',
+            'detailUrl' => '#',
             'guidance' => [
                 [
                     'status' => 'low',
@@ -38,6 +40,8 @@
             'scaleMax' => 7,
             'majorTickInterval' => 1,
             'minorTickInterval' => 1,
+            'detailLabel' => 'Detail Sakit',
+            'detailUrl' => '#',
             'guidance' => [
                 [
                     'status' => 'low',
@@ -67,6 +71,8 @@
             'scaleMax' => 6,
             'majorTickInterval' => 1,
             'minorTickInterval' => 1,
+            'detailLabel' => 'Detail Unpaid Leave',
+            'detailUrl' => '#',
             'guidance' => [
                 [
                     'status' => 'low',

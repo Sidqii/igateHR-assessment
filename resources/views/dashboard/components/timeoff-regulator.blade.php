@@ -266,13 +266,25 @@
         </svg>
 
         <div class="timeoff-regulator__value-display">
-            @if ($isAvailable)
-                <strong class="timeoff-regulator__value">{{ $formatDays($value) }}</strong>
-                <span class="timeoff-regulator__unit">hari</span>
-            @else
-                <strong class="timeoff-regulator__value">—</strong>
-                <span class="timeoff-regulator__unit">{{ $isInvalid ? 'data tidak valid' : 'data belum tersedia' }}</span>
-            @endif
+            <div class="timeoff-regulator__value-row">
+                @if ($isAvailable)
+                    <strong class="timeoff-regulator__value">{{ $formatDays($value) }}</strong>
+                    <span class="timeoff-regulator__unit">hari</span>
+                @else
+                    <strong class="timeoff-regulator__value">—</strong>
+                    <span class="timeoff-regulator__unit">
+                        {{ $isInvalid ? 'data tidak valid' : 'data belum tersedia' }}
+                    </span>
+                @endif
+            </div>
+
+            <a
+                href="{{ $detailUrl ?? '#' }}"
+                class="timeoff-regulator__detail-link"
+                aria-label="{{ $detailLabel ?? 'Lihat detail' }} {{ $name }}"
+            >
+                {{ $detailLabel ?? 'Lihat detail' }}
+            </a>
         </div>
     </div>
 

@@ -74,6 +74,7 @@
 
             <div class="mobile-nav" id="mobile-navigation" data-mobile-nav>
                 <x-navigation mobile />
+                
             </div>
         </header>
 

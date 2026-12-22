@@ -1,3 +1,7 @@
+/* =========================================================
+   METRIC RIBBON
+   ========================================================= */
+
 .metric-ribbon {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -17,6 +21,7 @@
     border-left: 1px solid var(--line);
 }
 
+/* Metric Label */
 .metric-label {
     display: block;
     color: var(--muted);
@@ -25,6 +30,7 @@
     letter-spacing: .04em;
 }
 
+/* Metric Value */
 .metric-value {
     display: block;
     margin-top: 12px;
@@ -32,6 +38,7 @@
     letter-spacing: -.06em;
 }
 
+/* Metric Note */
 .metric-note {
     display: block;
     margin-top: 8px;
@@ -39,6 +46,7 @@
     font-size: 9px;
 }
 
+/* Metric Variants */
 .metric--accent .metric-value {
     color: var(--accent-dark);
 }
@@ -51,6 +59,12 @@
     color: var(--warning);
 }
 
+
+/* =========================================================
+   DASHBOARD LAYOUT
+   ========================================================= */
+
+/* Dashboard Lead */
 .dashboard-lead {
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(240px, .75fr);
@@ -67,6 +81,7 @@
     justify-self: end;
 }
 
+/* Leave Balance */
 .leave-balance {
     display: flex;
     flex-direction: column;
@@ -97,6 +112,7 @@
     font-size: 10px;
 }
 
+/* Dashboard Columns */
 .dashboard-columns {
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
@@ -112,6 +128,7 @@
     grid-template-columns: minmax(0, 1fr);
 }
 
+/* Statistics List */
 .stat-list {
     display: grid;
     gap: 0;
@@ -137,6 +154,11 @@
     font-size: 12px;
 }
 
+
+/* =========================================================
+   APEX CHART
+   ========================================================= */
+
 .apex-chart {
     width: 100%;
     min-width: 0;
@@ -152,6 +174,7 @@
     display: none;
 }
 
+/* Empty State */
 .apex-chart-empty {
     display: grid;
     min-height: 160px;
@@ -165,20 +188,29 @@
     display: none;
 }
 
+/* Chart Canvas Constraints */
 .apexcharts-canvas,
 .apexcharts-svg {
     max-width: 100%;
 }
 
+
+/* =========================================================
+   TIMEOFF REGULATORS
+   ========================================================= */
+
+/* Regulators Grid */
 .dashboard-regulators {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
 }
 
+/* Regulator Card */
 .timeoff-regulator {
     --gauge-accent: #16A36A;
     --gauge-glow: rgba(22, 163, 106, .14);
+
     display: flex;
     min-width: 0;
     flex-direction: column;
@@ -190,6 +222,7 @@
     text-align: center;
 }
 
+/* Dark Theme */
 :root[data-theme="dark"] .timeoff-regulator {
     --gauge-accent: #36B875;
     --gauge-glow: rgba(54, 184, 117, .2);
@@ -201,6 +234,11 @@
         --gauge-glow: rgba(54, 184, 117, .2);
     }
 }
+
+
+/* =========================================================
+   REGULATOR HEADER
+   ========================================================= */
 
 .timeoff-regulator__header {
     display: center;
@@ -225,6 +263,11 @@
     text-transform: uppercase;
 }
 
+
+/* =========================================================
+   GAUGE CONTAINER
+   ========================================================= */
+
 .timeoff-regulator__dial {
     position: relative;
     width: min(100%, 380px);
@@ -233,6 +276,7 @@
     filter: drop-shadow(0 8px 12px var(--decoration-shadow-inner));
 }
 
+/* Gauge SVG */
 .timeoff-regulator__gauge {
     display: block;
     width: 100%;
@@ -240,31 +284,42 @@
     overflow: visible;
 }
 
+
+/* =========================================================
+   GAUGE SVG - DIAL & TRACK
+   ========================================================= */
+
+/* Dial Face */
 .timeoff-regulator__dial-face {
     stroke: var(--line);
     stroke-width: 1;
 }
 
+/* Gauge Bezel */
 .timeoff-regulator__bezel {
     stroke: var(--line-strong);
     stroke-width: 36;
 }
 
+/* Track Shadow */
 .timeoff-regulator__track-shadow {
     stroke: var(--surface);
     stroke-width: 31;
 }
 
+/* Track Background */
 .timeoff-regulator__track {
     stroke: var(--surface-muted);
     stroke-width: 25;
 }
 
+/* Gradient Segments */
 .timeoff-regulator__segment {
     stroke-width: 23;
     stroke-linecap: butt;
 }
 
+/* Dark Theme Gradient */
 :root[data-theme="dark"] .timeoff-regulator__segment {
     filter: brightness(1.1) saturate(1.08);
 }
@@ -275,6 +330,7 @@
     }
 }
 
+/* Zero Marker */
 .timeoff-regulator__zero-marker {
     fill: var(--gauge-accent);
     stroke: var(--surface);
@@ -282,12 +338,19 @@
     filter: drop-shadow(0 1px 3px var(--gauge-glow));
 }
 
+/* Inner Highlight */
 .timeoff-regulator__inner-highlight {
     stroke: var(--surface);
     stroke-width: 1.5;
     opacity: .8;
 }
 
+
+/* =========================================================
+   GAUGE SVG - TICKS & SCALE
+   ========================================================= */
+
+/* Minor Ticks */
 .timeoff-regulator__tick {
     stroke: var(--ink-soft);
     stroke-width: 1.1;
@@ -295,24 +358,33 @@
     opacity: .76;
 }
 
+/* Major Ticks */
 .timeoff-regulator__tick--major {
     stroke: var(--ink);
     stroke-width: 2.2;
     opacity: 1;
 }
 
+/* Scale Labels */
 .timeoff-regulator__scale-value {
     fill: var(--ink);
     font: 700 11px/1 'DM Sans', sans-serif;
     text-anchor: middle;
 }
 
+
+/* =========================================================
+   GAUGE SVG - NEEDLE & PIVOT
+   ========================================================= */
+
+/* Needle Rotation */
 .timeoff-regulator__needle-group {
     transform-box: view-box;
     transform-origin: 180px 204px;
     transition: transform 720ms cubic-bezier(.18, .72, .24, 1);
 }
 
+/* Needle Body */
 .timeoff-regulator__needle {
     stroke: var(--ink);
     stroke-width: .8;
@@ -320,6 +392,7 @@
     filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35));
 }
 
+/* Needle Highlight */
 .timeoff-regulator__needle-highlight {
     fill: none;
     stroke: var(--surface);
@@ -328,20 +401,29 @@
     opacity: .9;
 }
 
+/* Pivot Shadow */
 .timeoff-regulator__pivot-shadow {
     fill: var(--ink);
 }
 
+/* Pivot Ring */
 .timeoff-regulator__pivot-ring {
     fill: var(--surface-muted);
     stroke: var(--line);
     stroke-width: 2.5;
 }
 
+/* Pivot Center */
 .timeoff-regulator__pivot {
     fill: var(--ink-soft);
 }
 
+
+/* =========================================================
+   GAUGE VALUE DISPLAY
+   ========================================================= */
+
+/* Value Display Container */
 .timeoff-regulator__value-display {
     display: flex;
     position: absolute;
@@ -350,18 +432,28 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
+    gap: 3px;
     width: 48%;
     transform: translateX(-50%);
     pointer-events: none;
 }
 
+/* Value & Unit Row */
+.timeoff-regulator__value-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 5px;
+}
+
+/* Main Value */
 .timeoff-regulator__value {
     color: var(--ink);
     font: 800 clamp(27px, 3vw, 35px)/1 'Manrope', sans-serif;
     letter-spacing: -.05em;
 }
 
+/* Value Unit */
 .timeoff-regulator__unit {
     color: var(--muted);
     font-size: 10px;
@@ -369,6 +461,47 @@
     white-space: nowrap;
 }
 
+
+/* =========================================================
+   GAUGE DETAIL LINK
+   ========================================================= */
+
+/* Detail Link */
+.timeoff-regulator__detail-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--accent-dark);
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    pointer-events: auto;
+    transition: color .2s ease, gap .2s ease;
+}
+
+/* Detail Link Hover */
+.timeoff-regulator__detail-link:hover {
+    gap: 6px;
+    color: var(--accent);
+}
+
+/* Detail Link Icon */
+.timeoff-regulator__detail-link svg {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* =========================================================
+   REGULATOR STATUS PANEL
+   ========================================================= */
+
+/* Status Container */
 .timeoff-regulator__status-panel {
     display: grid;
     width: 100%;
@@ -382,6 +515,7 @@
     text-align: left;
 }
 
+/* Status Variants */
 .timeoff-regulator__status-panel--low {
     border-color: var(--success-border);
     background: var(--success-background);
@@ -402,6 +536,7 @@
     background: var(--surface-muted);
 }
 
+/* Status Label */
 .timeoff-regulator__status {
     width: fit-content;
     margin: 0 auto;
@@ -410,6 +545,7 @@
     letter-spacing: .06em;
 }
 
+/* Status Colors */
 .timeoff-regulator__status--low {
     color: var(--success-text);
 }
@@ -426,6 +562,7 @@
     color: var(--muted);
 }
 
+/* Status Description */
 .timeoff-regulator__description {
     margin: 0;
     color: var(--ink-soft);
@@ -433,14 +570,22 @@
     line-height: 1.45;
 }
 
+
+/* =========================================================
+   REGULATOR GUIDANCE REFERENCE
+   ========================================================= */
+
+/* Reference Container */
 .timeoff-regulator__reference {
     display: grid;
     width: 100%;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
-    margin-top: 10px;
+    margin-top: auto;
+    padding-top: 10px;
 }
 
+/* Reference Item */
 .timeoff-regulator__reference-item {
     display: grid;
     min-width: 0;
@@ -452,10 +597,12 @@
     text-align: center;
 }
 
+/* Current Reference */
 .timeoff-regulator__reference-item--current {
     background: var(--surface-subtle);
 }
 
+/* Reference Status Colors */
 .timeoff-regulator__reference-item--low {
     border-top-color: var(--green);
 }
@@ -468,6 +615,7 @@
     border-top-color: var(--danger);
 }
 
+/* Reference Status Label */
 .timeoff-regulator__reference-status {
     color: var(--muted);
     font-size: 10px;
@@ -475,10 +623,12 @@
     letter-spacing: .04em;
 }
 
+/* Current Reference Status */
 .timeoff-regulator__reference-item--current .timeoff-regulator__reference-status {
     font-weight: 900;
 }
 
+/* Current Reference Status Colors */
 .timeoff-regulator__reference-item--current.timeoff-regulator__reference-item--low .timeoff-regulator__reference-status {
     color: var(--green);
 }
@@ -491,22 +641,35 @@
     color: var(--danger);
 }
 
+/* Reference Range */
 .timeoff-regulator__reference-range {
     color: var(--muted);
     font-size: 10px;
     line-height: 1.4;
 }
 
+/* Current Reference Range */
 .timeoff-regulator__reference-item--current .timeoff-regulator__reference-range {
     color: var(--ink-soft);
     font-weight: 700;
 }
 
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+/* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
     .timeoff-regulator__needle-group {
         transition: none;
     }
 }
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+   ========================================================= */
 
 @media (max-width: 900px) {
     .dashboard-regulators {
@@ -519,6 +682,11 @@
         justify-self: center;
     }
 }
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+   ========================================================= */
 
 @media (max-width: 640px) {
     .dashboard-regulators {
