@@ -9,7 +9,7 @@
             'majorTickInterval' => 4,
             'minorTickInterval' => 1,
             'detailLabel' => 'Detail Cuti',
-            'detailUrl' => '#',
+            'detailUrl' => '/cuti',
             'guidance' => [
                 [
                     'status' => 'low',
@@ -72,7 +72,7 @@
             'majorTickInterval' => 1,
             'minorTickInterval' => 1,
             'detailLabel' => 'Detail Unpaid Leave',
-            'detailUrl' => '#',
+            'detailUrl' => '/unpaid-leave',
             'guidance' => [
                 [
                     'status' => 'low',

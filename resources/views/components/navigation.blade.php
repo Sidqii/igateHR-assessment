@@ -38,6 +38,12 @@
                     'icon' => 'calendar',
                 ],
                 [
+                    'route' => 'sakit.index',
+                    'label' => 'Sakit',
+                    'active' => 'sakit.index',
+                    'icon' => 'calendar',
+                ],
+                [
                     'route' => 'unpaid-leave.index',
                     'label' => 'Unpaid Leave',
                     'active' => 'unpaid-leave.index',

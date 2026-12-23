@@ -366,7 +366,6 @@ class DataController extends Controller
             ];
         }
 
-
         $period = CarbonPeriod::create($startDate, $endDate);
 
         $absensiLengkap = collect();

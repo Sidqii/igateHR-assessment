@@ -40,7 +40,7 @@
         </div>
     </section>
 
-    <section class="panel" style="margin-top: 17px">
+    {{-- <section class="panel" style="margin-top: 17px">
         <div class="panel-header">
             <div>
                 <h2>Ringkasan laporan</h2>
@@ -48,7 +48,14 @@
                 <p>Periode: {{ $periode === 'range_tgl' ? \Carbon\Carbon::parse($tglAwal)->translatedFormat('d F Y') . ' – ' . \Carbon\Carbon::parse($tglAkhir)->translatedFormat('d F Y') : ucfirst($range) }}</p>
             </div>
             <div class="button-row">
-                <form id="pdfForm" class="button-row" data-report-export action="{{ route('export.absen-pdf') }}" method="POST" target="_blank">
+                <form
+                    id="pdfForm"
+                    class="button-row"
+                    data-report-export
+                    action="{{ route('export.absen-pdf') }}"
+                    method="POST"
+                    target="_blank"
+                >
                     @csrf
                     <input type="hidden" name="user_id" value="{{ $karyawan }}">
                     <input type="hidden" name="id_karyawan" value="{{ $idKaryawan->employment_employee_id }}">
@@ -79,6 +86,26 @@
                 </form>
             </div>
         </div>
+
+        <div class="panel-body">
+            <div class="stat-list">
+                <div class="stat-row">
+                    <span>Tepat waktu</span>
+                    <strong>{{ $chartData['ontime'] }}</strong>
+                </div>
+
+                <div class="stat-row">
+                    <span>Terlambat ≤ 15 menit</span>
+                    <strong>{{ $chartData['telat15'] }}</strong>
+                </div>
+
+                <div class="stat-row">
+                    <span>Terlambat &gt; 15 menit</span>
+                    <strong>{{ $chartData['telatLebih15'] }}</strong>
+                </div>
+            </div>
+        </div>
+
         <div class="panel-body">
             <div class="dashboard-columns dashboard-columns--equal" style="margin-top: 0">
                 <div>
@@ -123,11 +150,11 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> --}}
 
-    <br>
+    {{-- <br> --}}
 
-    <div class="dashboard-columns--single">
+    {{-- <div class="dashboard-columns--single">
         <section class="panel">
             <div class="panel-header">
                 <div>
@@ -141,7 +168,7 @@
             </div>
         </section>
 
-        {{-- <section class="panel">
+        <section class="panel">
             <div class="panel-header">
                 <h2>Cuti dan ketidakhadiran</h2>
                 <p>Cuti disetujui menurut kategori.</p>
@@ -150,8 +177,8 @@
             <div class="panel-body">
                 @include('page.attendance.component.timeoff-chart')
             </div>
-        </section> --}}
-    </div>
+        </section>
+    </div> --}}
 
     <div class="eyebrow-rule">Rincian harian</div>
 
@@ -162,13 +189,55 @@
                 <p class="section-intro">{{ count($absensiLengkap) }} catatan di dalam periode.</p>
             </div>
 
-            <input
-                class="field"
-                type="search"
-                placeholder="Cari tanggal, lokasi, kategori…"
-                aria-label="Cari catatan kehadiran"
-                data-search-target="attendance-log"
-            >
+            <div class="table-tools-actions">
+                <input
+                    class="field"
+                    type="search"
+                    placeholder="Cari tanggal, lokasi, kategori…"
+                    aria-label="Cari catatan kehadiran"
+                    data-search-target="attendance-log"
+                >
+    
+                <div class="button-row">
+                    <form
+                        id="pdfForm"
+                        class="button-row"
+                        data-report-export
+                        action="{{ route('export.absen-pdf') }}"
+                        method="POST"
+                        target="_blank"
+                    >
+                        @csrf
+                        <input type="hidden" name="user_id" value="{{ $karyawan }}">
+                        <input type="hidden" name="id_karyawan" value="{{ $idKaryawan->employment_employee_id }}">
+                        <input type="hidden" name="first_name" value="{{ $idKaryawan->personal_first_name }}">
+                        <input type="hidden" name="last_name" value="{{ $idKaryawan->personal_last_name }}">
+                        <input type="hidden" name="periode" value="{{ $periode }}">
+                        <input type="hidden" name="range" value="{{ $range }}">
+                        <input type="hidden" name="tgl_awal" value="{{ $tglAwal }}">
+                        <input type="hidden" name="tgl_akhir" value="{{ $tglAkhir }}">
+                        <input type="hidden" name="branch" value="{{ $idKaryawan->employment_branch }}">
+                        <input type="hidden" name="nilai_hari_kerja" value="{{ $nilaiHariKerja }}">
+                        <input type="hidden" name="nilai_kehadiran" value="{{ $nilaiKehadiran }}">
+                        <input type="hidden" name="nilai_ontime" value="{{ $nilaiOntime }}">
+                        <input type="hidden" name="nilai_telat15" value="{{ $nilaiTelat15 }}">
+                        <input type="hidden" name="nilai_telat_lebih15" value="{{ $nilaiTelatLebih15 }}">
+                        <input type="hidden" name="chart_hadir_pie" id="chart_hadir_pie">
+                        <input type="hidden" name="chart_telat_pie" id="chart_telat_pie">
+                        <input type="hidden" name="chart_cuti_pie" id="chart_cuti_pie">
+                        <input type="hidden" name="chart_hadir_bar" id="chart_hadir_bar">
+                        <input type="hidden" name="chart_telat_bar" id="chart_telat_bar">
+                        <input type="hidden" name="chart_cuti_bar" id="chart_cuti_bar">
+                        <input type="hidden" data-leave-remaining value="{{ $cutiSisa ?? 0 }}">
+                        <input type="hidden" data-leave-used value="{{ $cutiTerpakai ?? 0 }}">
+                        <button class="button button--small" type="submit">Unduh PDF</button>
+                        @if ($periode !== 'range_tgl')
+                            <button class="button button--green button--small" type="submit" formaction="{{ route('export.absen-excel') }}">Unduh Excel</button>
+                        @endif
+                    </form>
+                </div>
+            </div>
+
         </div>
 
         <div class="table-wrap">

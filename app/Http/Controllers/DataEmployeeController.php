@@ -14,14 +14,40 @@ class DataEmployeeController extends Controller
 
     private const UNPAID_LEAVE_POLICY_CODES = ['UL', 'ULAB', 'ULBB'];
 
-    public function fetchCutiBalance()
+    private const SAKIT_POLICY_CODES = ['S'];
+
+    public function fetchCutiBalance(): array
     {
         $user = auth()->user();
 
-        return Cutilog::query()
-            ->where('employee_id', $user->employee_id)
+        $firstDayYear = now()->startOfYear()->toDateString();
+        $todayDate = now()->toDateString();
+
+        $query = Cutilog::query()
+            ->where('employee_id', $user->employee_id);
+
+        // Saldo awal tahun (tepat 1 Januari)
+        $saldoAwal = (clone $query)
+            ->whereDate('tanggal', $firstDayYear)
+            ->value('ending_balance') ?? 0;
+
+        // Saldo cuti terbaru sampai hari ini
+        $saldoTerbaru = (clone $query)
+            ->whereDate('tanggal', '<=', $todayDate)
             ->orderByDesc('tanggal')
-            ->first();
+            ->orderByDesc('id')
+            ->value('ending_balance') ?? 0;
+
+        // Total penggunaan cuti dari awal tahun sampai hari ini
+        $cutiTerpakai = (clone $query)
+            ->whereBetween('tanggal', [$firstDayYear, $todayDate])
+            ->sum('timeoff_taken');
+
+        return [
+            'balance' => $saldoAwal,
+            'current_balance' => $saldoTerbaru,
+            'time_taken' => abs($cutiTerpakai),
+        ];
     }
 
     public function fetchTimeOff(string $policyCode)
@@ -32,6 +58,7 @@ class DataEmployeeController extends Controller
             ->where('employee_id', $user->employee_id)
             ->where('policy_code', $policyCode)
             ->where('status', 'Approved')
+            ->whereYear('start_date', now()->year)
             ->orderByDesc('start_date')
             ->get();
     }
@@ -44,6 +71,17 @@ class DataEmployeeController extends Controller
             'records' => $this->fetchTimeOffHistory(self::CUTI_POLICY_CODES),
             'balance' => $this->fetchCutiBalance(),
             'showBalance' => true,
+        ]);
+    }
+
+    public function sakit()
+    {
+        return view('timeoff.index', [
+            'pageTitle' => 'Sakit',
+            'pageDescription' => 'Lihat riwayat izin sakit dan durasi ketidakhadiran Anda sepanjang tahun ini.',
+            'records' => $this->fetchTimeOffHistory(self::SAKIT_POLICY_CODES),
+            'balance' => null,
+            'showBalance' => false
         ]);
     }
 
@@ -67,20 +105,23 @@ class DataEmployeeController extends Controller
         }
 
         return $timeoffs
-            ->groupBy(fn(Timeoff $timeoff): string => $timeoff->getAttribute('policy_code'))
-            ->map(function (Collection $requestRows): array {
-                $firstRow = $requestRows->first();
-
-                return [
-                    'policy_name' => $firstRow->policy_name,
-                    'start_date' => $requestRows->min('start_date'),
-                    'end_date' => $requestRows->max('end_date'),
-                    'days' => $requestRows->sum('days'),
-                    'request_type' => $firstRow->request_type,
-                    'status' => $firstRow->status,
-                ];
-            })
+            ->unique(fn(Timeoff $timeoff): string => implode('|', [
+                $timeoff->policy_name,
+                $timeoff->start_date,
+                $timeoff->end_date,
+                $timeoff->days,
+                $timeoff->request_type,
+                $timeoff->status,
+            ]))
             ->sortByDesc('start_date')
-            ->values();
+            ->values()
+            ->map(fn(Timeoff $timeoff): array => [
+                'start_date' => $timeoff->start_date,
+                'end_date' => $timeoff->end_date,
+                'days' => $timeoff->days,
+                'policy_name' => $timeoff->policy_name,
+                'request_type' => $timeoff->request_type,
+                'status' => $timeoff->status,
+            ]);
     }
 }

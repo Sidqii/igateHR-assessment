@@ -34,6 +34,8 @@ Route::group(['middleware' => ['web', 'auth', 'check_role:superadmin,admin,user'
 
     Route::get('/cuti', [DataEmployeeController::class, 'cuti'])->name('cuti.index');
 
+    Route::get('/sakit', [DataEmployeeController::class, 'sakit'])->name('sakit.index');
+
     Route::get('/unpaid-leave', [DataEmployeeController::class, 'unpaidLeave'])->name('unpaid-leave.index');
 
     Route::get('/absensi', [DataController::class, 'getSelectAbsen'])->name('absensi.index');

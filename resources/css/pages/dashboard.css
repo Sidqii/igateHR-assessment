@@ -213,6 +213,7 @@
 .dashboard-regulators {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
     gap: 14px;
 }
 
@@ -223,6 +224,8 @@
 
     display: flex;
     min-width: 0;
+    height: 100%;
+    box-sizing: border-box;
     flex-direction: column;
     align-items: center;
     padding: 18px 14px 16px;
@@ -585,26 +588,29 @@
    REGULATOR GUIDANCE REFERENCE
    ========================================================= */
 
-/* Reference Container */
 .timeoff-regulator__reference {
     display: grid;
     width: 100%;
+    min-height: 88px;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
     gap: 6px;
     margin-top: auto;
     padding-top: 10px;
 }
 
-/* Reference Item */
 .timeoff-regulator__reference-item {
     display: grid;
     min-width: 0;
+    min-height: 78px;
+    grid-template-rows: auto 1fr;
     align-content: start;
     gap: 5px;
     padding: 8px 5px;
     border-top: 5px solid var(--line);
     border-radius: 4px;
     text-align: center;
+    box-sizing: border-box;
 }
 
 /* Current Reference */
