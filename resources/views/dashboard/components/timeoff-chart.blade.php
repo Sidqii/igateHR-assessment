@@ -41,7 +41,7 @@
             'majorTickInterval' => 1,
             'minorTickInterval' => 1,
             'detailLabel' => 'Detail Sakit',
-            'detailUrl' => '#',
+            'detailUrl' => '/sakit',
             'guidance' => [
                 [
                     'status' => 'low',

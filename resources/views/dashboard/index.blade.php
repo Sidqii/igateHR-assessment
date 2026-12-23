@@ -44,7 +44,7 @@
             <span class="metric-note">Catatan clock-in</span>
         </div>
 
-        <div class="metric metric--warning">
+        <div class="metric metric--danger">
             <span class="metric-label">Tidak hadir</span>
 
             <strong class="metric-value">{{ $tidakHadir }}</strong>

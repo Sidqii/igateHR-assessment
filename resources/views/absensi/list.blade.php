@@ -33,7 +33,7 @@
             <strong class="metric-value">{{ $chartData['ontime'] }}</strong>
             <span class="metric-note">Maks. selisih 59 detik</span>
         </div>
-        <div class="metric metric--accent">
+        <div class="metric metric--danger">
             <span class="metric-label">Terlambat</span>
             <strong class="metric-value">{{ $chartData['telat15'] + $chartData['telatLebih15'] }}</strong>
             <span class="metric-note">{{ $chartData['telat15'] }} ≤15 menit · {{ $chartData['telatLebih15'] }} &gt;15 menit</span>

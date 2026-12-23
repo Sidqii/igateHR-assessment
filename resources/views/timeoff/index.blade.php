@@ -12,22 +12,32 @@
 
     <section class="dashboard-columns dashboard-columns--single">
         @if ($showBalance)
-            <section class="metric-ribbon--two" aria-label="Ringkasan saldo cuti">
+            <section class="metric-ribbon--three" aria-label="Ringkasan saldo cuti">
                 <div class="metric metric--accent">
                     <span class="metric-label">Saldo awal tahun</span>
+                    <strong class="metric-value">
+                        {{ rtrim(rtrim(number_format((float) $balance['balance'], 2, ',', '.'), '0'), ',') }}
+                        <small>hari</small>
+                    </strong>
+                    <span class="metric-note">Berdasarkan catatan saldo tahun ini</span>
+                </div>
+
+                <div class="metric metric--green">
+                    <span class="metric-label">Cuti terpakai</span>
+                    <strong class="metric-value">
+                        {{ rtrim(rtrim(number_format((float) $balance['time_taken'], 2, ',', '.'), '0'), ',') }}
+                        <small>hari</small>
+                    </strong>
+                    <span class="metric-note">Total penggunaan tahun ini</span>
+                </div>
+
+                <div class="metric">
+                    <span class="metric-label">Sisa saldo</span>
                     <strong class="metric-value">
                         {{ rtrim(rtrim(number_format((float) $balance['current_balance'], 2, ',', '.'), '0'), ',') }}
                         <small>hari</small>
                     </strong>
-                    <span class="metric-note">Berdasarkan catatan saldo pertama tahun ini</span>
-                </div>
-
-                <div class="metric">
-                    <span class="metric-label">Cuti terpakai</span>
-                    <strong class="metric-value">
-                        {{ rtrim(rtrim(number_format((float) $balance['time_taken'], 2, ',', '.'), '0'), ',') }} <small>hari</small>
-                    </strong>
-                    <span class="metric-note">Total penggunaan sepanjang tahun ini</span>
+                    <span class="metric-note">Saldo tersisa pada tahun ini</span>
                 </div>
             </section>
         @endif
