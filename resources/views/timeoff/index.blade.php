@@ -25,14 +25,15 @@
                 <div class="metric">
                     <span class="metric-label">Cuti terpakai</span>
                     <strong class="metric-value">
-                        {{ rtrim(rtrim(number_format((float) $balance['time_taken'], 2, ',', '.'), '0'), ',') }}
-                        <small>hari</small>
+                        {{ rtrim(rtrim(number_format((float) $balance['time_taken'], 2, ',', '.'), '0'), ',') }} <small>hari</small>
                     </strong>
                     <span class="metric-note">Total penggunaan sepanjang tahun ini</span>
                 </div>
             </section>
         @endif
     </section>
+
+    <div class="eyebrow-rule">Rincian {{ $pageTitle }}</div>
 
     <section class="dashboard-columns dashboard-columns--single">
         <div class="panel" aria-labelledby="timeoff-history-heading">
