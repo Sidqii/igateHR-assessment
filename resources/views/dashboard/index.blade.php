@@ -49,7 +49,7 @@
 
             <strong class="metric-value">{{ $tidakHadir }}</strong>
 
-            <span class="metric-note">Total ke-tidak hadiran</span>
+            <span class="metric-note">Total ketidakhadiran</span>
         </div>
     </section>
 
