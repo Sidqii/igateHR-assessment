@@ -20,33 +20,64 @@ class DataEmployeeController extends Controller
     {
         $user = auth()->user();
 
-        $firstDayYear = now()->startOfYear()->toDateString();
-        $todayDate = now()->toDateString();
+        $now = now();
 
-        $query = Cutilog::query()
+        $firstDayYear = $now->copy()->startOfYear()->toDateString();
+        $todayDate = $now->toDateString();
+        $endOfCurrentMonth = $now->copy()->endOfMonth()->toDateString();
+
+        // Saldo tetap menggunakan Cutilog
+        $saldoQuery = Cutilog::query()
             ->where('employee_id', $user->employee_id);
 
-        // Saldo awal tahun (tepat 1 Januari)
-        $saldoAwal = (clone $query)
+        $saldoAwal = (clone $saldoQuery)
             ->whereDate('tanggal', $firstDayYear)
             ->value('ending_balance') ?? 0;
 
-        // Saldo cuti terbaru sampai hari ini
-        $saldoTerbaru = (clone $query)
+        $saldoTerbaru = (clone $saldoQuery)
             ->whereDate('tanggal', '<=', $todayDate)
             ->orderByDesc('tanggal')
             ->orderByDesc('id')
             ->value('ending_balance') ?? 0;
 
-        // Total penggunaan cuti dari awal tahun sampai hari ini
-        $cutiTerpakai = (clone $query)
-            ->whereBetween('tanggal', [$firstDayYear, $todayDate])
-            ->sum('timeoff_taken');
+        // Penggunaan cuti mengikuti DashboardController
+        $timeoffs = Timeoff::query()
+            ->where('user_id', $user->user_talenta_id)
+            ->where('policy_name', 'Cuti Tahunan')
+            ->whereBetween('start_date', [
+                $firstDayYear,
+                $endOfCurrentMonth,
+            ])
+            ->where('status', 'Approved')
+            ->get([
+                'start_date',
+                'request_type',
+                'days',
+            ]);
+
+        $cutiTerpakai = $timeoffs
+            ->unique(fn(Timeoff $timeoff): string => implode('|', [
+                $timeoff->start_date,
+                $timeoff->request_type,
+                $timeoff->days,
+            ]))
+            ->sum(function (Timeoff $timeoff) {
+                if (
+                    in_array($timeoff->request_type, [
+                        'Half Day After Break',
+                        'Half Day Before Break',
+                    ])
+                ) {
+                    return 0.5;
+                }
+
+                return $timeoff->days;
+            });
 
         return [
             'balance' => $saldoAwal,
             'current_balance' => $saldoTerbaru,
-            'time_taken' => abs($cutiTerpakai),
+            'time_taken' => $cutiTerpakai,
         ];
     }
 
@@ -57,6 +88,7 @@ class DataEmployeeController extends Controller
         return Timeoff::query()
             ->where('employee_id', $user->employee_id)
             ->where('policy_code', $policyCode)
+            ->where('status', 'Approved')
             ->whereYear('start_date', now()->year)
             ->orderByDesc('start_date')
             ->get();

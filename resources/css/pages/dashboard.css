@@ -533,16 +533,19 @@
 
 /* Status Container */
 .timeoff-regulator__status-panel {
-    display: grid;
+    display: flex;
     width: 100%;
-    min-height: 82px;
-    align-content: center;
-    gap: 5px;
+    height: 110px;
+    box-sizing: border-box;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
     margin-top: 10px;
     padding: 11px 12px;
     border: 1px solid;
     border-radius: 8px;
     text-align: left;
+    overflow: hidden;
 }
 
 /* Status Variants */
@@ -568,8 +571,9 @@
 
 /* Status Label */
 .timeoff-regulator__status {
+    align-self: center;
     width: fit-content;
-    margin: 0 auto;
+    margin: 0;
     font-size: 16px;
     font-weight: 800;
     letter-spacing: .06em;
@@ -598,8 +602,8 @@
     color: var(--ink-soft);
     font-size: 13px;
     line-height: 1.45;
+    text-align: left;
 }
-
 
 /* =========================================================
    REGULATOR GUIDANCE REFERENCE
